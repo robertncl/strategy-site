@@ -64,7 +64,7 @@ a:hover { color: var(--m-blue-hover); }
 }
 .progress__bar {
   display: block; height: 100%; width: 0;
-  background: linear-gradient(90deg, var(--copper), var(--copper-hot));
+  background: var(--copper);
 }
 
 .topbar {
@@ -280,10 +280,10 @@ ul.plain li b { color: var(--ink); }
 }
 .arch__node--gw p { color: var(--ink-soft); }
 .arch__lane { border-top: 3px solid var(--lane); }
-.arch__lane--optional { border-style: dashed; opacity: .82; }
+.arch__lane--optional { border-style: dashed; }
 .arch__bus {
   height: 34px; margin-inline: auto; width: 1px;
-  background: linear-gradient(var(--stroke-2), var(--copper));
+  background: var(--copper);
   position: relative;
 }
 .arch__bus::after {
@@ -331,7 +331,7 @@ ul.plain li b { color: var(--ink); }
 .chart__grid { position: absolute; inset: 0 0 0 224px; pointer-events: none; }
 .chart__grid i {
   position: absolute; top: -6px; bottom: -6px; width: 1px;
-  background: rgba(21, 24, 29, .07);
+  background: var(--m-rule);
 }
 .chart__axis {
   display: grid; grid-template-columns: 210px 1fr; gap: 14px; margin-top: 12px;
@@ -348,7 +348,6 @@ ul.plain li b { color: var(--ink); }
   background: var(--bg-2); border: 1px solid var(--stroke-2);
   padding: 10px 13px; font-size: .8rem; color: var(--ink-soft);
   pointer-events: none; opacity: 0; transition: opacity .12s;
-  box-shadow: none;
 }
 .tooltip.show { opacity: 1; }
 .tooltip b { display: block; color: var(--ink); font-size: .85rem; margin-bottom: 3px; }
@@ -421,3 +420,4 @@ ul.plain li b { color: var(--ink); }
 #traces { display: none; }               /* no textures or decorative motion */
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
 :focus-visible { outline: 2px solid var(--m-blue); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
