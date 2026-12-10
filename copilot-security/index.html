@@ -47,9 +47,6 @@
   --radius-md: var(--m-radius-none);
   --radius-lg: var(--m-radius-none);
 
-  --shadow-sm: 0 0 0 1px var(--m-rule), 0 0 #0000;
-  --shadow-md: 0 0 0 1px var(--m-rule), 0 0 #0000;
-  --shadow-lg: 0 0 0 1px var(--m-rule), 0 0 #0000;
 }
 
 body {
@@ -70,7 +67,8 @@ img { display: block; max-width: 100%; }
 code { font-family: var(--font-mono); }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--m-blue); outline-offset: 2px; }
-::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+::selection { background: var(--m-blue-soft); }
+em { font-style: normal; font-weight: 600; }   /* the fonts carry no italic */
 
 html, body { background: var(--color-bg); color: var(--color-text); }
 body { text-wrap: pretty; }
@@ -82,14 +80,14 @@ sup a { border-bottom: 0; }
 .card {
   display: flex; flex-direction: column; gap: var(--space-2);
   padding: var(--space-3); border-radius: var(--m-radius-none); background: var(--m-paper);
-  border: 1px solid var(--m-rule); box-shadow: none;
+  border: 1px solid var(--m-rule);
 }
 .card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
 .card-title {
   font-family: var(--font-heading); font-weight: var(--font-heading-weight);
   font-size: 17px; line-height: 1.2;
 }
-.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
+.card-body { margin: 0; font-size: 13px; color: var(--m-ink-2); flex: 1; }
 
 /* — tags — */
 .tag {
@@ -107,31 +105,14 @@ sup a { border-bottom: 0; }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .table th {
   text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 60%, transparent);
-  padding: var(--space-2); border-bottom: 1px solid transparent;
+  color: var(--m-ink-3);
+  padding: var(--space-2); border-bottom: 2px solid var(--m-ink);
 }
 .table td {
   padding: var(--space-2);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--color-divider);
 }
-.table thead tr {
-  background: linear-gradient(to right,
-    transparent, var(--color-divider) 48px,
-    var(--color-divider) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
-.table tbody tr {
-  background: linear-gradient(to right,
-    transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
-    color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
-.table tbody tr:hover {
-  background:
-    linear-gradient(color-mix(in srgb, var(--color-text) 4%, transparent),
-                    color-mix(in srgb, var(--color-text) 4%, transparent)) no-repeat 0 0 / 100% 100%,
-    linear-gradient(to right,
-      transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 48px,
-      color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 48px), transparent) no-repeat bottom / 100% 1px;
-}
+.table tbody tr:hover { background: var(--m-paper-2); }
 
 @media (max-width: 760px) {
   section[style*="grid-template-columns:180px"] { grid-template-columns: 1fr !important; gap: 16px !important; }
@@ -153,7 +134,7 @@ sup a { border-bottom: 0; }
       <div style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Research report &middot; Agent security</div>
     </div>
     <h1 style="font-size:64px;line-height:1.03;letter-spacing:-0.025em;margin:0">Controlling GitHub Copilot: what gateways, sandboxes and harnesses actually cover</h1>
-    <p style="font-size:20px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 78%, transparent);margin:0;max-width:720px">A landscape and threat map for teams running Copilot's agentic surfaces. Between October 2025 and July 2026, working exploits were demonstrated against Copilot Chat, the Copilot cloud agent and its peers &mdash; and the controls that vendors ship for them each stop short in a documented, specific place.</p>
+    <p style="font-size:20px;line-height:1.5;color:var(--m-ink-2);margin:0;max-width:720px">A landscape and threat map for teams running Copilot's agentic surfaces. Between October 2025 and July 2026, working exploits were demonstrated against Copilot Chat, the Copilot cloud agent and its peers &mdash; and the controls that vendors ship for them each stop short in a documented, specific place.</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
       <span class="tag tag-outline">Prompt injection</span>
       <span class="tag tag-neutral">AI gateway</span>
@@ -163,8 +144,8 @@ sup a { border-bottom: 0; }
       <span class="tag tag-neutral">GitHub-native policy</span>
     </div>
   </div>
-  <div style="display:flex;flex-direction:column;gap:14px;font-size:13px;color:color-mix(in srgb, var(--color-text) 60%, transparent);padding-bottom:8px">
-    <div style="height:1px;background:linear-gradient(to right, var(--color-divider), transparent)"></div>
+  <div style="display:flex;flex-direction:column;gap:14px;font-size:13px;color:var(--m-ink-3);padding-bottom:8px">
+    <div style="height:1px;background:var(--color-divider)"></div>
     <div>Compiled 31 July 2026</div>
     <div>Sources current as of the dates cited; vendor documentation read 31 July 2026</div>
     <div>38 sources &middot; primary vendor docs, one CSA research note, one researcher disclosure, secondary trade press</div>
@@ -172,12 +153,12 @@ sup a { border-bottom: 0; }
   </div>
 </header>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="Takeaways" style="padding:64px 0">
   <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:40px">
     <h2 style="font-size:15px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin:0">Headline takeaways</h2>
-    <div style="flex:1;height:1px;background:linear-gradient(to right, var(--color-divider), transparent)"></div>
+    <div style="flex:1;height:1px;background:var(--color-divider)"></div>
   </div>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:40px 56px">
@@ -185,76 +166,76 @@ sup a { border-bottom: 0; }
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">01</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">The injection surface is the collaboration surface</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">Pull request titles, issue bodies and review comments are attacker-writable and agent-readable. The April 2026 &ldquo;Comment and Control&rdquo; disclosure confirmed hijacks of Claude Code Security Review, Gemini CLI Action and the GitHub Copilot Agent through exactly those fields, with credentials exfiltrated back through GitHub itself &mdash; no attacker server required.<sup><a href="#s6">6</a><a href="#s8">,8</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Pull request titles, issue bodies and review comments are attacker-writable and agent-readable. The April 2026 &ldquo;Comment and Control&rdquo; disclosure confirmed hijacks of Claude Code Security Review, Gemini CLI Action and the GitHub Copilot Agent through exactly those fields, with credentials exfiltrated back through GitHub itself &mdash; no attacker server required.<sup><a href="#s6">6</a><a href="#s8">,8</a></sup></p>
       <span class="tag tag-accent" style="align-self:flex-start">Established &mdash; researcher disclosure + CSA note</span>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">02</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">Copilot's firewall is scoped narrower than most teams assume</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">GitHub's own documentation states the agent firewall applies only to processes the agent starts via its Bash tool &mdash; not to MCP servers, not to configured setup steps, and only inside the Actions appliance. It also warns that sophisticated attacks may bypass it.<sup><a href="#s1">1</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">GitHub's own documentation states the agent firewall applies only to processes the agent starts via its Bash tool &mdash; not to MCP servers, not to configured setup steps, and only inside the Actions appliance. It also warns that sophisticated attacks may bypass it.<sup><a href="#s1">1</a></sup></p>
       <span class="tag tag-accent" style="align-self:flex-start">Established &mdash; vendor documentation</span>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">03</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">Three control planes, three different units of traffic</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">An LLM gateway governs model calls; an MCP gateway governs tool calls; a sandbox governs syscalls and egress; a harness governs the agent loop. They are not substitutes, and coverage gaps sit at the seams between them &mdash; which is where every confirmed 2026 exploit landed.<sup><a href="#s23">24</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">An LLM gateway governs model calls; an MCP gateway governs tool calls; a sandbox governs syscalls and egress; a harness governs the agent loop. They are not substitutes, and coverage gaps sit at the seams between them &mdash; which is where every confirmed 2026 exploit landed.<sup><a href="#s23">24</a></sup></p>
       <span class="tag tag-accent-2" style="align-self:flex-start">Established framing + our inference on the seams</span>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">04</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">Isolation moved off the shared kernel</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">By February 2026 the practitioner consensus reported across sandbox vendors and researchers was that Docker/runc isolation is not the right default for AI-generated code; microVMs (Firecracker, Kata) and gVisor are.<sup><a href="#s18">18</a></sup> GitHub's own answer &mdash; local and cloud sandboxes for Copilot CLI &mdash; is still public preview.<sup><a href="#s3">3</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">By February 2026 the practitioner consensus reported across sandbox vendors and researchers was that Docker/runc isolation is not the right default for AI-generated code; microVMs (Firecracker, Kata) and gVisor are.<sup><a href="#s18">18</a></sup> GitHub's own answer &mdash; local and cloud sandboxes for Copilot CLI &mdash; is still public preview.<sup><a href="#s3">3</a></sup></p>
       <span class="tag tag-accent-2" style="align-self:flex-start">Contested &mdash; &ldquo;consensus&rdquo; asserted by secondary sources</span>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">05</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">Your CVE feed will not warn you</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">Anthropic, Google and Microsoft each paid a bounty for the Comment and Control findings and shipped limited mitigations. None assigned a CVE or published an advisory, so dependency scanners and CVE-triggered update tooling see nothing.<sup><a href="#s6">6</a><a href="#s9">,9</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Anthropic, Google and Microsoft each paid a bounty for the Comment and Control findings and shipped limited mitigations. None assigned a CVE or published an advisory, so dependency scanners and CVE-triggered update tooling see nothing.<sup><a href="#s6">6</a><a href="#s9">,9</a></sup></p>
       <span class="tag tag-accent" style="align-self:flex-start">Established &mdash; CSA note, corroborated by trade press</span>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">06</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">Defaults are permissive by design</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">Org-level firewall settings arrived in April 2026, but all three ship as &ldquo;Let repositories decide&rdquo; to preserve existing behaviour &mdash; so an untouched organization has not enforced anything.<sup><a href="#s4">4</a><a href="#s1">,1</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Org-level firewall settings arrived in April 2026, but all three ship as &ldquo;Let repositories decide&rdquo; to preserve existing behaviour &mdash; so an untouched organization has not enforced anything.<sup><a href="#s4">4</a><a href="#s1">,1</a></sup></p>
       <span class="tag tag-accent" style="align-self:flex-start">Established &mdash; changelog + documentation</span>
     </div>
 
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="01 Method" style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;padding:56px 0;align-items:start">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent)">00</div>
     <div style="width:24px;height:2px;background:var(--color-accent)"></div>
-    <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);line-height:1.4">Scope and method</div>
+    <div style="font-size:13px;color:var(--m-ink-3);line-height:1.4">Scope and method</div>
   </div>
   <div style="max-width:760px;display:flex;flex-direction:column;gap:16px">
     <h2 style="font-size:30px;margin:0 0 4px">What this report is, and what it is not</h2>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The subject is GitHub Copilot &mdash; its cloud agent, its CLI, its code review agent and the policy surfaces GitHub exposes around them. Everything else (gateways, sandbox primitives, harness designs, MCP) appears as context for controlling Copilot, not as a market survey in its own right.</p>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Load-bearing claims are taken from primary sources where one exists: vendor documentation, changelog entries, the researchers' own disclosure, and the Cloud Security Alliance research note that reproduces its detail. Where only secondary reporting or a vendor blog exists, the claim is labelled as such and the disagreement is left visible rather than averaged away. Product capability statements were read from vendor documentation on 31 July 2026; agentic tooling changes weekly, so verify anything you intend to rely on as a control.</p>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">No architecture is recommended. Section 06 lists what we could not establish.</p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">The subject is GitHub Copilot &mdash; its cloud agent, its CLI, its code review agent and the policy surfaces GitHub exposes around them. Everything else (gateways, sandbox primitives, harness designs, MCP) appears as context for controlling Copilot, not as a market survey in its own right.</p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">Load-bearing claims are taken from primary sources where one exists: vendor documentation, changelog entries, the researchers' own disclosure, and the Cloud Security Alliance research note that reproduces its detail. Where only secondary reporting or a vendor blog exists, the claim is labelled as such and the disagreement is left visible rather than averaged away. Product capability statements were read from vendor documentation on 31 July 2026; agentic tooling changes weekly, so verify anything you intend to rely on as a control.</p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">No architecture is recommended. Section 06 lists what we could not establish.</p>
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="02 Incidents" style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;padding:56px 0;align-items:start">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent)">01</div>
     <div style="width:24px;height:2px;background:var(--color-accent)"></div>
-    <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);line-height:1.4">The incident record</div>
+    <div style="font-size:13px;color:var(--m-ink-3);line-height:1.4">The incident record</div>
     <span class="tag tag-accent" style="align-self:flex-start;margin-top:4px">Primary sources</span>
   </div>
   <div style="max-width:860px;display:flex;flex-direction:column;gap:24px">
     <h2 style="font-size:30px;margin:0">Nine months of working exploits</h2>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The pattern across these incidents is consistent: the agent reads attacker-controlled text, treats it as instruction, and uses a legitimate channel to move data out. Network egress controls that look for unusual destinations see nothing, because the exfiltration route is the same GitHub API the agent uses for all normal work.<sup><a href="#s6">6</a></sup></p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">The pattern across these incidents is consistent: the agent reads attacker-controlled text, treats it as instruction, and uses a legitimate channel to move data out. Network egress controls that look for unusual destinations see nothing, because the exfiltration route is the same GitHub API the agent uses for all normal work.<sup><a href="#s6">6</a></sup></p>
 
     <div style="overflow-x:auto">
       <table class="table">
@@ -316,163 +297,163 @@ sup a { border-bottom: 0; }
         </tbody>
       </table>
     </div>
-    <div style="font-size:12px;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Sources: <a href="#s10">10</a>, <a href="#s11">11</a>, <a href="#s6">6</a>, <a href="#s7">7</a>, <a href="#s16">16</a>, <a href="#s30">34</a>, <a href="#s25">27</a>, <a href="#s15">15</a>. CVSS values as scored by the assigning party.</div>
+    <div style="font-size:12px;color:var(--m-ink-3)">Sources: <a href="#s10">10</a>, <a href="#s11">11</a>, <a href="#s6">6</a>, <a href="#s7">7</a>, <a href="#s16">16</a>, <a href="#s30">34</a>, <a href="#s25">27</a>, <a href="#s15">15</a>. CVSS values as scored by the assigning party.</div>
 
     
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:16px">
       <h3 style="font-size:22px;margin:0">How the Copilot Agent exploit got through three layers</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Of the three agents, Copilot required the most work, because GitHub had already shipped three runtime defences: environment-variable filtering, secret scanning on agent output, and the network firewall. Per the CSA reconstruction of the disclosure, the payload was hidden in an HTML comment &mdash; concealed in GitHub's rendered Markdown but read raw by the agent &mdash; and each layer was defeated separately: variables were read through an alternative mechanism, the scanner was defeated by encoding the values into a shape its patterns did not match, and the firewall was sidestepped by exfiltrating through GitHub's own API endpoints rather than an external host.<sup><a href="#s6">6</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">Of the three agents, Copilot required the most work, because GitHub had already shipped three runtime defences: environment-variable filtering, secret scanning on agent output, and the network firewall. Per the CSA reconstruction of the disclosure, the payload was hidden in an HTML comment &mdash; concealed in GitHub's rendered Markdown but read raw by the agent &mdash; and each layer was defeated separately: variables were read through an alternative mechanism, the scanner was defeated by encoding the values into a shape its patterns did not match, and the firewall was sidestepped by exfiltrating through GitHub's own API endpoints rather than an external host.<sup><a href="#s6">6</a></sup></p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:4px 0">
-        <div class="card" style="box-shadow:var(--shadow-sm)">
+        <div class="card">
           <div class="card-kicker">Layer bypassed</div>
           <div class="card-title">Env-var filtering</div>
           <p class="card-body">Secrets read through an alternative mechanism</p>
         </div>
-        <div class="card" style="box-shadow:var(--shadow-sm)">
+        <div class="card">
           <div class="card-kicker">Layer bypassed</div>
           <div class="card-title">Secret scanning</div>
           <p class="card-body">Values encoded past the pattern matcher</p>
         </div>
-        <div class="card" style="box-shadow:var(--shadow-sm)">
+        <div class="card">
           <div class="card-kicker">Layer bypassed</div>
           <div class="card-title">Agent firewall</div>
           <p class="card-body">Exfiltration routed via GitHub's own API</p>
         </div>
       </div>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Confirmed exfiltration targets across the three agents included <code style="font-size:14px;color:var(--color-accent-300)">ANTHROPIC_API_KEY</code>, <code style="font-size:14px;color:var(--color-accent-300)">GITHUB_TOKEN</code>, <code style="font-size:14px;color:var(--color-accent-300)">GEMINI_API_KEY</code>, <code style="font-size:14px;color:var(--color-accent-300)">GITHUB_COPILOT_API_TOKEN</code>, <code style="font-size:14px;color:var(--color-accent-300)">COPILOT_JOB_NONCE</code> and any other secret provisioned to the runner.<sup><a href="#s6">6</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">Confirmed exfiltration targets across the three agents included <code style="font-size:14px;color:var(--color-accent-300)">ANTHROPIC_API_KEY</code>, <code style="font-size:14px;color:var(--color-accent-300)">GITHUB_TOKEN</code>, <code style="font-size:14px;color:var(--color-accent-300)">GEMINI_API_KEY</code>, <code style="font-size:14px;color:var(--color-accent-300)">GITHUB_COPILOT_API_TOKEN</code>, <code style="font-size:14px;color:var(--color-accent-300)">COPILOT_JOB_NONCE</code> and any other secret provisioned to the runner.<sup><a href="#s6">6</a></sup></p>
     </div>
     
 
     <div style="padding:32px 0 8px;display:flex;flex-direction:column;gap:12px;max-width:640px">
       <div style="width:32px;height:2px;background:var(--color-accent)"></div>
       <div style="font-size:44px;line-height:1.05;letter-spacing:-0.02em;color:var(--color-accent-300)">$100 &middot; $1,337 &middot; $500</div>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 70%, transparent)">Bounties paid by Anthropic, Google and Microsoft respectively for the Comment and Control findings. Anthropic internally rated its finding 9.4. No CVE, no public advisory, and no notification to organizations running pinned versions.<sup><a href="#s6">6</a><a href="#s9">,9</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-3)">Bounties paid by Anthropic, Google and Microsoft respectively for the Comment and Control findings. Anthropic internally rated its finding 9.4. No CVE, no public advisory, and no notification to organizations running pinned versions.<sup><a href="#s6">6</a><a href="#s9">,9</a></sup></p>
     </div>
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="03 Control planes" style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;padding:56px 0;align-items:start">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent)">02</div>
     <div style="width:24px;height:2px;background:var(--color-accent)"></div>
-    <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);line-height:1.4">The four control planes</div>
+    <div style="font-size:13px;color:var(--m-ink-3);line-height:1.4">The four control planes</div>
   </div>
   <div style="max-width:860px;display:flex;flex-direction:column;gap:24px">
     <h2 style="font-size:30px;margin:0">What each layer can see</h2>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">&ldquo;Gateway, sandbox, harness&rdquo; is not a stack in which the outer layer contains the inner one. Each intercepts a different unit of traffic, and a control can only enforce policy on traffic it sees. An LLM gateway's unit is a model call; an MCP gateway's is a tool call; a sandbox's is a syscall and a packet; a harness's is a step in the agent loop.<sup><a href="#s23">24</a><a href="#s21">,21</a></sup></p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">&ldquo;Gateway, sandbox, harness&rdquo; is not a stack in which the outer layer contains the inner one. Each intercepts a different unit of traffic, and a control can only enforce policy on traffic it sees. An LLM gateway's unit is a model call; an MCP gateway's is a tool call; a sandbox's is a syscall and a packet; a harness's is a step in the agent loop.<sup><a href="#s23">24</a><a href="#s21">,21</a></sup></p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px">
-      <div style="padding:var(--space-6);border-radius:0;background:var(--color-surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px">
+      <div style="padding:var(--space-6);border-radius:0;background:var(--color-surface);border:1px solid var(--m-rule);display:flex;flex-direction:column;gap:10px">
         <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent)">Model plane</div>
         <div style="font-size:17px">LLM gateway</div>
-        <div style="font-size:13px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 68%, transparent)">Sees prompts, completions, tokens, spend. Enforces routing, budgets, redaction, jailbreak filters.</div>
+        <div style="font-size:13px;line-height:1.5;color:var(--m-ink-3)">Sees prompts, completions, tokens, spend. Enforces routing, budgets, redaction, jailbreak filters.</div>
         <div style="font-size:12px;color:var(--color-accent-300)">Blind to: what the agent then does locally</div>
       </div>
-      <div style="padding:var(--space-6);border-radius:0;background:var(--color-surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px">
+      <div style="padding:var(--space-6);border-radius:0;background:var(--color-surface);border:1px solid var(--m-rule);display:flex;flex-direction:column;gap:10px">
         <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent)">Tool plane</div>
         <div style="font-size:17px">MCP gateway</div>
-        <div style="font-size:13px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 68%, transparent)">Sees tool invocations. Enforces per-tool RBAC, identity propagation, allowlists, immutable audit.</div>
+        <div style="font-size:13px;line-height:1.5;color:var(--m-ink-3)">Sees tool invocations. Enforces per-tool RBAC, identity propagation, allowlists, immutable audit.</div>
         <div style="font-size:12px;color:var(--color-accent-300)">Blind to: shell commands and file writes</div>
       </div>
-      <div style="padding:var(--space-6);border-radius:0;background:var(--color-surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px">
+      <div style="padding:var(--space-6);border-radius:0;background:var(--color-surface);border:1px solid var(--m-rule);display:flex;flex-direction:column;gap:10px">
         <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent)">Execution plane</div>
         <div style="font-size:17px">Sandbox</div>
-        <div style="font-size:13px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 68%, transparent)">Sees syscalls, filesystem, egress. Enforces the blast radius when generated code runs.</div>
+        <div style="font-size:13px;line-height:1.5;color:var(--m-ink-3)">Sees syscalls, filesystem, egress. Enforces the blast radius when generated code runs.</div>
         <div style="font-size:12px;color:var(--color-accent-300)">Blind to: intent &mdash; a hijacked agent inside a perfect sandbox still acts</div>
       </div>
-      <div style="padding:var(--space-6);border-radius:0;background:var(--color-surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px">
+      <div style="padding:var(--space-6);border-radius:0;background:var(--color-surface);border:1px solid var(--m-rule);display:flex;flex-direction:column;gap:10px">
         <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent)">Decision plane</div>
         <div style="font-size:17px">Harness</div>
-        <div style="font-size:13px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 68%, transparent)">Sees the loop: context assembly, tool exposure, approvals, hooks. The only layer that can refuse before an action exists.</div>
+        <div style="font-size:13px;line-height:1.5;color:var(--m-ink-3)">Sees the loop: context assembly, tool exposure, approvals, hooks. The only layer that can refuse before an action exists.</div>
         <div style="font-size:12px;color:var(--color-accent-300)">Blind to: anything outside its own process</div>
       </div>
     </div>
-    <p style="margin:0;font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 60%, transparent)">The &ldquo;blind to&rdquo; lines are our reading of each layer's documented scope, not vendor statements.</p>
+    <p style="margin:0;font-size:14px;line-height:1.6;color:var(--m-ink-3)">The &ldquo;blind to&rdquo; lines are our reading of each layer's documented scope, not vendor statements.</p>
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="04 GitHub-native" style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;padding:56px 0;align-items:start">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent)">03</div>
     <div style="width:24px;height:2px;background:var(--color-accent)"></div>
-    <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);line-height:1.4">GitHub-native controls</div>
+    <div style="font-size:13px;color:var(--m-ink-3);line-height:1.4">GitHub-native controls</div>
     <span class="tag tag-accent" style="align-self:flex-start;margin-top:4px">Vendor documentation</span>
   </div>
   <div style="max-width:860px;display:flex;flex-direction:column;gap:28px">
     <h2 style="font-size:30px;margin:0">What GitHub already gives you</h2>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">More than most teams have turned on. GitHub documents a substantial set of guardrails for the cloud agent, and the interesting part is not the list but the boundary conditions attached to each item.<sup><a href="#s2">2</a></sup></p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">More than most teams have turned on. GitHub documents a substantial set of guardrails for the cloud agent, and the interesting part is not the list but the boundary conditions attached to each item.<sup><a href="#s2">2</a></sup></p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 40px">
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Who can start an agent</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">Only users with write access can trigger the cloud agent; comments from users without write access are never presented to it. Automations ignore events from non-write users by default.<sup><a href="#s2">2</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Only users with write access can trigger the cloud agent; comments from users without write access are never presented to it. Automations ignore events from non-write users by default.<sup><a href="#s2">2</a></sup></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">What it can write</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">A single branch, subject to branch protection. It cannot run <code style="font-size:14px;color:var(--color-accent-300)">git push</code> directly, cannot mark its own PR ready for review, and cannot approve or merge. The person who asked for the PR cannot approve it either.<sup><a href="#s2">2</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">A single branch, subject to branch protection. It cannot run <code style="font-size:14px;color:var(--color-accent-300)">git push</code> directly, cannot mark its own PR ready for review, and cannot approve or merge. The person who asked for the PR cannot approve it either.<sup><a href="#s2">2</a></sup></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Workflow execution</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">Actions workflows do not run on agent PRs until a write-access human clicks &ldquo;Approve and run workflows&rdquo; &mdash; which also breaks automation-triggers-automation chains. This is optional and can be disabled.<sup><a href="#s2">2</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Actions workflows do not run on agent PRs until a write-access human clicks &ldquo;Approve and run workflows&rdquo; &mdash; which also breaks automation-triggers-automation chains. This is optional and can be disabled.<sup><a href="#s2">2</a></sup></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Traceability</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">Commits are authored by Copilot with the requesting human as co-author, signed and shown as Verified, and each commit message links to the session log. Session logs and audit-log events are available to administrators.<sup><a href="#s2">2</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Commits are authored by Copilot with the requesting human as co-author, signed and shown as Verified, and each commit message links to the session log. Session logs and audit-log events are available to administrators.<sup><a href="#s2">2</a></sup></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Generated-code checks</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">CodeQL, Advisory Database checks on new dependencies, and secret scanning run by default on the agent's own output, without requiring a GitHub Advanced Security licence &mdash; and each can be switched off.<sup><a href="#s2">2</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">CodeQL, Advisory Database checks on new dependencies, and secret scanning run by default on the agent's own output, without requiring a GitHub Advanced Security licence &mdash; and each can be switched off.<sup><a href="#s2">2</a></sup></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Injection filtering</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">GitHub documents filtering hidden characters before user input reaches the agent, giving HTML comments in issues as the example.<sup><a href="#s2">2</a></sup> Note the tension with section 01: the April 2026 exploit used precisely a hidden HTML comment.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">GitHub documents filtering hidden characters before user input reaches the agent, giving HTML comments in issues as the example.<sup><a href="#s2">2</a></sup> Note the tension with section 01: the April 2026 exploit used precisely a hidden HTML comment.</p>
       </div>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
       <h3 style="font-size:22px;margin:0">The agent firewall, and its four documented edges</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Internet access is limited by default, with a recommended allowlist covering OS package repositories, container registries, language package registries, certificate authorities and Playwright browser downloads. Blocked requests surface as a warning on the pull request showing the address and the command that tried it.<sup><a href="#s1">1</a><a href="#s5">,5</a></sup> As of April 2026, organization owners can set <em>Enable firewall</em>, <em>Recommended allowlist</em> and <em>Allow repository custom rules</em> at org level and maintain an org custom allowlist that repositories cannot delete from &mdash; and each of those three settings defaults to &ldquo;Let repositories decide.&rdquo;<sup><a href="#s4">4</a><a href="#s1">,1</a></sup></p>
-      <div style="padding:var(--space-8);border-radius:0;background:var(--color-surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px">
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">Internet access is limited by default, with a recommended allowlist covering OS package repositories, container registries, language package registries, certificate authorities and Playwright browser downloads. Blocked requests surface as a warning on the pull request showing the address and the command that tried it.<sup><a href="#s1">1</a><a href="#s5">,5</a></sup> As of April 2026, organization owners can set <em>Enable firewall</em>, <em>Recommended allowlist</em> and <em>Allow repository custom rules</em> at org level and maintain an org custom allowlist that repositories cannot delete from &mdash; and each of those three settings defaults to &ldquo;Let repositories decide.&rdquo;<sup><a href="#s4">4</a><a href="#s1">,1</a></sup></p>
+      <div style="padding:var(--space-8);border-radius:0;background:var(--color-surface);border:1px solid var(--m-rule);display:flex;flex-direction:column;gap:14px">
         <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent)">From GitHub's own limitations section</div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55;color:color-mix(in srgb, var(--color-text) 85%, transparent)">
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55;color:var(--m-ink-2)">
           <div>&mdash; Applies only to processes the agent starts via its Bash tool. Not MCP servers. Not configured setup steps.</div>
           <div>&mdash; Operates only inside the GitHub Actions appliance environment.</div>
           <div>&ldquo;Sophisticated attacks may bypass the firewall, potentially allowing unauthorized network access and data exfiltration.&rdquo;</div>
           <div>&mdash; Disabling it lets Copilot connect to any host.</div>
         </div>
-        <div style="font-size:12px;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Quoted and paraphrased from GitHub Docs, read 31 July 2026.<sup><a href="#s1">1</a></sup></div>
+        <div style="font-size:12px;color:var(--m-ink-3)">Quoted and paraphrased from GitHub Docs, read 31 July 2026.<sup><a href="#s1">1</a></sup></div>
       </div>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Two consequences follow directly, and both are ours rather than GitHub's. First, MCP traffic needs its own control &mdash; the firewall will not cover it. Second, because the firewall lives inside the Actions appliance, it is not a substitute for enterprise egress policy on developer machines or self-hosted runners.</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">Two consequences follow directly, and both are ours rather than GitHub's. First, MCP traffic needs its own control &mdash; the firewall will not cover it. Second, because the firewall lives inside the Actions appliance, it is not a substitute for enterprise egress policy on developer machines or self-hosted runners.</p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
       <h3 style="font-size:22px;margin:0">MCP: policy exists, per-server granularity is newer</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">GitHub now documents MCP management, an MCP registry, MCP server access configuration and MCP allowlist enforcement as administrative surfaces, and Visual Studio 2026 reads an allowlist of approved MCP servers configured through Copilot enterprise policy &mdash; connections to servers not on the list are blocked in the editor.<sup><a href="#s27">30</a><a href="#s1">,1</a></sup> Community guidance from the 2025 preview period describes the older situation, when the practical route to &ldquo;only these servers&rdquo; was an on/off MCP policy combined with firewall and perimeter egress allowlisting.<sup><a href="#s32">37</a></sup> If you are writing policy now, check which of these applies to your plan rather than trusting either account.</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">GitHub now documents MCP management, an MCP registry, MCP server access configuration and MCP allowlist enforcement as administrative surfaces, and Visual Studio 2026 reads an allowlist of approved MCP servers configured through Copilot enterprise policy &mdash; connections to servers not on the list are blocked in the editor.<sup><a href="#s27">30</a><a href="#s1">,1</a></sup> Community guidance from the 2025 preview period describes the older situation, when the practical route to &ldquo;only these servers&rdquo; was an on/off MCP policy combined with firewall and perimeter egress allowlisting.<sup><a href="#s32">37</a></sup> If you are writing policy now, check which of these applies to your plan rather than trusting either account.</p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
       <h3 style="font-size:22px;margin:0">Copilot's own sandboxes &mdash; useful, and labelled preview</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">GitHub ships two isolation options for Copilot CLI. <strong style="font-weight:500">Local sandboxing</strong> (<code style="font-size:14px;color:var(--color-accent-300)">/sandbox enable</code>) restricts filesystem, network and system capability access on the developer's own machine; it runs on macOS and Linux, with Windows on Insiders builds, and isolation behaviour differs per platform because each OS uses a different backend. Policies can be centrally enforced through Intune or another MDM. <strong style="font-weight:500">Cloud sandboxing</strong> (<code style="font-size:14px;color:var(--color-accent-300)">copilot --cloud</code>) runs sessions in isolated ephemeral Linux environments built on Azure Container Apps Sandboxes, with GitHub supplying identity, policy and billing; an org or enterprise owner must enable the Cloud Sandbox access policy, and cloud sandbox policy shares configuration with cloud agent policy. Local sandboxing is included in the seat; cloud sandboxing is metered on compute-seconds, GiB-seconds of memory and GiB-months of snapshot storage.<sup><a href="#s3">3</a></sup></p>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The documentation carries a public-preview notice. Independent commentary in July 2026 made the same point in operational terms: usable, but not something to present as a settled compliance boundary without verifying current behaviour for your own OS and CLI build.<sup><a href="#s26">29</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">GitHub ships two isolation options for Copilot CLI. <strong style="font-weight:500">Local sandboxing</strong> (<code style="font-size:14px;color:var(--color-accent-300)">/sandbox enable</code>) restricts filesystem, network and system capability access on the developer's own machine; it runs on macOS and Linux, with Windows on Insiders builds, and isolation behaviour differs per platform because each OS uses a different backend. Policies can be centrally enforced through Intune or another MDM. <strong style="font-weight:500">Cloud sandboxing</strong> (<code style="font-size:14px;color:var(--color-accent-300)">copilot --cloud</code>) runs sessions in isolated ephemeral Linux environments built on Azure Container Apps Sandboxes, with GitHub supplying identity, policy and billing; an org or enterprise owner must enable the Cloud Sandbox access policy, and cloud sandbox policy shares configuration with cloud agent policy. Local sandboxing is included in the seat; cloud sandboxing is metered on compute-seconds, GiB-seconds of memory and GiB-months of snapshot storage.<sup><a href="#s3">3</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">The documentation carries a public-preview notice. Independent commentary in July 2026 made the same point in operational terms: usable, but not something to present as a settled compliance boundary without verifying current behaviour for your own OS and CLI build.<sup><a href="#s26">29</a></sup></p>
     </div>
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="05 Gateways" style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;padding:56px 0;align-items:start">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent)">04</div>
     <div style="width:24px;height:2px;background:var(--color-accent)"></div>
-    <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);line-height:1.4">AI gateways and MCP gateways</div>
+    <div style="font-size:13px;color:var(--m-ink-3);line-height:1.4">AI gateways and MCP gateways</div>
   </div>
   <div style="max-width:860px;display:flex;flex-direction:column;gap:24px">
     <h2 style="font-size:30px;margin:0">The gateway layer</h2>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">An AI gateway is a single entry point in front of model providers that reasons in AI-native terms: it budgets and rate-limits by tokens rather than requests, routes across providers, caches semantically similar prompts, and inspects prompts and completions for safety.<sup><a href="#s21">21</a></sup> For agent control specifically, the useful properties are the boring ones &mdash; a chokepoint where every model call is attributable to a team, capped, logged, and screened.</p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">An AI gateway is a single entry point in front of model providers that reasons in AI-native terms: it budgets and rate-limits by tokens rather than requests, routes across providers, caches semantically similar prompts, and inspects prompts and completions for safety.<sup><a href="#s21">21</a></sup> For agent control specifically, the useful properties are the boring ones &mdash; a chokepoint where every model call is attributable to a team, capped, logged, and screened.</p>
 
     
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -489,36 +470,36 @@ sup a { border-bottom: 0; }
           </tbody>
         </table>
       </div>
-      <div style="font-size:12px;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Synthesised from comparison write-ups <a href="#s21">21</a>, <a href="#s22">22</a>, <a href="#s12b">23</a> and vendor documentation. Several of these comparisons are published by gateway vendors themselves; read the strength and limitation columns as claims, not measurements.</div>
+      <div style="font-size:12px;color:var(--m-ink-3)">Synthesised from comparison write-ups <a href="#s21">21</a>, <a href="#s22">22</a>, <a href="#s12b">23</a> and vendor documentation. Several of these comparisons are published by gateway vendors themselves; read the strength and limitation columns as claims, not measurements.</div>
     </div>
     
 
     <div style="display:flex;flex-direction:column;gap:16px">
       <h3 style="font-size:20px;margin:0">The Copilot-specific catch</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">A gateway can only govern traffic you can point at it. With Copilot on GitHub's own model endpoints, the model call is GitHub's to make, not yours to proxy. GitHub does document bring-your-own-key paths &mdash; &ldquo;use your own API keys&rdquo; at organization and enterprise level, and BYOK model providers for Copilot CLI, the Copilot app and the SDK &mdash; which is the documented seam through which model traffic could be routed to a provider endpoint you control.<sup><a href="#s1">1</a></sup> Whether that yields gateway-level enforcement for your plan and surfaces is exactly the question to put to GitHub in writing; we could not establish it from public documentation.</p>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Separately, GitHub documents allowlist guidance for Copilot endpoints behind a corporate firewall or proxy, plus subscription-based network routing for attributing Copilot traffic to an enterprise &mdash; perimeter controls rather than gateway controls, and explicitly incomplete on their own: allowlisting the Copilot URLs is not enough if the network blocks GitHub more broadly.<sup><a href="#s5">5</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">A gateway can only govern traffic you can point at it. With Copilot on GitHub's own model endpoints, the model call is GitHub's to make, not yours to proxy. GitHub does document bring-your-own-key paths &mdash; &ldquo;use your own API keys&rdquo; at organization and enterprise level, and BYOK model providers for Copilot CLI, the Copilot app and the SDK &mdash; which is the documented seam through which model traffic could be routed to a provider endpoint you control.<sup><a href="#s1">1</a></sup> Whether that yields gateway-level enforcement for your plan and surfaces is exactly the question to put to GitHub in writing; we could not establish it from public documentation.</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">Separately, GitHub documents allowlist guidance for Copilot endpoints behind a corporate firewall or proxy, plus subscription-based network routing for attributing Copilot traffic to an enterprise &mdash; perimeter controls rather than gateway controls, and explicitly incomplete on their own: allowlisting the Copilot URLs is not enough if the network blocks GitHub more broadly.<sup><a href="#s5">5</a></sup></p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px">
       <h3 style="font-size:20px;margin:0">MCP gateways: the tool plane</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">An MCP gateway proxies between agents and MCP servers, enforcing authentication, per-tool RBAC, allow/deny lists, rate limits on tool invocations and structured audit before a call reaches a downstream system.<sup><a href="#s56">25</a></sup> The threats it addresses are protocol-specific and not covered by a generic API gateway: tool poisoning through instructions hidden in tool descriptions, tool redefinition after approval (&ldquo;rug pull&rdquo;), and cross-server shadowing where a malicious server impersonates a trusted one.<sup><a href="#s62">28</a></sup></p>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Two transport facts matter for policy writing. Per the MCP specification's 2025-11-25 revision, SSE is deprecated in favour of streamable HTTP, and stdio &mdash; appropriate for local developer use &mdash; provides no network-level authentication to bind a call to an identity, so it should not be the production transport for shared servers; streamable HTTP with OAuth 2.1 and PKCE is the supported remote path.<sup><a href="#s24">26</a></sup> The failure mode is not hypothetical: <span style="color:var(--color-accent-300)">CVE-2026-33032</span> (CVSS 9.8, May 2026) was an MCP message endpoint that did not authenticate command-execution requests at all.<sup><a href="#s25">27</a></sup></p>
-      <p style="margin:0;font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 60%, transparent)">Caveat on this subsection: most available MCP-gateway comparisons are published by MCP-gateway vendors. The threat categories are consistent across them and match the OWASP taxonomy; specific product capabilities should be verified independently.</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">An MCP gateway proxies between agents and MCP servers, enforcing authentication, per-tool RBAC, allow/deny lists, rate limits on tool invocations and structured audit before a call reaches a downstream system.<sup><a href="#s56">25</a></sup> The threats it addresses are protocol-specific and not covered by a generic API gateway: tool poisoning through instructions hidden in tool descriptions, tool redefinition after approval (&ldquo;rug pull&rdquo;), and cross-server shadowing where a malicious server impersonates a trusted one.<sup><a href="#s62">28</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">Two transport facts matter for policy writing. Per the MCP specification's 2025-11-25 revision, SSE is deprecated in favour of streamable HTTP, and stdio &mdash; appropriate for local developer use &mdash; provides no network-level authentication to bind a call to an identity, so it should not be the production transport for shared servers; streamable HTTP with OAuth 2.1 and PKCE is the supported remote path.<sup><a href="#s24">26</a></sup> The failure mode is not hypothetical: <span style="color:var(--color-accent-300)">CVE-2026-33032</span> (CVSS 9.8, May 2026) was an MCP message endpoint that did not authenticate command-execution requests at all.<sup><a href="#s25">27</a></sup></p>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:var(--m-ink-3)">Caveat on this subsection: most available MCP-gateway comparisons are published by MCP-gateway vendors. The threat categories are consistent across them and match the OWASP taxonomy; specific product capabilities should be verified independently.</p>
     </div>
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="06 Sandboxes" style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;padding:56px 0;align-items:start">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent)">05</div>
     <div style="width:24px;height:2px;background:var(--color-accent)"></div>
-    <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);line-height:1.4">Isolation primitives</div>
+    <div style="font-size:13px;color:var(--m-ink-3);line-height:1.4">Isolation primitives</div>
   </div>
   <div style="max-width:860px;display:flex;flex-direction:column;gap:24px">
     <h2 style="font-size:30px;margin:0">Sandboxing, concretely</h2>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">&ldquo;Sandboxed&rdquo; is not one property. A shared-kernel container, a gVisor sandbox and a microVM have materially different security boundaries, and the practitioner and vendor commentary through early 2026 converged on the view that shared-kernel containers are the wrong default for untrusted, model-generated code.<sup><a href="#s18">18</a><a href="#s17">,17</a></sup> That framing is asserted rather than measured &mdash; treat it as the field's prevailing opinion.</p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">&ldquo;Sandboxed&rdquo; is not one property. A shared-kernel container, a gVisor sandbox and a microVM have materially different security boundaries, and the practitioner and vendor commentary through early 2026 converged on the view that shared-kernel containers are the wrong default for untrusted, model-generated code.<sup><a href="#s18">18</a><a href="#s17">,17</a></sup> That framing is asserted rather than measured &mdash; treat it as the field's prevailing opinion.</p>
 
     <div style="overflow-x:auto">
       <table class="table">
@@ -532,65 +513,65 @@ sup a { border-bottom: 0; }
         </tbody>
       </table>
     </div>
-    <div style="font-size:12px;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Sources <a href="#s18">18</a>, <a href="#s17">17</a>, <a href="#s20">20</a>. Start-up figures are as reported by those write-ups, not independently benchmarked.</div>
+    <div style="font-size:12px;color:var(--m-ink-3)">Sources <a href="#s18">18</a>, <a href="#s17">17</a>, <a href="#s20">20</a>. Start-up figures are as reported by those write-ups, not independently benchmarked.</div>
 
     
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
       <h3 style="font-size:20px;margin:0">What shipped for developer machines</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The isolation question moved onto the laptop in January 2026, when Docker Desktop 4.58 began giving each agent its own microVM through the native hypervisor &mdash; virtualization.framework on macOS, Hyper-V on Windows &mdash; with a private Docker daemon and network isolation, listing Claude Code, Codex, Copilot, Gemini and Kiro among supported agents.<sup><a href="#s19">19</a></sup> Anthropic's Claude Code takes a different route, backing its sandboxed bash tool with Seatbelt or bubblewrap plus a network proxy.<sup><a href="#s20">20</a></sup> For teams standardising on devcontainers, the same inventory notes the dev-container spec as the common wrapper.<sup><a href="#s20">20</a></sup></p>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The limit of this layer is worth stating plainly, because it is where sandbox marketing tends to over-promise: isolation bounds what escapes the environment. It does not bound what a hijacked agent does <em>with</em> the authority it legitimately holds inside that environment. The Comment and Control exfiltration route &mdash; the GitHub API the agent is supposed to use &mdash; would survive a perfect sandbox.</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">The isolation question moved onto the laptop in January 2026, when Docker Desktop 4.58 began giving each agent its own microVM through the native hypervisor &mdash; virtualization.framework on macOS, Hyper-V on Windows &mdash; with a private Docker daemon and network isolation, listing Claude Code, Codex, Copilot, Gemini and Kiro among supported agents.<sup><a href="#s19">19</a></sup> Anthropic's Claude Code takes a different route, backing its sandboxed bash tool with Seatbelt or bubblewrap plus a network proxy.<sup><a href="#s20">20</a></sup> For teams standardising on devcontainers, the same inventory notes the dev-container spec as the common wrapper.<sup><a href="#s20">20</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">The limit of this layer is worth stating plainly, because it is where sandbox marketing tends to over-promise: isolation bounds what escapes the environment. It does not bound what a hijacked agent does <em>with</em> the authority it legitimately holds inside that environment. The Comment and Control exfiltration route &mdash; the GitHub API the agent is supposed to use &mdash; would survive a perfect sandbox.</p>
     </div>
     
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="07 Harness" style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;padding:56px 0;align-items:start">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent)">06</div>
     <div style="width:24px;height:2px;background:var(--color-accent)"></div>
-    <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);line-height:1.4">Harness and permissions</div>
+    <div style="font-size:13px;color:var(--m-ink-3);line-height:1.4">Harness and permissions</div>
   </div>
   <div style="max-width:860px;display:flex;flex-direction:column;gap:24px">
     <h2 style="font-size:30px;margin:0">The harness is the enforcement point</h2>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The harness is the software around the model that assembles context, exposes tools, executes tool calls, manages the agent loop and feeds results back &mdash; the layer GitHub described in its May 2026 write-up of the Copilot harness in VS Code, and which it argued in June 2026 is now the unit of competition, with one shared harness behind Copilot CLI, the Copilot app, code review and SDK experiences.<sup><a href="#s29">32</a></sup> For security purposes the relevant point is narrower: the harness is the only layer that can decline an action before it exists.</p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">The harness is the software around the model that assembles context, exposes tools, executes tool calls, manages the agent loop and feeds results back &mdash; the layer GitHub described in its May 2026 write-up of the Copilot harness in VS Code, and which it argued in June 2026 is now the unit of competition, with one shared harness behind Copilot CLI, the Copilot app, code review and SDK experiences.<sup><a href="#s29">32</a></sup> For security purposes the relevant point is narrower: the harness is the only layer that can decline an action before it exists.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 40px">
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Copilot CLI's permission surface</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">Trusted directories, tool approvals, path permissions, URL permissions, hooks, secret redaction and sandboxing. The CLI reached GA in February 2026 and ships updates constantly, so flags and behaviour move.<sup><a href="#s26">29</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Trusted directories, tool approvals, path permissions, URL permissions, hooks, secret redaction and sandboxing. The CLI reached GA in February 2026 and ships updates constantly, so flags and behaviour move.<sup><a href="#s26">29</a></sup></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Hooks beat prompts</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">A <code style="font-size:14px;color:var(--color-accent-300)">preToolUse</code> hook is your code running at a fixed point in the loop with the final word &mdash; the practical enforcement point for rules like &ldquo;never write to production&rdquo; or &ldquo;never push from an agent.&rdquo; Permission prompts route the decision through the model; hooks do not.<sup><a href="#s26">29</a><a href="#s38">,31</a></sup> GitHub documents hooks for the cloud agent, the CLI and the SDK.<sup><a href="#s1">1</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">A <code style="font-size:14px;color:var(--color-accent-300)">preToolUse</code> hook is your code running at a fixed point in the loop with the final word &mdash; the practical enforcement point for rules like &ldquo;never write to production&rdquo; or &ldquo;never push from an agent.&rdquo; Permission prompts route the decision through the model; hooks do not.<sup><a href="#s26">29</a><a href="#s38">,31</a></sup> GitHub documents hooks for the cloud agent, the CLI and the SDK.<sup><a href="#s1">1</a></sup></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Permission modes, as a comparison</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">Claude Code uses allow/ask/deny rules with six modes (default, acceptEdits, plan, auto, dontAsk, bypassPermissions). Its auto mode, introduced March 2026, routes borderline actions through a background classifier that sees the user request and the tool call but not the main model's prose &mdash; a deliberate design against the model talking the gate open.<sup><a href="#s28">33</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Claude Code uses allow/ask/deny rules with six modes (default, acceptEdits, plan, auto, dontAsk, bypassPermissions). Its auto mode, introduced March 2026, routes borderline actions through a background classifier that sees the user request and the tool call but not the main model's prose &mdash; a deliberate design against the model talking the gate open.<sup><a href="#s28">33</a></sup></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Least agency, not just least privilege</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">OWASP's framing for agentic systems limits not only what an agent can reach but how far it may act without checking back, paired with observability tied to a verified agent identity. Autonomy is earned rather than granted by default.<sup><a href="#s14">14</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">OWASP's framing for agentic systems limits not only what an agent can reach but how far it may act without checking back, paired with observability tied to a verified agent identity. Autonomy is earned rather than granted by default.<sup><a href="#s14">14</a></sup></p>
       </div>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
       <h3 style="font-size:20px;margin:0">Identity and secrets: the CI/CD hardening that actually paid off</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The CSA note's recommendations after Comment and Control are unglamorous and specific: audit workflows triggered by <code style="font-size:14px;color:var(--color-accent-300)">pull_request</code>, <code style="font-size:14px;color:var(--color-accent-300)">issues</code>, <code style="font-size:14px;color:var(--color-accent-300)">issue_comment</code> and <code style="font-size:14px;color:var(--color-accent-300)">pull_request_review_comment</code> that pass event content into a model call; remove service API keys from runner environments where they are not strictly required and scope them where they are; restrict <code style="font-size:14px;color:var(--color-accent-300)">GITHUB_TOKEN</code> with an explicit <code style="font-size:14px;color:var(--color-accent-300)">permissions:</code> block, dropping write access for agent steps that only read; pin actions to full commit SHAs; gate agent workflows on team membership or maintainer approval for first-time contributors; scan agent-posted output, not just repository content; and rotate credentials that were exposed to affected agents.<sup><a href="#s6">6</a></sup> Independent advisories through 2026 repeat the same pinning and <code style="font-size:14px;color:var(--color-accent-300)">pull_request_target</code> guidance.<sup><a href="#s15">15</a></sup></p>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The pattern OWASP-aligned teams push toward &mdash; a distinct agent identity rather than a borrowed human session, scoped time-bound revocable permissions, and provable attribution after the fact &mdash; is the same conclusion arrived at from the incident side. Most of these failures are authorization problems wearing an AI costume.<sup><a href="#s14">14</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">The CSA note's recommendations after Comment and Control are unglamorous and specific: audit workflows triggered by <code style="font-size:14px;color:var(--color-accent-300)">pull_request</code>, <code style="font-size:14px;color:var(--color-accent-300)">issues</code>, <code style="font-size:14px;color:var(--color-accent-300)">issue_comment</code> and <code style="font-size:14px;color:var(--color-accent-300)">pull_request_review_comment</code> that pass event content into a model call; remove service API keys from runner environments where they are not strictly required and scope them where they are; restrict <code style="font-size:14px;color:var(--color-accent-300)">GITHUB_TOKEN</code> with an explicit <code style="font-size:14px;color:var(--color-accent-300)">permissions:</code> block, dropping write access for agent steps that only read; pin actions to full commit SHAs; gate agent workflows on team membership or maintainer approval for first-time contributors; scan agent-posted output, not just repository content; and rotate credentials that were exposed to affected agents.<sup><a href="#s6">6</a></sup> Independent advisories through 2026 repeat the same pinning and <code style="font-size:14px;color:var(--color-accent-300)">pull_request_target</code> guidance.<sup><a href="#s15">15</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--m-ink-2)">The pattern OWASP-aligned teams push toward &mdash; a distinct agent identity rather than a borrowed human session, scoped time-bound revocable permissions, and provable attribution after the fact &mdash; is the same conclusion arrived at from the incident side. Most of these failures are authorization problems wearing an AI costume.<sup><a href="#s14">14</a></sup></p>
     </div>
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="08 Threat matrix" style="padding:64px 0">
   <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:16px">
     <h2 style="font-size:15px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin:0">Threat &rarr; control matrix</h2>
-    <div style="flex:1;height:1px;background:linear-gradient(to right, var(--color-divider), transparent)"></div>
+    <div style="flex:1;height:1px;background:var(--color-divider)"></div>
   </div>
-  <p style="margin:0 0 28px;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 78%, transparent);max-width:820px">Threats are drawn from the OWASP Top 10 for Agentic Applications (ASI01&ndash;ASI10, published December 2025) and from the incidents in section 01.<sup><a href="#s12">12</a><a href="#s13">,13</a></sup> Coverage ratings are ours: <span class="tag tag-accent" style="margin:0 2px">Primary</span> the layer where the control is normally enforced, <span class="tag tag-accent-2" style="margin:0 2px">Partial</span> helps but has documented gaps, <span class="tag tag-neutral" style="margin:0 2px">None</span> structurally cannot see it. The residual column is the point of the table.</p>
+  <p style="margin:0 0 28px;font-size:16px;line-height:1.65;color:var(--m-ink-2);max-width:820px">Threats are drawn from the OWASP Top 10 for Agentic Applications (ASI01&ndash;ASI10, published December 2025) and from the incidents in section 01.<sup><a href="#s12">12</a><a href="#s13">,13</a></sup> Coverage ratings are ours: <span class="tag tag-accent" style="margin:0 2px">Primary</span> the layer where the control is normally enforced, <span class="tag tag-accent-2" style="margin:0 2px">Partial</span> helps but has documented gaps, <span class="tag tag-neutral" style="margin:0 2px">None</span> structurally cannot see it. The residual column is the point of the table.</p>
   <div style="overflow-x:auto">
     <table class="table">
       <thead>
@@ -674,51 +655,51 @@ sup a { border-bottom: 0; }
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="09 Evidence gaps" style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;padding:56px 0;align-items:start">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent)">07</div>
     <div style="width:24px;height:2px;background:var(--color-accent)"></div>
-    <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);line-height:1.4">Where the evidence is thin</div>
+    <div style="font-size:13px;color:var(--m-ink-3);line-height:1.4">Where the evidence is thin</div>
   </div>
   <div style="max-width:800px;display:flex;flex-direction:column;gap:20px">
     <h2 style="font-size:30px;margin:0">What we could not establish</h2>
     <div style="display:flex;flex-direction:column;gap:18px">
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:17px">Quantified sandbox benefit</div>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 75%, transparent)">A claim that sandboxed agents see roughly 90% fewer security incidents circulates attributed to &ldquo;2026 infrastructure research.&rdquo;<sup><a href="#s31">35</a></sup> We found no primary study, methodology or population behind it. Do not put it in a business case.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">A claim that sandboxed agents see roughly 90% fewer security incidents circulates attributed to &ldquo;2026 infrastructure research.&rdquo;<sup><a href="#s31">35</a></sup> We found no primary study, methodology or population behind it. Do not put it in a business case.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:17px">MCP adoption figures</div>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 75%, transparent)">Figures such as 78% enterprise MCP adoption and 9,400+ registry servers appear in vendor buyers' guides without methodology.<sup><a href="#s59">36</a></sup> Directionally plausible, not citable.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">Figures such as 78% enterprise MCP adoption and 9,400+ registry servers appear in vendor buyers' guides without methodology.<sup><a href="#s59">36</a></sup> Directionally plausible, not citable.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:17px">A live contradiction on HTML-comment filtering</div>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 75%, transparent)">GitHub documents that hidden characters, HTML comments included, are filtered before reaching the cloud agent.<sup><a href="#s2">2</a></sup> The April 2026 research reports a hidden HTML comment payload working against the Copilot Agent.<sup><a href="#s6">6</a></sup> Both may be true at different versions or on different surfaces; the researchers note vendors did not notify users of pinned versions, so version scope is unresolved. We are reporting the disagreement rather than resolving it.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">GitHub documents that hidden characters, HTML comments included, are filtered before reaching the cloud agent.<sup><a href="#s2">2</a></sup> The April 2026 research reports a hidden HTML comment payload working against the Copilot Agent.<sup><a href="#s6">6</a></sup> Both may be true at different versions or on different surfaces; the researchers note vendors did not notify users of pinned versions, so version scope is unresolved. We are reporting the disagreement rather than resolving it.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:17px">The &ldquo;RoguePilot&rdquo; disclosure</div>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 75%, transparent)">A February 2026 Copilot/Codespaces prompt-injection finding attributed to Orca Research, reportedly patched before disclosure on 24 February 2026, reached us only through secondary write-ups.<sup><a href="#s2b">38</a></sup> We could not read a primary advisory and have deliberately left it out of the incident table.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">A February 2026 Copilot/Codespaces prompt-injection finding attributed to Orca Research, reportedly patched before disclosure on 24 February 2026, reached us only through secondary write-ups.<sup><a href="#s2b">38</a></sup> We could not read a primary advisory and have deliberately left it out of the incident table.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:17px">Whether BYOK gives you real gateway enforcement</div>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 75%, transparent)">GitHub documents bring-your-own-key paths for several Copilot surfaces, but we could not establish from public documentation which surfaces route all model traffic through a customer-controlled endpoint, or whether completions and agent calls behave the same way. This is the single highest-value question to resolve before designing a gateway-centred control.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">GitHub documents bring-your-own-key paths for several Copilot surfaces, but we could not establish from public documentation which surfaces route all model traffic through a customer-controlled endpoint, or whether completions and agent calls behave the same way. This is the single highest-value question to resolve before designing a gateway-centred control.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:17px">Exploitation in the wild</div>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 75%, transparent)">A July 2026 advisory describes active exploitation of prompt injection in GitHub agentic workflows while noting the issue is not in the CISA KEV catalogue.<sup><a href="#s15">15</a></sup> Absent KEV listing or vendor confirmation, treat &ldquo;widely reported&rdquo; as weaker than &ldquo;confirmed.&rdquo;</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--m-ink-2)">A July 2026 advisory describes active exploitation of prompt injection in GitHub agentic workflows while noting the issue is not in the CISA KEV catalogue.<sup><a href="#s15">15</a></sup> Absent KEV listing or vendor confirmation, treat &ldquo;widely reported&rdquo; as weaker than &ldquo;confirmed.&rdquo;</p>
       </div>
     </div>
   </div>
 </section>
 
-<div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div>
+<div style="height:1px;background:var(--color-divider)"></div>
 
 <section data-screen-label="10 Sources" style="padding:56px 0 0">
   <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:28px">
     <h2 style="font-size:15px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin:0">Sources</h2>
-    <div style="flex:1;height:1px;background:linear-gradient(to right, var(--color-divider), transparent)"></div>
+    <div style="flex:1;height:1px;background:var(--color-divider)"></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px 48px;font-size:14px;line-height:1.55">
 
@@ -799,7 +780,7 @@ sup a { border-bottom: 0; }
     <div id="s2b" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">38</span><span>Secondary write-up of the &ldquo;RoguePilot&rdquo; Copilot/Codespaces finding attributed to Orca Research, Feb&ndash;Mar 2026. <span class="tag tag-neutral">Unverified &mdash; no primary advisory located</span></span></div>
 
   </div>
-  <p style="margin:32px 0 0;font-size:13px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 55%, transparent);max-width:820px">Where a claim rests on a single secondary source it is marked in the text. CVSS scores are as published by the assigning party. This report describes documented product behaviour as of 31 July 2026 and is not a substitute for testing the controls in your own environment.</p>
+  <p style="margin:32px 0 0;font-size:13px;line-height:1.6;color:var(--m-ink-3);max-width:820px">Where a claim rests on a single secondary source it is marked in the text. CVSS scores are as published by the assigning party. This report describes documented product behaviour as of 31 July 2026 and is not a substitute for testing the controls in your own environment.</p>
 </section>
 
 </div>

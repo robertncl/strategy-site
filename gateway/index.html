@@ -40,7 +40,7 @@
   a{color:var(--link)}
   h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.01em;color:var(--ink-strong);text-wrap:balance}
   p{max-width:70ch}
-  .skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0;z-index:99}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--m-on-blue);padding:8px 14px;border-radius:0;z-index:99}
   .skip-link:focus{left:0}
 
   /* ---------- header ---------- */
@@ -52,7 +52,7 @@
   }
   .header-inner{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-strong);font-weight:700}
-  .brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:0;background:var(--accent);color:#fff;flex:none}
+  .brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:0;background:var(--accent);color:var(--m-paper);flex:none}
   .brand small{display:block;font-weight:500;color:var(--ink-2);font-size:11px;line-height:1.2}
   .site-nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
   .site-nav a{
@@ -68,11 +68,7 @@
   }
 
   /* ---------- hero ---------- */
-  .hero{padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px);border-bottom:1px solid var(--border);
-    background:
-      radial-gradient(600px 300px at 85% -10%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%),
-      radial-gradient(500px 260px at 10% 110%, color-mix(in oklab, var(--blue-500) 12%, transparent), transparent 70%);
-  }
+  .hero{padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px);border-bottom:1px solid var(--border)}
   .eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin:0 0 14px}
   .hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.08;margin:0 0 16px}
   .hero .lede{font-size:clamp(15px,2vw,18px);color:var(--ink-2);margin:0 0 26px}
@@ -86,7 +82,7 @@
   .hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;
     padding:10px 18px;border-radius:0;border:1px solid transparent}
-  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary{background:var(--accent);color:var(--m-on-blue)}
   .btn-primary:hover{filter:brightness(1.08)}
   .btn-ghost{border-color:var(--border-strong);color:var(--ink)}
   .btn-ghost:hover{background:var(--bg-inset)}
@@ -115,7 +111,7 @@
   .req article{background:var(--bg-raised);border:1px solid var(--border);border-radius:0;padding:22px}
   .req article h3{font-size:18px;margin:0 0 10px}
   .req .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;
-    color:var(--accent);background:color-mix(in oklab, var(--accent) 12%, transparent);
+    color:var(--accent);background:var(--m-paper-2);
     border-radius:0;padding:3px 8px;margin-bottom:10px}
   .req ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
   .req li{margin-bottom:6px}
@@ -133,7 +129,7 @@
   .product header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .product h3{font-size:18px;margin:0}
   .product .meta{font-size:12px;color:var(--ink-muted)}
-  .product .pick{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#fff;background:var(--accent);border-radius:0;padding:3px 8px}
+  .product .pick{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--m-paper);background:var(--accent);border-radius:0;padding:3px 8px}
   .product .desc{font-size:14px;color:var(--ink-2);margin:0}
   .fit{display:flex;flex-direction:column;gap:8px;margin-top:auto;border-top:1px solid var(--border);padding-top:12px}
   .fit-row{display:flex;gap:10px;font-size:13px;align-items:baseline}
@@ -192,11 +188,14 @@
   .btn-primary{background:var(--m-blue);color:var(--m-on-blue)}
   .btn-primary:hover{background:var(--m-blue-hover)}
   .product .pick{background:var(--m-blue)}
-  .product.lead{border-color:var(--m-ink);box-shadow:none}
+  .product.lead{border-color:var(--m-ink)}
   .flow .node.hot{border-color:var(--m-blue);color:var(--m-ink);background:var(--m-blue-soft)}
   .scroll-progress span{background:var(--m-ink)}
   h1,h2,h3{font-weight:600;letter-spacing:-0.02em}
   :focus-visible{outline:2px solid var(--m-blue);outline-offset:2px}
+  code{font-family:var(--font-mono)}
+  em{font-style:normal;font-weight:700}   /* the fonts carry no italic */
+  button, input, select, textarea { font: inherit; color: inherit; }
 </style>
 </head>
 <body>

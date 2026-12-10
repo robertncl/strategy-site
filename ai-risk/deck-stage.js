@@ -161,9 +161,9 @@
       position: fixed;
       inset: 0;
       display: block;
-      background: #000;
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--m-ink, #111111);
+      color: var(--m-paper, #ffffff);
+      font-family: var(--m-font-sans, "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif);
       overflow: hidden;
       -webkit-tap-highlight-color: transparent;
     }
@@ -196,7 +196,7 @@
        * there while disappearing into the white of light decks. A
        * box-shadow, not outline/border: it follows any canvas rounding
        * and adds no layout size. */
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+      outline: 1px solid var(--m-ink-2, #454542);
     }
 
     /* Slides live in light DOM (via <slot>) so authored CSS still applies.
@@ -223,14 +223,13 @@
       left: 50%;
       bottom: 22px;
       transform: translate(-50%, 6px) scale(0.92);
-      filter: blur(6px);
       display: flex;
       align-items: center;
       gap: 4px;
       padding: 4px;
-      background: #000;
-      color: #fff;
-      border-radius: 999px;
+      background: var(--m-ink, #111111);
+      color: var(--m-paper, #ffffff);
+      border-radius: 0;
       font-size: 12px;
       font-feature-settings: "tnum" 1;
       letter-spacing: 0.01em;
@@ -245,8 +244,7 @@
       opacity: 1;
       pointer-events: auto;
       transform: translate(-50%, 0) scale(1);
-      filter: blur(0);
-    }
+          }
 
     .btn {
       appearance: none;
@@ -263,13 +261,13 @@
       justify-content: center;
       height: 28px;
       min-width: 28px;
-      border-radius: 999px;
-      color: rgba(255,255,255,0.72);
+      border-radius: 0;
+      color: var(--m-rule, #cfcfcb);
       transition: background 140ms ease, color 140ms ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-    .btn:active { background: rgba(255,255,255,0.18); }
+    .btn:hover { background: var(--m-ink-2, #454542); color: var(--m-paper, #ffffff); }
+    .btn:active { background: var(--m-ink-2, #454542); }
     .btn:focus { outline: none; }
     .btn:focus-visible { outline: none; }
     .btn::-moz-focus-inner { border: 0; }
@@ -280,7 +278,7 @@
       letter-spacing: 0.02em;
       padding: 0 10px 0 12px;
       gap: 6px;
-      color: rgba(255,255,255,0.72);
+      color: var(--m-rule, #cfcfcb);
     }
     .btn.reset .kbd {
       display: inline-flex;
@@ -289,30 +287,30 @@
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-family: var(--m-font-mono, "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace);
       font-size: 10px;
       line-height: 1;
-      color: rgba(255,255,255,0.88);
-      background: rgba(255,255,255,0.12);
-      border-radius: 4px;
+      color: var(--m-paper, #ffffff);
+      background: var(--m-ink-2, #454542);
+      border-radius: 0;
     }
 
     .count {
       font-variant-numeric: tabular-nums;
-      color: #fff;
+      color: var(--m-paper, #ffffff);
       font-weight: 500;
       padding: 0 8px;
       min-width: 42px;
       text-align: center;
       font-size: 12px;
     }
-    .count .sep { color: rgba(255,255,255,0.45); margin: 0 3px; font-weight: 400; }
-    .count .total { color: rgba(255,255,255,0.55); }
+    .count .sep { color: var(--m-ink-3, #6a6a66); margin: 0 3px; font-weight: 400; }
+    .count .total { color: var(--m-rule, #cfcfcb); }
 
     .divider {
       width: 1px;
       height: 14px;
-      background: rgba(255,255,255,0.18);
+      background: var(--m-ink-2, #454542);
       margin: 0 2px;
     }
 
@@ -327,8 +325,8 @@
       top: 0;
       bottom: 0;
       width: var(--deck-rail-w, 188px);
-      background: #141414;
-      border-right: 1px solid rgba(255,255,255,0.08);
+      background: var(--m-ink, #111111);
+      border-right: 1px solid var(--m-ink-2, #454542);
       overflow-y: auto;
       overflow-x: hidden;
       padding: 12px 10px;
@@ -338,18 +336,18 @@
       gap: 12px;
       z-index: 2147482500;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,0.18) transparent;
+      scrollbar-color: var(--m-ink-2, #454542) transparent;
     }
     .rail::-webkit-scrollbar { width: 8px; }
     .rail::-webkit-scrollbar-track { background: transparent; margin: 2px; }
     .rail::-webkit-scrollbar-thumb {
-      background: rgba(255,255,255,0.18);
-      border-radius: 4px;
+      background: var(--m-ink-2, #454542);
+      border-radius: 0;
       border: 2px solid transparent;
       background-clip: content-box;
     }
     .rail::-webkit-scrollbar-thumb:hover {
-      background: rgba(255,255,255,0.28);
+      background: var(--m-ink-2, #454542);
       border: 2px solid transparent;
       background-clip: content-box;
     }
@@ -391,7 +389,7 @@
       font-size: 11px;
       font-weight: 500;
       text-align: right;
-      color: rgba(255,255,255,0.55);
+      color: var(--m-rule, #cfcfcb);
       padding-top: 2px;
       font-variant-numeric: tabular-nums;
     }
@@ -401,24 +399,22 @@
       min-width: 0;
       aspect-ratio: var(--deck-aspect);
       background: #fff;
-      border-radius: 4px;
+      border-radius: 0;
       outline: 2px solid transparent;
       outline-offset: 0;
       overflow: hidden;
       transition: outline-color 120ms ease;
     }
-    .thumb:hover .frame { outline-color: rgba(255,255,255,0.25); }
+    .thumb:hover .frame { outline-color: var(--m-ink-2, #454542); }
     .thumb { outline: none; }
-    .thumb:focus-visible .frame { outline-color: rgba(255,255,255,0.5); }
-    .thumb[data-selected] .num { color: #fff; }
+    .thumb:focus-visible .frame { outline-color: var(--m-ink-2, #454542); }
+    .thumb[data-selected] .num { color: var(--m-paper, #ffffff); }
     .thumb[data-selected] .frame {
-      outline-color: rgba(217,119,87,0.65);
-      box-shadow: 0 0 0 4px rgba(217,119,87,0.18);
+      outline-color: var(--m-blue, #1e40d8);
     }
-    .thumb[data-current] .num { color: #fff; }
+    .thumb[data-current] .num { color: var(--m-paper, #ffffff); }
     .thumb[data-current] .frame {
-      outline-color: #D97757;
-      box-shadow: 0 0 0 4px rgba(217,119,87,0.25);
+      outline-color: var(--m-paper, #ffffff);
     }
     /* While dragging, the thumb itself is the drag visual (the native drag
        image is suppressed in dragstart so the snapshot can't wander off the
@@ -427,8 +423,7 @@
        instead of the moving element itself. */
     .thumb[data-dragging] { opacity: 0.9; z-index: 30; pointer-events: none; }
     .thumb[data-dragging] .frame {
-      outline-color: rgba(255,255,255,0.5);
-      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      outline-color: var(--m-ink-2, #454542);
     }
     .thumb::before {
       content: '';
@@ -436,8 +431,8 @@
       left: 24px;
       right: 0;
       height: 3px;
-      border-radius: 2px;
-      background: #D97757;
+      border-radius: 0;
+      background: var(--m-blue, #1e40d8);
       opacity: 0;
       pointer-events: none;
     }
@@ -452,7 +447,7 @@
       align-items: center;
       justify-content: center;
       background: rgba(0,0,0,0.45);
-      color: #fff;
+      color: var(--m-paper, #ffffff);
       font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.04em;
@@ -462,10 +457,9 @@
       position: fixed;
       min-width: 150px;
       padding: 4px;
-      background: #242424;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 7px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      background: var(--m-ink, #111111);
+      border: 1px solid var(--m-ink-2, #454542);
+      border-radius: 0;
       z-index: 2147483100;
       display: none;
       font-size: 12px;
@@ -477,18 +471,18 @@
       appearance: none;
       border: 0;
       background: transparent;
-      color: #e8e8e8;
+      color: var(--m-paper, #ffffff);
       font: inherit;
       text-align: left;
       padding: 6px 10px;
-      border-radius: 4px;
+      border-radius: 0;
       cursor: pointer;
     }
-    .ctxmenu button:hover:not(:disabled) { background: rgba(255,255,255,0.08); }
+    .ctxmenu button:hover:not(:disabled) { background: var(--m-ink-2, #454542); }
     .ctxmenu button:disabled { opacity: 0.35; cursor: default; }
     .ctxmenu hr {
       border: 0;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      border-top: 1px solid var(--m-ink-2, #454542);
       margin: 4px 2px;
     }
 
@@ -503,7 +497,7 @@
       touch-action: none;
     }
     .rail-resize:hover,
-    .rail-resize[data-dragging] { background: rgba(255,255,255,0.12); }
+    .rail-resize[data-dragging] { background: var(--m-ink-2, #454542); }
     :host([no-rail]) .rail-resize,
     :host([noscale]) .rail-resize,
     .rail[data-presenting] + .rail-resize,
@@ -524,11 +518,10 @@
     .confirm {
       width: 320px;
       max-width: calc(100vw - 32px);
-      background: #2a2a2a;
-      color: #e8e8e8;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      background: var(--m-ink, #111111);
+      color: var(--m-paper, #ffffff);
+      border: 1px solid var(--m-ink-2, #454542);
+      border-radius: 0;
       overflow: hidden;
       font-family: inherit;
       animation: deck-confirm-in 0.18s ease;
@@ -539,11 +532,11 @@
     }
     .confirm .body { padding: 20px 20px 16px; }
     .confirm .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-    .confirm .msg { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.65); }
+    .confirm .msg { font-size: 13px; line-height: 1.5; color: var(--m-rule, #cfcfcb); }
     .confirm .footer {
       padding: 14px 20px;
-      background: #1f1f1f;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      background: var(--m-ink, #111111);
+      border-top: 1px solid var(--m-ink-2, #454542);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
@@ -554,22 +547,21 @@
       font-size: 13px;
       font-weight: 500;
       padding: 8px 16px;
-      border-radius: 8px;
+      border-radius: 0;
       cursor: pointer;
     }
     .confirm .cancel {
       background: transparent;
       border: 0;
-      color: rgba(255,255,255,0.8);
+      color: var(--m-paper, #ffffff);
     }
-    .confirm .cancel:hover { background: rgba(255,255,255,0.08); }
+    .confirm .cancel:hover { background: var(--m-ink-2, #454542); }
     .confirm .danger {
-      background: #c96442;
-      border: 1px solid rgba(0,0,0,0.15);
-      color: #fff;
-      box-shadow: 0 1px 3px rgba(166,50,68,0.3), 0 2px 6px rgba(166,50,68,0.18);
+      background: var(--m-red, #b3170d);
+      border: 1px solid var(--m-red, #b3170d);
+      color: var(--m-paper, #ffffff);
     }
-    .confirm .danger:hover { background: #b5563a; }
+    .confirm .danger:hover { background: var(--m-red, #b3170d); text-decoration: underline; }
 
     /* ── Print: one page per slide, no chrome ────────────────────────────
        The screen layout stacks every slide at inset:0 inside a scaled

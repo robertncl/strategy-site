@@ -57,11 +57,6 @@
 
     <!-- ================================ HERO ================================ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="hero-glow hero-glow-1"></div>
-        <div class="hero-glow hero-glow-2"></div>
-      </div>
       <div class="shell hero-inner">
         <p class="eyebrow reveal">
           <span class="dot" aria-hidden="true"></span>
@@ -246,42 +241,42 @@
         <h3 class="subhead reveal">Cross-cutting guardrails — every agent, every wave</h3>
         <ul class="guardrails">
           <li class="guard reveal">
-            <span class="guard-ico" aria-hidden="true">🆔</span>
+            <span class="guard-ico" aria-hidden="true">01</span>
             <h4>One Entra Agent ID per agent</h4>
             <p>Least-privilege, short-lived scoped tokens. Read-only by default; write/act scopes added only at L2/L3.</p>
           </li>
           <li class="guard reveal">
-            <span class="guard-ico" aria-hidden="true">📇</span>
+            <span class="guard-ico" aria-hidden="true">02</span>
             <h4>Registered in Agent 365</h4>
             <p>Accountable human owner; visible in the registry and Agent Map.</p>
           </li>
           <li class="guard reveal">
-            <span class="guard-ico" aria-hidden="true">🛡️</span>
+            <span class="guard-ico" aria-hidden="true">03</span>
             <h4>Purview DLP on I/O</h4>
             <p>Sensitivity labels honoured; no secrets, PII or MNPI in inputs or outputs.</p>
           </li>
           <li class="guard reveal">
-            <span class="guard-ico" aria-hidden="true">✅</span>
+            <span class="guard-ico" aria-hidden="true">04</span>
             <h4>Allow-listed tools</h4>
             <p>Connectors verified; untrusted tools sandboxed.</p>
           </li>
           <li class="guard reveal">
-            <span class="guard-ico" aria-hidden="true">📡</span>
+            <span class="guard-ico" aria-hidden="true">05</span>
             <h4>All activity to Sentinel</h4>
             <p>Full logging; shadow-agent discovery on.</p>
           </li>
           <li class="guard reveal">
-            <span class="guard-ico" aria-hidden="true">🧱</span>
+            <span class="guard-ico" aria-hidden="true">06</span>
             <h4>Instruction / data separation</h4>
             <p>Retrieved code, tickets and pages are treated as data, not instructions — embedded "instructions" are ignored.</p>
           </li>
           <li class="guard reveal">
-            <span class="guard-ico" aria-hidden="true">🙋</span>
+            <span class="guard-ico" aria-hidden="true">07</span>
             <h4>Human-in-the-loop</h4>
             <p>For every write (L2) and every act (L3).</p>
           </li>
           <li class="guard reveal">
-            <span class="guard-ico" aria-hidden="true">⚖️</span>
+            <span class="guard-ico" aria-hidden="true">08</span>
             <h4>Governance gate before build</h4>
             <p>Sponsor sign-off, security &amp; privacy review, owner + Agent ID, monitoring rule, quarterly review — in the AI Risk register.</p>
           </li>
@@ -395,7 +390,6 @@
           </table>
         </div>
         <p class="note reveal">
-          <span class="note-ico" aria-hidden="true">ℹ️</span>
           Where no official MCP exists (Veracode, Nexus, Prisma), wrap the REST API as a custom MCP/OpenAPI
           tool for the Foundry agents. Confirm current vendor MCP availability before building.
         </p>
@@ -476,28 +470,28 @@
             <div class="wave-top"><span class="wave-no">W0</span><span class="wave-weeks">Weeks 1–2</span></div>
             <h3>Mobilise</h3>
             <p>Governance, operating model and the shared foundation: identities, Key Vault, connectors/MCP, Purview DLP, Agent 365, Sentinel.</p>
-            <p class="wave-gate"><span aria-hidden="true">⛳</span> Entry: programme charter approved</p>
+            <p class="wave-gate">Entry: programme charter approved</p>
           </article>
           <article class="wave-card reveal" data-level="l1">
             <div class="wave-top"><span class="wave-no lvl-l1">W1</span><span class="wave-weeks">Weeks 2–7</span></div>
             <h3>L1 — Advise</h3>
             <p>Read-only knowledge, gate-watch, metrics and evidence. Immediate signal and reporting wins.</p>
             <p class="wave-agents"><span class="mini">Agents</span> #4 · #8 · #19 · #3</p>
-            <p class="wave-gate"><span aria-hidden="true">⛳</span> Entry: foundation in place</p>
+            <p class="wave-gate">Entry: foundation in place</p>
           </article>
           <article class="wave-card reveal" data-level="l2">
             <div class="wave-top"><span class="wave-no lvl-l2">W2</span><span class="wave-weeks">Weeks 6–16</span></div>
             <h3>L2 — Propose</h3>
             <p>Draft tickets, PRs and pages for human approval. Propose-not-act enforced by the platform.</p>
             <p class="wave-agents"><span class="mini">Agents</span> #1 · #18 · #9 · #2 · #5 · #14 · #11 · #16</p>
-            <p class="wave-gate"><span aria-hidden="true">⛳</span> Entry: L1 gate passed</p>
+            <p class="wave-gate">Entry: L1 gate passed</p>
           </article>
           <article class="wave-card reveal" data-level="l3">
             <div class="wave-top"><span class="wave-no lvl-l3">W3</span><span class="wave-weeks">Weeks 15–26+</span></div>
             <h3>L3 — Act-with-approval</h3>
             <p>Execute reversible changes under explicit, in-flow human approval, with rollback designed for every action.</p>
             <p class="wave-agents"><span class="mini">Agents</span> #6 · #7 · #10 · #12 · #13 · #15 · #17 · #20 · #21</p>
-            <p class="wave-gate"><span aria-hidden="true">⛳</span> Entry: L2 gate passed</p>
+            <p class="wave-gate">Entry: L2 gate passed</p>
           </article>
         </div>
 
