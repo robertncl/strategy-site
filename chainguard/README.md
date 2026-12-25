@@ -63,7 +63,7 @@ update them alongside the calculator rates with counts from your own images.
 ## Files
 
 - `index.html` — content + structure
-- `styles.css` — dark theme, scroll-snap slides, glass cards, reveal styles
+- `styles.css` — ACME theme (with `../_acme/deck.css`), scroll-snap slides, cards, reveal styles
 - `app.js` — nav, keyboard, progress, IntersectionObserver reveals, CVE calculator
 
 ## Accessibility / robustness

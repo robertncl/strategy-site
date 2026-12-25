@@ -161,9 +161,9 @@
       position: fixed;
       inset: 0;
       display: block;
-      background: var(--m-ink, #111111);
-      color: var(--m-paper, #ffffff);
-      font-family: var(--m-font-sans, "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif);
+      background: var(--acme-gray-950, #0B0D10);
+      color: var(--acme-gray-0, #FFFFFF);
+      font-family: var(--font-sans, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif);
       overflow: hidden;
       -webkit-tap-highlight-color: transparent;
     }
@@ -196,7 +196,7 @@
        * there while disappearing into the white of light decks. A
        * box-shadow, not outline/border: it follows any canvas rounding
        * and adds no layout size. */
-      outline: 1px solid var(--m-ink-2, #454542);
+      outline: 1px solid var(--acme-gray-700, #3C424A);
     }
 
     /* Slides live in light DOM (via <slot>) so authored CSS still applies.
@@ -227,9 +227,9 @@
       align-items: center;
       gap: 4px;
       padding: 4px;
-      background: var(--m-ink, #111111);
-      color: var(--m-paper, #ffffff);
-      border-radius: 0;
+      background: var(--acme-gray-950, #0B0D10);
+      color: var(--acme-gray-0, #FFFFFF);
+      border-radius: 6px;
       font-size: 12px;
       font-feature-settings: "tnum" 1;
       letter-spacing: 0.01em;
@@ -261,13 +261,13 @@
       justify-content: center;
       height: 28px;
       min-width: 28px;
-      border-radius: 0;
-      color: var(--m-rule, #cfcfcb);
+      border-radius: 6px;
+      color: var(--acme-gray-300, #C8CDD3);
       transition: background 140ms ease, color 140ms ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .btn:hover { background: var(--m-ink-2, #454542); color: var(--m-paper, #ffffff); }
-    .btn:active { background: var(--m-ink-2, #454542); }
+    .btn:hover { background: var(--acme-gray-700, #3C424A); color: var(--acme-gray-0, #FFFFFF); }
+    .btn:active { background: var(--acme-gray-700, #3C424A); }
     .btn:focus { outline: none; }
     .btn:focus-visible { outline: none; }
     .btn::-moz-focus-inner { border: 0; }
@@ -278,7 +278,7 @@
       letter-spacing: 0.02em;
       padding: 0 10px 0 12px;
       gap: 6px;
-      color: var(--m-rule, #cfcfcb);
+      color: var(--acme-gray-300, #C8CDD3);
     }
     .btn.reset .kbd {
       display: inline-flex;
@@ -287,30 +287,30 @@
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
-      font-family: var(--m-font-mono, "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace);
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace);
       font-size: 10px;
       line-height: 1;
-      color: var(--m-paper, #ffffff);
-      background: var(--m-ink-2, #454542);
-      border-radius: 0;
+      color: var(--acme-gray-0, #FFFFFF);
+      background: var(--acme-gray-700, #3C424A);
+      border-radius: 6px;
     }
 
     .count {
       font-variant-numeric: tabular-nums;
-      color: var(--m-paper, #ffffff);
+      color: var(--acme-gray-0, #FFFFFF);
       font-weight: 500;
       padding: 0 8px;
       min-width: 42px;
       text-align: center;
       font-size: 12px;
     }
-    .count .sep { color: var(--m-ink-3, #6a6a66); margin: 0 3px; font-weight: 400; }
-    .count .total { color: var(--m-rule, #cfcfcb); }
+    .count .sep { color: var(--acme-gray-500, #676E78); margin: 0 3px; font-weight: 400; }
+    .count .total { color: var(--acme-gray-300, #C8CDD3); }
 
     .divider {
       width: 1px;
       height: 14px;
-      background: var(--m-ink-2, #454542);
+      background: var(--acme-gray-700, #3C424A);
       margin: 0 2px;
     }
 
@@ -325,8 +325,8 @@
       top: 0;
       bottom: 0;
       width: var(--deck-rail-w, 188px);
-      background: var(--m-ink, #111111);
-      border-right: 1px solid var(--m-ink-2, #454542);
+      background: var(--acme-gray-950, #0B0D10);
+      border-right: 1px solid var(--acme-gray-700, #3C424A);
       overflow-y: auto;
       overflow-x: hidden;
       padding: 12px 10px;
@@ -336,18 +336,18 @@
       gap: 12px;
       z-index: 2147482500;
       scrollbar-width: thin;
-      scrollbar-color: var(--m-ink-2, #454542) transparent;
+      scrollbar-color: var(--acme-gray-700, #3C424A) transparent;
     }
     .rail::-webkit-scrollbar { width: 8px; }
     .rail::-webkit-scrollbar-track { background: transparent; margin: 2px; }
     .rail::-webkit-scrollbar-thumb {
-      background: var(--m-ink-2, #454542);
-      border-radius: 0;
+      background: var(--acme-gray-700, #3C424A);
+      border-radius: 6px;
       border: 2px solid transparent;
       background-clip: content-box;
     }
     .rail::-webkit-scrollbar-thumb:hover {
-      background: var(--m-ink-2, #454542);
+      background: var(--acme-gray-700, #3C424A);
       border: 2px solid transparent;
       background-clip: content-box;
     }
@@ -389,7 +389,7 @@
       font-size: 11px;
       font-weight: 500;
       text-align: right;
-      color: var(--m-rule, #cfcfcb);
+      color: var(--acme-gray-300, #C8CDD3);
       padding-top: 2px;
       font-variant-numeric: tabular-nums;
     }
@@ -399,22 +399,22 @@
       min-width: 0;
       aspect-ratio: var(--deck-aspect);
       background: #fff;
-      border-radius: 0;
+      border-radius: 6px;
       outline: 2px solid transparent;
       outline-offset: 0;
       overflow: hidden;
       transition: outline-color 120ms ease;
     }
-    .thumb:hover .frame { outline-color: var(--m-ink-2, #454542); }
+    .thumb:hover .frame { outline-color: var(--acme-gray-700, #3C424A); }
     .thumb { outline: none; }
-    .thumb:focus-visible .frame { outline-color: var(--m-ink-2, #454542); }
-    .thumb[data-selected] .num { color: var(--m-paper, #ffffff); }
+    .thumb:focus-visible .frame { outline-color: var(--acme-gray-700, #3C424A); }
+    .thumb[data-selected] .num { color: var(--acme-gray-0, #FFFFFF); }
     .thumb[data-selected] .frame {
-      outline-color: var(--m-blue, #1e40d8);
+      outline-color: var(--acme-blue-600, #1F57C9);
     }
-    .thumb[data-current] .num { color: var(--m-paper, #ffffff); }
+    .thumb[data-current] .num { color: var(--acme-gray-0, #FFFFFF); }
     .thumb[data-current] .frame {
-      outline-color: var(--m-paper, #ffffff);
+      outline-color: var(--acme-gray-0, #FFFFFF);
     }
     /* While dragging, the thumb itself is the drag visual (the native drag
        image is suppressed in dragstart so the snapshot can't wander off the
@@ -423,7 +423,7 @@
        instead of the moving element itself. */
     .thumb[data-dragging] { opacity: 0.9; z-index: 30; pointer-events: none; }
     .thumb[data-dragging] .frame {
-      outline-color: var(--m-ink-2, #454542);
+      outline-color: var(--acme-gray-700, #3C424A);
     }
     .thumb::before {
       content: '';
@@ -431,8 +431,8 @@
       left: 24px;
       right: 0;
       height: 3px;
-      border-radius: 0;
-      background: var(--m-blue, #1e40d8);
+      border-radius: 6px;
+      background: var(--acme-blue-600, #1F57C9);
       opacity: 0;
       pointer-events: none;
     }
@@ -447,7 +447,7 @@
       align-items: center;
       justify-content: center;
       background: rgba(0,0,0,0.45);
-      color: var(--m-paper, #ffffff);
+      color: var(--acme-gray-0, #FFFFFF);
       font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.04em;
@@ -457,9 +457,9 @@
       position: fixed;
       min-width: 150px;
       padding: 4px;
-      background: var(--m-ink, #111111);
-      border: 1px solid var(--m-ink-2, #454542);
-      border-radius: 0;
+      background: var(--acme-gray-950, #0B0D10);
+      border: 1px solid var(--acme-gray-700, #3C424A);
+      border-radius: 6px;
       z-index: 2147483100;
       display: none;
       font-size: 12px;
@@ -471,18 +471,18 @@
       appearance: none;
       border: 0;
       background: transparent;
-      color: var(--m-paper, #ffffff);
+      color: var(--acme-gray-0, #FFFFFF);
       font: inherit;
       text-align: left;
       padding: 6px 10px;
-      border-radius: 0;
+      border-radius: 6px;
       cursor: pointer;
     }
-    .ctxmenu button:hover:not(:disabled) { background: var(--m-ink-2, #454542); }
+    .ctxmenu button:hover:not(:disabled) { background: var(--acme-gray-700, #3C424A); }
     .ctxmenu button:disabled { opacity: 0.35; cursor: default; }
     .ctxmenu hr {
       border: 0;
-      border-top: 1px solid var(--m-ink-2, #454542);
+      border-top: 1px solid var(--acme-gray-700, #3C424A);
       margin: 4px 2px;
     }
 
@@ -497,7 +497,7 @@
       touch-action: none;
     }
     .rail-resize:hover,
-    .rail-resize[data-dragging] { background: var(--m-ink-2, #454542); }
+    .rail-resize[data-dragging] { background: var(--acme-gray-700, #3C424A); }
     :host([no-rail]) .rail-resize,
     :host([noscale]) .rail-resize,
     .rail[data-presenting] + .rail-resize,
@@ -518,10 +518,10 @@
     .confirm {
       width: 320px;
       max-width: calc(100vw - 32px);
-      background: var(--m-ink, #111111);
-      color: var(--m-paper, #ffffff);
-      border: 1px solid var(--m-ink-2, #454542);
-      border-radius: 0;
+      background: var(--acme-gray-950, #0B0D10);
+      color: var(--acme-gray-0, #FFFFFF);
+      border: 1px solid var(--acme-gray-700, #3C424A);
+      border-radius: 6px;
       overflow: hidden;
       font-family: inherit;
       animation: deck-confirm-in 0.18s ease;
@@ -532,11 +532,11 @@
     }
     .confirm .body { padding: 20px 20px 16px; }
     .confirm .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-    .confirm .msg { font-size: 13px; line-height: 1.5; color: var(--m-rule, #cfcfcb); }
+    .confirm .msg { font-size: 13px; line-height: 1.5; color: var(--acme-gray-300, #C8CDD3); }
     .confirm .footer {
       padding: 14px 20px;
-      background: var(--m-ink, #111111);
-      border-top: 1px solid var(--m-ink-2, #454542);
+      background: var(--acme-gray-950, #0B0D10);
+      border-top: 1px solid var(--acme-gray-700, #3C424A);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
@@ -547,21 +547,21 @@
       font-size: 13px;
       font-weight: 500;
       padding: 8px 16px;
-      border-radius: 0;
+      border-radius: 6px;
       cursor: pointer;
     }
     .confirm .cancel {
       background: transparent;
       border: 0;
-      color: var(--m-paper, #ffffff);
+      color: var(--acme-gray-0, #FFFFFF);
     }
-    .confirm .cancel:hover { background: var(--m-ink-2, #454542); }
+    .confirm .cancel:hover { background: var(--acme-gray-700, #3C424A); }
     .confirm .danger {
-      background: var(--m-red, #b3170d);
-      border: 1px solid var(--m-red, #b3170d);
-      color: var(--m-paper, #ffffff);
+      background: var(--acme-red-600, #C91C15);
+      border: 1px solid var(--acme-red-600, #C91C15);
+      color: var(--acme-gray-0, #FFFFFF);
     }
-    .confirm .danger:hover { background: var(--m-red, #b3170d); text-decoration: underline; }
+    .confirm .danger:hover { background: var(--acme-red-600, #C91C15); text-decoration: underline; }
 
     /* ── Print: one page per slide, no chrome ────────────────────────────
        The screen layout stacks every slide at inset:0 inside a scaled

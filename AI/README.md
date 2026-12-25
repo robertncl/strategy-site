@@ -18,7 +18,7 @@ on **Microsoft Foundry** (formerly Azure AI Foundry) (serverless + managed compu
 Open `index.html` in a browser, or serve the folder with any static server.
 Regenerate `ai-single.html` after editing the source files with
 `python3 tools/build_singles.py AI` (from the repo root): it re-inlines the
-Modernist tokens, `styles.css` and `app.js`, and embeds the fonts as data URIs.
+ACME tokens, `styles.css` and `app.js`, and embeds the fonts as data URIs.
 
 Refreshed December 2026. Blended costs assume 4:1 input to output and no caching.
 Closed-model rates come from [GitHub's Copilot price list](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
