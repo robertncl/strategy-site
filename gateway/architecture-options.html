@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Seven shortlisted AI gateways — Azure API Management AI Gateway (primary pick), LiteLLM, Portkey, Kong AI Gateway, TrueFoundry, Bifrost, and Cloudflare AI Gateway — compared against Entra ID access control, GitHub Copilot BYOK, and Azure AI Foundry model support." />
+<meta name="description" content="Seven shortlisted AI gateways — Azure API Management AI Gateway (primary pick), LiteLLM, Portkey, Kong AI Gateway, TrueFoundry, Bifrost, and Cloudflare AI Gateway — compared against Entra ID access control, GitHub Copilot BYOK, and Microsoft Foundry model support." />
 <title>AI Gateway Architecture Options</title>
 <script src="https://unpkg.com/lucide/dist/umd/lucide.js"></script>
 <link rel="stylesheet" href="../_acme/tokens.css" />
@@ -41,7 +41,7 @@
   <div style="width:32px;height:3px;background:var(--color-accent);margin-bottom:14px;"></div>
   <div style="font:700 11px/1 var(--font-sans);text-transform:uppercase;letter-spacing:0.1em;color:var(--color-accent);margin-bottom:10px;">Architecture &middot; per-product</div>
   <h1 style="font:600 36px/1.1 var(--font-display);letter-spacing:-0.01em;color:var(--color-text);margin:0 0 10px;">AI gateway architecture, by product</h1>
-  <div style="font:400 14.5px/1.55 var(--font-sans);color:var(--color-text-muted);max-width:960px;">Seven shortlisted gateways, each drawn against the same three requirements: Microsoft Entra ID access control, GitHub Copilot BYOK, and Azure AI Foundry models. APIM is the primary pick.</div>
+  <div style="font:400 14.5px/1.55 var(--font-sans);color:var(--color-text-muted);max-width:960px;">Seven shortlisted gateways, each drawn against the same three requirements: Microsoft Entra ID access control, GitHub Copilot BYOK, and Microsoft Foundry models. APIM is the primary pick. The eighth product in the deck, Azure AI Gateway (GA November 2026), follows the APIM lane with Entra roles or keys.</div>
 
   <div style="display:flex;gap:24px;align-items:center;margin-top:20px;flex-wrap:wrap;">
     <div style="display:flex;align-items:center;gap:8px;"><div style="width:22px;height:2px;background:var(--color-border-strong);"></div><div style="font:500 12px var(--font-sans);color:var(--color-text-muted);">Request / auth flow</div></div>
@@ -83,7 +83,7 @@
           <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Token limiting &amp; semantic caching</div>
           <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Load balancing across deployments</div>
           <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Content-safety enforcement</div>
-          <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">One-click Foundry import wizard</div>
+          <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Foundry import wizard, MCP &amp; A2A APIs</div>
         </div>
       </div>
       <div style="width:88px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 4px;">
@@ -91,7 +91,7 @@
         <div style="display:flex;align-items:center;"><div style="width:44px;height:2px;background:var(--color-border-strong);"></div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-border-strong)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;"><path d="M9 6l6 6-6 6"></path></svg></div>
       </div>
       <div style="width:196px;flex-shrink:0;background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
-        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Azure AI Foundry</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Microsoft Foundry</div></div>
         <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">GPT, Claude, Llama, Mistral, DeepSeek</div>
       </div>
     </div>
@@ -144,7 +144,7 @@
         <div style="display:flex;align-items:center;"><div style="width:44px;height:2px;background:var(--color-border-strong);"></div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-border-strong)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;"><path d="M9 6l6 6-6 6"></path></svg></div>
       </div>
       <div style="width:196px;flex-shrink:0;background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
-        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Azure AI Foundry</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Microsoft Foundry</div></div>
         <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Native azure/ &amp; azure_ai/ providers</div>
       </div>
     </div>
@@ -163,7 +163,7 @@
       <i data-lucide="shield-check" style="width:19px;height:19px;color:var(--color-text-subtle);"></i>
       <div style="font:600 20px var(--font-display);color:var(--color-text);letter-spacing:-0.01em;">Portkey</div>
       <div style="font:700 10px/1 var(--font-sans);text-transform:uppercase;letter-spacing:0.06em;color:var(--color-text-subtle);background:var(--color-surface);border:1px solid var(--color-border-strong);padding:4px 9px;border-radius:999px;">If buying, not building</div>
-      <div style="font:600 11px var(--font-sans);color:var(--color-text-subtle);background:var(--color-surface);border:1px solid var(--color-border);padding:4px 10px;border-radius:999px;">SaaS or self-hosted · Apache 2.0 + enterprise</div>
+      <div style="font:600 11px var(--font-sans);color:var(--color-text-subtle);background:var(--color-surface);border:1px solid var(--color-border);padding:4px 10px;border-radius:999px;">Palo Alto Networks &middot; SaaS or self-hosted</div>
     </div>
 
     <div style="display:flex;align-items:stretch;gap:0;">
@@ -197,7 +197,7 @@
         <div style="display:flex;align-items:center;"><div style="width:44px;height:2px;background:var(--color-border-strong);"></div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-border-strong)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;"><path d="M9 6l6 6-6 6"></path></svg></div>
       </div>
       <div style="width:196px;flex-shrink:0;background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
-        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Azure AI Foundry</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Microsoft Foundry</div></div>
         <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Azure Marketplace deploy, native integration</div>
       </div>
     </div>
@@ -250,7 +250,7 @@
         <div style="display:flex;align-items:center;"><div style="width:44px;height:2px;background:var(--color-border-strong);"></div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-border-strong)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;"><path d="M9 6l6 6-6 6"></path></svg></div>
       </div>
       <div style="width:196px;flex-shrink:0;background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
-        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Azure AI Foundry</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Microsoft Foundry</div></div>
         <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Azure provider, azure_use_managed_identity</div>
       </div>
     </div>
@@ -303,7 +303,7 @@
         <div style="display:flex;align-items:center;"><div style="width:44px;height:2px;background:var(--color-border-strong);"></div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-border-strong)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;"><path d="M9 6l6 6-6 6"></path></svg></div>
       </div>
       <div style="width:196px;flex-shrink:0;background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
-        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Azure AI Foundry</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Microsoft Foundry</div></div>
         <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Azure OpenAI / Foundry endpoints</div>
       </div>
     </div>
@@ -328,7 +328,7 @@
     <div style="display:flex;align-items:stretch;gap:0;">
       <div style="width:172px;flex-shrink:0;background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
         <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="terminal" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Consumers</div></div>
-        <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Copilot (generic OpenAI-compatible), internal apps</div>
+        <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Copilot (BYOK), internal apps</div>
       </div>
       <div style="width:88px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 4px;">
         <div style="font:600 10px/1.25 var(--font-sans);color:var(--color-text-subtle);text-align:center;">OIDC token</div>
@@ -356,14 +356,14 @@
         <div style="display:flex;align-items:center;"><div style="width:44px;height:2px;background:var(--color-border-strong);"></div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-border-strong)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;"><path d="M9 6l6 6-6 6"></path></svg></div>
       </div>
       <div style="width:196px;flex-shrink:0;background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
-        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Azure AI Foundry</div></div>
+        <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="brain-circuit" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Microsoft Foundry</div></div>
         <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">One of 20+ supported providers</div>
       </div>
     </div>
 
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
       <div style="display:inline-flex;align-items:center;gap:6px;background:var(--color-surface);color:var(--color-text-muted);border:1px solid var(--color-border);border-radius:999px;padding:5px 12px 5px 10px;font:600 11px var(--font-sans);"><i data-lucide="check-circle" style="width:12px;height:12px;flex-shrink:0;color:var(--color-text-subtle);"></i>Entra · yes</div>
-      <div style="display:inline-flex;align-items:center;gap:6px;background:var(--color-surface);color:var(--color-text-muted);border:1px solid var(--color-border);border-radius:999px;padding:5px 12px 5px 10px;font:600 11px var(--font-sans);"><i data-lucide="triangle-alert" style="width:12px;height:12px;flex-shrink:0;color:var(--color-text-subtle);"></i>Copilot BYOK · generic, undocumented</div>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:var(--color-surface);color:var(--color-text-muted);border:1px solid var(--color-border);border-radius:999px;padding:5px 12px 5px 10px;font:600 11px var(--font-sans);"><i data-lucide="check-circle" style="width:12px;height:12px;flex-shrink:0;color:var(--color-text-subtle);"></i>Copilot BYOK · documented</div>
       <div style="display:inline-flex;align-items:center;gap:6px;background:var(--color-surface);color:var(--color-text-muted);border:1px solid var(--color-border);border-radius:999px;padding:5px 12px 5px 10px;font:600 11px var(--font-sans);"><i data-lucide="check-circle" style="width:12px;height:12px;flex-shrink:0;color:var(--color-text-subtle);"></i>Foundry · yes</div>
     </div>
   </div>
@@ -381,7 +381,7 @@
     <div style="display:flex;align-items:stretch;gap:0;">
       <div style="width:172px;flex-shrink:0;background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
         <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="terminal" style="width:14px;height:14px;color:var(--color-text-subtle);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Consumers</div></div>
-        <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Copilot (generic OpenAI-compatible), internal apps</div>
+        <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Copilot (BYOK), internal apps</div>
       </div>
       <div style="width:88px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 4px;">
         <div style="font:600 10px/1.25 var(--font-sans);color:var(--color-text-subtle);text-align:center;">gateway token</div>
@@ -389,7 +389,7 @@
       </div>
       <div style="width:196px;flex-shrink:0;background:var(--color-surface-raised);border:1px dashed var(--color-border-strong);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;">
         <div style="display:flex;align-items:center;gap:7px;"><i data-lucide="key" style="width:14px;height:14px;color:var(--color-info);flex-shrink:0;"></i><div style="font:700 12.5px var(--font-sans);color:var(--color-text);">Cloudflare Access</div></div>
-        <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Entra federated indirectly &mdash; no JWT-role model on AI traffic</div>
+        <div style="font:400 11px/1.4 var(--font-sans);color:var(--color-text-muted);">Entra via Access federation; IdP-group policies on AI traffic</div>
       </div>
       <div style="width:88px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 4px;">
         <div style="font:600 10px/1.25 var(--font-sans);color:var(--color-text-subtle);text-align:center;">forwarded</div>
@@ -401,7 +401,7 @@
           <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Caching &amp; rate limiting</div>
           <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Automatic retries</div>
           <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Unified billing across providers</div>
-          <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Unified REST API</div>
+          <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:7px 9px;font:500 11px/1.3 var(--font-sans);color:var(--color-text-muted);">Unified REST API, access &amp; spend policies</div>
         </div>
       </div>
       <div style="width:88px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 4px;">

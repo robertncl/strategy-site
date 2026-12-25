@@ -31,7 +31,7 @@ a:hover{color:#881415;}
 <section data-label="Title" data-screen-label="01 Title" data-speaker-notes="Frame the session: this is a shared-understanding briefing, not a budget ask, and not an argument against using AI. We'll spend twenty minutes on what changed when models started writing and running our code, how that risk reaches production, what it costs, and what a working program looks like." style="box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:#15181D;color:#F1F3F5;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
   <p style="display:flex;align-items:center;gap:14px;margin:0;font:700 30px/1 var(--sans);letter-spacing:0.06em;color:#FFFFFF;"><span aria-hidden="true" style="display:grid;place-items:center;width:42px;height:42px;border-radius:6px;background:#C91C15;font-size:24px;letter-spacing:0;">A</span>ACME</p>
   <div style="display:flex;flex-direction:column;gap:32px;max-width:1400px;">
-    <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-dark);">Security briefing · August 2026</p>
+    <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-dark);">Security briefing · December 2026</p>
     <h1 style="margin:0;font:600 var(--type-hero)/1.02 var(--display);letter-spacing:-0.02em;color:#FFFFFF;">AI-driven risk in the enterprise</h1>
     <p style="margin:0;font:400 var(--type-subtitle)/1.35 var(--sans);color:#C8CDD3;max-width:1150px;text-wrap:pretty;">What changes when models write our code and agents run it, what it costs when it goes wrong, and what a working program looks like.</p>
   </div>
@@ -172,7 +172,7 @@ a:hover{color:#881415;}
   </div>
 </section>
 
-<section data-label="Two problems" data-screen-label="08 Accident vs design" data-speaker-notes="Most programs are built entirely for the left column — scanners, linters, SAST. The right column is an attacker treating the model as the delivery mechanism, and almost none of our existing controls look at it. Prompt injection sits at number one in the OWASP Top 10 for LLM applications precisely because there is still no complete fix." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
+<section data-label="Two problems" data-screen-label="08 Accident vs design" data-speaker-notes="Most programs are built entirely for the left column — scanners, linters, SAST. The right column is an attacker treating the model as the delivery mechanism, and almost none of our existing controls look at it. Prompt injection still sits at number one in the 2026 OWASP Top 10 for LLM applications, the first edition weighted by real incident data, because there is still no complete fix. Excessive agency climbed to third." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
   <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);">Threat model</p>
   <h2 style="margin:20px 0 0;font:600 var(--type-title)/1.08 var(--display);letter-spacing:-0.015em;">Two problems, not one</h2>
   <div style="display:grid;grid-template-columns:340px 1fr 1fr;gap:0 64px;margin-top:var(--gap-title);">
@@ -196,10 +196,10 @@ a:hover{color:#881415;}
     <p style="margin:0;padding:28px 0;font:400 var(--type-small)/1.4 var(--sans);">Understood — existing controls mostly transfer</p>
     <p style="margin:0;padding:28px 0;font:700 var(--type-small)/1.4 var(--sans);color:#A91515;">Unsolved — no complete mitigation for prompt injection</p>
   </div>
-  <p data-source="true" style="margin:auto 0 0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Prompt injection is LLM01 — the top entry in the OWASP Top 10 for LLM Applications.</p>
+  <p data-source="true" style="margin:auto 0 0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Prompt injection is LLM01 in the OWASP Top 10 for LLM Applications 2026; excessive agency rose to third.</p>
 </section>
 
-<section data-label="Three incidents" data-screen-label="09 Incidents" data-speaker-notes="Three documented cases, chosen because they failed in three different ways. The Rules File Backdoor poisoned the developer's own configuration. EchoLeak needed no click at all — an email was enough. The Nx compromise is the one to dwell on: the malware invoked the developer's own AI CLI tools to help it find and exfiltrate secrets. That is the shape of things now." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
+<section data-label="Three incidents" data-screen-label="09 Incidents" data-speaker-notes="Three documented cases, chosen because they failed in three different ways. The Rules File Backdoor poisoned the developer's own configuration. EchoLeak needed no click at all — an email was enough. The Nx compromise is the one to dwell on: the malware invoked the developer's own AI CLI tools to help it find and exfiltrate secrets. That is the shape of things now: in 2026 the same family of npm worms went on to write hooks into AI coding tools and to scan their config files for credentials." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
   <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);">Case studies</p>
   <h2 style="margin:20px 0 0;font:600 var(--type-title)/1.08 var(--display);letter-spacing:-0.015em;">Three incidents, three failure modes</h2>
   <div style="display:grid;grid-template-columns:420px 1fr 1fr;gap:0 64px;margin-top:var(--gap-title);">
@@ -230,21 +230,21 @@ a:hover{color:#881415;}
   </div>
 </section>
 
-<section data-label="The agent problem" data-screen-label="10 Agents" data-speaker-notes="This is the slide to slow down on. We spent twenty years building the principle of least privilege for humans, then handed an agent a token that can read every repository because scoping it per task was inconvenient. The blast radius question is the one to ask in design review: if this agent is fully controlled by an attacker, what can it reach?" style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
+<section data-label="The agent problem" data-screen-label="10 Agents" data-speaker-notes="This is the slide to slow down on. We spent twenty years building the principle of least privilege for humans, then handed an agent a token that can read every repository because scoping it per task was inconvenient. The blast radius question is the one to ask in design review: if this agent is fully controlled by an attacker, what can it reach? The Copilot CLI case needed autopilot mode and a permissive model. GitHub validated the finding but declined to treat it as a vulnerability, so the control is ours to add." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
   <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);">Privilege</p>
   <h2 style="margin:20px 0 0;font:600 var(--type-title)/1.08 var(--display);letter-spacing:-0.015em;">The agent holds the credentials</h2>
   <div style="display:grid;grid-template-columns:1fr 700px;gap:96px;margin-top:var(--gap-title);align-items:center;">
     <div style="display:flex;flex-direction:column;gap:24px;">
-      <p style="margin:0;font:600 200px/0.85 var(--display);letter-spacing:-0.04em;color:#A91515;">97%</p>
+      <p style="margin:0;font:600 200px/0.85 var(--display);letter-spacing:-0.04em;color:#A91515;">92%</p>
       <p style="margin:0;font:500 var(--type-body)/1.35 var(--sans);max-width:640px;text-wrap:pretty;">of organisations that suffered an AI-related breach had no proper AI access controls in place.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:32px;">
       <p style="margin:0;font:400 var(--type-body)/1.4 var(--sans);border-top:2px solid #C8CDD3;padding-top:28px;color:#3C424A;">An agent is a confused deputy by construction: it cannot reliably tell our instructions from instructions embedded in the data it reads.</p>
-      <p style="margin:0;font:400 var(--type-body)/1.4 var(--sans);border-top:2px solid #C8CDD3;padding-top:28px;color:#3C424A;">Non-human identities now outnumber human ones, and they rotate less, expire later, and are scoped more broadly.</p>
+      <p style="margin:0;font:400 var(--type-body)/1.4 var(--sans);border-top:2px solid #C8CDD3;padding-top:28px;color:#3C424A;">In October 2026 one poisoned web page made Copilot CLI, on autopilot, leak a secrets file in 28 seconds.</p>
       <p style="margin:0;font:400 var(--type-body)/1.4 var(--sans);border-top:2px solid #C8CDD3;padding-top:28px;color:#3C424A;">The design-review question is blast radius: if this agent were fully attacker-controlled, what could it reach before anyone noticed?</p>
     </div>
   </div>
-  <p data-source="true" style="margin:auto 0 0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Source: IBM Cost of a Data Breach Report 2025 (Ponemon Institute).</p>
+  <p data-source="true" style="margin:auto 0 0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Source: IBM Cost of a Data Breach Report 2026; AI detail via Varonis, Cycode and Baker Donelson. Copilot CLI: Adversa AI, 2026.</p>
 </section>
 
 <section data-label="Model supply chain" data-screen-label="11 Model supply chain" data-speaker-notes="The dependency conversation we had about npm and PyPI is now happening again for weights and tools, and the artefacts are worse: a serialised model can execute code on load, and an MCP server is a remote instruction source we wire directly into an agent. Same lesson, higher stakes, and the ecosystem is roughly where package registries were a decade ago." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
@@ -268,35 +268,35 @@ a:hover{color:#881415;}
   <p style="margin:auto 0 0;font:500 var(--type-body)/1.4 var(--sans);color:#3C424A;max-width:1500px;text-wrap:pretty;">The question is the same one we ask of any dependency: where did it come from, who can change it, and would we know if they did?</p>
 </section>
 
-<section data-label="Governance gap" data-screen-label="12 Governance" data-speaker-notes="Two thirds of organisations have no AI governance policy, and shadow AI is the expensive part — staff using unapproved tools with real company data, invisible to us until something leaks. This is the cheapest slide to act on: an inventory and an approved-tool list costs almost nothing." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
+<section data-label="Governance gap" data-screen-label="12 Governance" data-speaker-notes="More than two thirds of breached organisations had no AI governance in place, worse than last year, and shadow AI is the expensive part — staff using unapproved tools with real company data, invisible to us until something leaks. This is the cheapest slide to act on: an inventory and an approved-tool list costs almost nothing." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
   <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);">Governance</p>
   <h2 style="margin:20px 0 0;font:600 var(--type-title)/1.08 var(--display);letter-spacing:-0.015em;">Most of it is happening unsupervised</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:96px;margin-top:var(--gap-title);align-items:start;">
     <div style="display:flex;flex-direction:column;gap:40px;">
       <div style="display:flex;align-items:flex-end;gap:36px;">
         <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
-          <p style="margin:0;font:600 var(--type-subtitle)/1 var(--display);color:#525961;">37%</p>
-          <div style="width:170px;height:180px;background:#838A94;"></div>
+          <p style="margin:0;font:600 var(--type-subtitle)/1 var(--display);color:#525961;">32%</p>
+          <div style="width:170px;height:156px;background:#838A94;"></div>
           <p style="margin:0;font:500 var(--type-small)/1.2 var(--sans);color:#525961;">Have a policy</p>
         </div>
         <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
-          <p style="margin:0;font:600 var(--type-subtitle)/1 var(--display);color:#1A47A6;">63%</p>
-          <div style="width:170px;height:310px;background:#1F57C9;"></div>
+          <p style="margin:0;font:600 var(--type-subtitle)/1 var(--display);color:#1A47A6;">68%</p>
+          <div style="width:170px;height:332px;background:#1F57C9;"></div>
           <p style="margin:0;font:700 var(--type-small)/1.2 var(--sans);">Have none</p>
         </div>
       </div>
-      <p style="margin:0;font:400 var(--type-small)/1.45 var(--sans);color:#525961;max-width:620px;text-wrap:pretty;">Share of organisations with a policy governing AI use, or a process to detect unsanctioned tools.</p>
+      <p style="margin:0;font:400 var(--type-small)/1.45 var(--sans);color:#525961;max-width:620px;text-wrap:pretty;">Share of breached organisations with AI governance in place, 2026. The gap widened: 63% had none a year earlier.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:32px;">
       <div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid #A91515;padding-top:26px;">
-        <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);color:#A91515;">+$670,000</p>
-        <p style="margin:0;font:500 var(--type-small)/1.4 var(--sans);color:#3C424A;">added to the average breach cost where shadow AI was involved</p>
+        <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);color:#A91515;">$5.39M</p>
+        <p style="margin:0;font:500 var(--type-small)/1.4 var(--sans);color:#3C424A;">average cost of an incident involving shadow AI, up from $4.63M</p>
       </div>
       <p style="margin:0;font:400 var(--type-body)/1.4 var(--sans);border-top:2px solid #C8CDD3;padding-top:26px;color:#3C424A;">Staff paste customer data into unapproved tools because the approved path is slower.</p>
       <p style="margin:0;font:400 var(--type-body)/1.4 var(--sans);border-top:2px solid #C8CDD3;padding-top:26px;color:#3C424A;">Generated code carries licence and IP questions no scanner is currently asking.</p>
     </div>
   </div>
-  <p data-source="true" style="margin:auto 0 0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Source: IBM Cost of a Data Breach Report 2025 (Ponemon Institute).</p>
+  <p data-source="true" style="margin:auto 0 0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Source: IBM Cost of a Data Breach Report 2026; AI detail as summarised by Varonis, Cycode and Baker Donelson.</p>
 </section>
 
 <section data-label="03 Divider" data-screen-label="13 Divider 03" data-speaker-notes="Part three. Two costs: the breach, and the compliance clock that is already running whether or not we are ready." style="box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:80px;background:#15181D;color:#F1F3F5;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
@@ -307,34 +307,34 @@ a:hover{color:#881415;}
   </div>
 </section>
 
-<section data-label="Cost of inaction" data-screen-label="14 Cost" data-speaker-notes="IBM's 2025 figures. The headline global average is $4.44M. The AI-specific detail is what matters here: one in seven organisations reported a breach involving their AI models or applications, and in most of those cases the compromise spread beyond the first system. Note that the cost driver is detection and lost business, not fines." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
+<section data-label="Cost of inaction" data-screen-label="14 Cost" data-speaker-notes="IBM's 2026 figures. The headline global average is a record $4.99M, up 12% in a year. The AI-specific detail is what matters here: about one in five breached organisations had an incident involving their own AI models or applications, up from 13%, and shadow AI turned up in 43%. The other side of the ledger: extensive use of security AI and automation saved $1.93M per breach." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
   <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);">Economics</p>
   <h2 style="margin:20px 0 0;font:600 var(--type-title)/1.08 var(--display);letter-spacing:-0.015em;">The cost of inaction</h2>
   <div style="display:grid;grid-template-columns:820px 1fr;gap:96px;margin-top:var(--gap-title);align-items:start;">
     <div style="display:flex;flex-direction:column;gap:20px;">
-      <p style="margin:0;font:600 180px/0.85 var(--display);letter-spacing:-0.04em;color:#A91515;">$4.44M</p>
-      <p style="margin:0;font:500 var(--type-body)/1.35 var(--sans);">global average cost of a data breach — with the US average at $10.22M</p>
-      <p style="margin:0;font:400 var(--type-small)/1.45 var(--sans);color:#525961;">Driven by detection, escalation and lost business, not by fines.</p>
+      <p style="margin:0;font:600 180px/0.85 var(--display);letter-spacing:-0.04em;color:#A91515;">$4.99M</p>
+      <p style="margin:0;font:500 var(--type-body)/1.35 var(--sans);">global average cost of a data breach — a record, with the US average at $11.5M</p>
+      <p style="margin:0;font:400 var(--type-small)/1.45 var(--sans);color:#525961;">Up 12% in a year. Extensive security AI and automation cut $1.93M from the bill.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:36px;">
       <div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid #C8CDD3;padding-top:26px;">
-        <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);">13%</p>
-        <p style="margin:0;font:400 var(--type-small)/1.4 var(--sans);color:#525961;">of organisations reported a breach of their AI models or applications</p>
+        <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);">21%</p>
+        <p style="margin:0;font:400 var(--type-small)/1.4 var(--sans);color:#525961;">of breached organisations had an incident in their own AI models or applications, up from 13%</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid #C8CDD3;padding-top:26px;">
-        <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);">60%</p>
-        <p style="margin:0;font:400 var(--type-small)/1.4 var(--sans);color:#525961;">of those led to data compromise; 31% caused operational disruption</p>
+        <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);">43%</p>
+        <p style="margin:0;font:400 var(--type-small)/1.4 var(--sans);color:#525961;">had an incident involving shadow AI, up from 20%; nearly half of those lost data</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid #A91515;padding-top:26px;">
-        <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);color:#A91515;">+$670,000</p>
-        <p style="margin:0;font:400 var(--type-small)/1.4 var(--sans);color:#525961;">added to a breach where unsanctioned shadow AI was in play</p>
+        <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);color:#A91515;">$5.89M</p>
+        <p style="margin:0;font:400 var(--type-small)/1.4 var(--sans);color:#525961;">average cost where the attack was prompt injection</p>
       </div>
     </div>
   </div>
-  <p data-source="true" style="margin:auto 0 0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Source: IBM Cost of a Data Breach Report 2025 (Ponemon Institute).</p>
+  <p data-source="true" style="margin:auto 0 0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Source: IBM Cost of a Data Breach Report 2026; AI detail as summarised by Varonis, Cycode and Baker Donelson.</p>
 </section>
 
-<section data-label="Regulatory clock" data-screen-label="15 Regulation" data-speaker-notes="Two clocks running at once now. The CRA reporting obligation is next month: 24 hours to an early warning for an actively exploited vulnerability. The AI Act's high-risk obligations land alongside it. Both assume we can answer one question quickly — what is in this system, and where does it run? Confirm these dates against current guidance before presenting; the AI Act timeline has been subject to amendment." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
+<section data-label="Regulatory clock" data-screen-label="15 Regulation" data-speaker-notes="Two clocks, and one has already started. CRA reporting has been in force since 11 September: 24 hours to an early warning for an actively exploited vulnerability, through ENISA's Single Reporting Platform, with a final report 14 days after a fix is available. The AI Act's high-risk obligations moved back: the AI Omnibus set 2 December 2027 for Annex III systems and 2 August 2028 for AI in regulated products. Both assume we can answer one question quickly — what is in this system, and where does it run? Confirm these dates against current guidance before presenting; the AI Act timeline has been subject to amendment." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
   <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);">Compliance</p>
   <h2 style="margin:20px 0 0;font:600 var(--type-title)/1.08 var(--display);letter-spacing:-0.015em;">Two regulatory clocks</h2>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:48px;margin-top:56px;">
@@ -345,11 +345,11 @@ a:hover{color:#881415;}
     </div>
     <div style="display:flex;flex-direction:column;gap:18px;border-top:2px solid #C8CDD3;padding-top:28px;">
       <p style="margin:0;font:700 var(--type-small)/1.2 var(--mono);color:#525961;">In force now</p>
-      <p style="margin:0;font:600 var(--type-body)/1.25 var(--display);">EU AI Act, GPAI</p>
-      <p style="margin:0;font:400 var(--type-small)/1.45 var(--sans);color:#525961;">Transparency, documentation and copyright obligations for general-purpose AI models.</p>
+      <p style="margin:0;font:600 var(--type-body)/1.25 var(--display);">EU AI Act</p>
+      <p style="margin:0;font:400 var(--type-small)/1.45 var(--sans);color:#525961;">Obligations for general-purpose models, with AI Office enforcement powers since 2 August 2026. High-risk rules moved to 2 December 2027.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px;border-top:2px solid #A91515;padding-top:28px;">
-      <p style="margin:0;font:700 var(--type-small)/1.2 var(--mono);color:#A91515;">11 Sep 2026</p>
+      <p style="margin:0;font:700 var(--type-small)/1.2 var(--mono);color:#A91515;">In force since 11 Sep 2026</p>
       <p style="margin:0;font:600 var(--type-body)/1.25 var(--display);color:#A91515;">EU CRA, Article 14</p>
       <p style="margin:0;font:400 var(--type-small)/1.45 var(--sans);color:#3C424A;">Actively exploited vulnerabilities reported to ENISA and the national CSIRT: early warning in 24 hours, full notification in 72.</p>
     </div>
@@ -402,7 +402,7 @@ a:hover{color:#881415;}
   </div>
 </section>
 
-<section data-label="First 90 days" data-screen-label="18 Plan" data-speaker-notes="A sequence that fits in existing capacity. Thirty days to see what we have, thirty to cut the privilege, thirty to wire the reporting path before the CRA date. Nothing here requires new tooling spend to start." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
+<section data-label="First 90 days" data-screen-label="18 Plan" data-speaker-notes="A sequence that fits in existing capacity. Thirty days to see what we have, thirty to cut the privilege, thirty to close the reporting path, which the CRA already requires. Nothing here requires new tooling spend to start." style="box-sizing:border-box;display:flex;flex-direction:column;background:#F8F9FA;color:#15181D;font-family:var(--sans);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);">
   <p style="margin:0;font:700 var(--type-kicker)/1.2 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);">Sequence</p>
   <h2 style="margin:20px 0 0;font:600 var(--type-title)/1.08 var(--display);letter-spacing:-0.015em;">The first ninety days</h2>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:72px;margin-top:var(--gap-title);">
@@ -419,7 +419,7 @@ a:hover{color:#881415;}
     <div style="display:flex;flex-direction:column;gap:24px;border-top:2px solid #C8CDD3;padding-top:32px;">
       <p style="margin:0;font:600 var(--type-subtitle)/1.1 var(--display);">Days 61–90</p>
       <p style="margin:0;font:500 var(--type-body)/1.3 var(--sans);">Close the loop</p>
-      <p style="margin:0;font:400 var(--type-small)/1.5 var(--sans);color:#525961;">Turn on tool-call and egress logging. Wire the CRA reporting path end to end. Report coverage to the board each quarter.</p>
+      <p style="margin:0;font:400 var(--type-small)/1.5 var(--sans);color:#525961;">Turn on tool-call and egress logging. Test the CRA reporting path end to end; it is already mandatory. Report coverage to the board each quarter.</p>
     </div>
   </div>
   <p style="margin:auto 0 0;font:500 var(--type-body)/1.4 var(--sans);color:#3C424A;max-width:1500px;text-wrap:pretty;">Two metrics tell us whether this is working: what share of AI systems are in the inventory, and what share of agent credentials are scoped and short-lived.</p>
@@ -447,7 +447,7 @@ a:hover{color:#881415;}
   </div>
   <div style="display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid #3C424A;padding-top:28px;">
     <p style="display:flex;align-items:center;gap:14px;margin:0;font:700 24px/1 var(--sans);letter-spacing:0.06em;color:#FFFFFF;"><span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:#C91C15;font-size:19px;letter-spacing:0;">A</span>ACME</p>
-    <p data-source="true" style="margin:0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Sources: USENIX Security 2025 · IBM Cost of a Data Breach 2025 · OWASP Top 10 for LLM Applications · EU CRA and AI Act</p>
+    <p data-source="true" style="margin:0;font:400 var(--type-kicker)/1.4 var(--sans);color:#676E78;">Sources: USENIX Security 2025 · IBM Cost of a Data Breach 2026 · Adversa AI · OWASP LLM Top 10 2026 · EU CRA, AI Act</p>
   </div>
 </section>
 

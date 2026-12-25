@@ -11,7 +11,7 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ----------------------------------------------------- AGENT CATALOGUE -- */
-  const BUILD_NAMES = { CS: "Copilot Studio", AF: "Azure AI Foundry", GH: "GitHub Copilot" };
+  const BUILD_NAMES = { CS: "Copilot Studio", AF: "Microsoft Foundry", GH: "GitHub Copilot" };
   const VERB = { L1: "Advise", L2: "Propose", L3: "Act-with-approval" };
 
   // group, groupName, name, desc, tools[], level (accent), levels[] (filter), auto (label), build[]
@@ -57,14 +57,14 @@
       tools: ["GitHub", "Sonatype Nexus", "CI"], level: "L3", levels: ["L3"], auto: "L3", build: ["GH"], wave: 3 },
 
     { n: 13, g: "E", gn: "Cloud, IaC & Containers", name: "CSPM Drift & Misconfig",
-      desc: "On a Prisma posture alert: explain it, propose an IaC fix, and track the SLA.",
-      tools: ["Prisma Cloud", "Azure", "GitHub"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
+      desc: "On a Cortex Cloud posture alert: explain it, propose an IaC fix, and track the SLA.",
+      tools: ["Cortex Cloud", "Azure", "GitHub"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
     { n: 14, g: "E", gn: "Cloud, IaC & Containers", name: "IaC Security Scan",
       desc: "Scans Terraform / Bicep pre-deploy, blocks high-risk changes, and comments fixes.",
-      tools: ["Prisma Cloud", "GitHub / ADO"], level: "L2", levels: ["L2"], auto: "L2", build: ["AF"], wave: 2 },
+      tools: ["Cortex Cloud", "GitHub / ADO"], level: "L2", levels: ["L2"], auto: "L2", build: ["AF"], wave: 2 },
     { n: 15, g: "E", gn: "Cloud, IaC & Containers", name: "Container & Image Compliance",
-      desc: "Gates images (Prisma + Nexus / ACR) and suggests base-image fixes.",
-      tools: ["Prisma Cloud", "Sonatype Nexus", "ACR"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
+      desc: "Gates images (Cortex Cloud + Nexus / ACR) and suggests base-image fixes.",
+      tools: ["Cortex Cloud", "Sonatype Nexus", "ACR"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
 
     { n: 16, g: "F", gn: "Release & Deploy", name: "Release-Readiness & Change-Gate",
       desc: "Verifies all gates, assembles the change record, and posts a go / no-go.",
@@ -82,7 +82,7 @@
 
     { n: 20, g: "H", gn: "Incident Response", name: "Security Incident Response",
       desc: "Triage and enrich the alert, open an incident, draft comms, scope containment, and a postmortem.",
-      tools: ["Prisma", "GitHub", "Azure / Sentinel", "Jira", "Confluence"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
+      tools: ["Cortex Cloud", "GitHub", "Azure / Sentinel", "Jira", "Confluence"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
 
     { n: 21, g: "I", gn: "Enablement", name: "Secure Pipeline / Golden-Path Scaffold",
       desc: "Scaffolds a compliant pipeline: repo, CI gates, Jira project and Confluence space.",

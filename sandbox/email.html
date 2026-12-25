@@ -37,7 +37,7 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
 <body class="bg-page" style="margin:0; padding:0; background-color:#F1F3F5;">
   <!-- preheader -->
   <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#F1F3F5;">
-    Three sandbox surfaces, one shared substrate — GitHub Copilot, Copilot Studio, and Azure AI Foundry, compared for security and fit.
+    Three sandbox surfaces, one contract — GitHub Copilot, Copilot Studio, and Microsoft Foundry, compared for security and fit.
   </div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-page" style="background-color:#F1F3F5;">
     <tr>
@@ -73,7 +73,7 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
                 </tr>
                 <tr>
                   <td class="tx-body" style="padding-top:14px; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; line-height:23px; color:#3C424A;">
-                    Every agentic feature now writes and executes code on your behalf. The question isn&rsquo;t whether &mdash; it&rsquo;s <b>in which sandbox</b>. Here&rsquo;s how GitHub Copilot, Microsoft Copilot Studio, and Azure AI Foundry isolate that code, side by side.
+                    Every agentic feature now writes and executes code on your behalf. The question isn&rsquo;t whether &mdash; it&rsquo;s <b>in which sandbox</b>. Here&rsquo;s how GitHub Copilot, Microsoft Copilot Studio, and Microsoft Foundry isolate that code, side by side.
                   </td>
                 </tr>
               </table>
@@ -105,7 +105,7 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="border-hair" style="border:1px solid #E2E5E9; border-radius:12px;">
                       <tr><td align="center" style="padding:16px 8px;">
                         <div class="tx-body" style="font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:22px; font-weight:800; color:#15181D;">1</div>
-                        <div class="tx-muted" style="font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:11px; line-height:15px; color:#676E78; padding-top:4px;">shared isolation substrate underneath all three</div>
+                        <div class="tx-muted" style="font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:11px; line-height:15px; color:#676E78; padding-top:4px;">contract behind all three: isolated, ephemeral, egress-gated</div>
                       </td></tr>
                     </table>
                   </td>
@@ -140,7 +140,7 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
                       </tr>
                       <tr>
                         <td class="tx-body" style="padding-top:8px; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#3C424A;">
-                          Runs shell commands and repo edits inside a contained box &mdash; on your machine (<span style="font-family:'JetBrains Mono', Consolas, 'Courier New', monospace;">/sandbox enable</span>) or in an ephemeral cloud container (<span style="font-family:'JetBrains Mono', Consolas, 'Courier New', monospace;">copilot --cloud</span>). The coding agent gets one container per task; nothing merges without human review. Public preview as of June 2026.
+                          Generally available since October 2026. Runs shell commands and repo edits inside a contained box &mdash; on your machine (<span style="font-family:'JetBrains Mono', Consolas, 'Courier New', monospace;">/sandbox enable</span>) or in a GitHub-hosted cloud sandbox (<span style="font-family:'JetBrains Mono', Consolas, 'Courier New', monospace;">copilot --cloud</span>). Local limits are OS-level and off by default; managed settings can require them. Nothing merges without human review.
                         </td>
                       </tr>
                     </table>
@@ -186,7 +186,7 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
                         <td class="tx-muted" style="font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:#676E78;">For builders &amp; pros</td>
                       </tr>
                       <tr>
-                        <td class="tx-body" style="padding-top:4px; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; font-weight:700; color:#15181D;">Azure AI Foundry &mdash; code interpreter &amp; hosted agents</td>
+                        <td class="tx-body" style="padding-top:4px; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; font-weight:700; color:#15181D;">Microsoft Foundry &mdash; code interpreter &amp; hosted agents</td>
                       </tr>
                       <tr>
                         <td class="tx-body" style="padding-top:8px; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#3C424A;">
@@ -206,9 +206,9 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F8F9FA; border-left:3px solid #A91515; border-radius:10px;">
                 <tr>
                   <td style="padding:16px 20px;">
-                    <div class="tx-body" style="font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; color:#15181D;">One isolation engine powers all three.</div>
+                    <div class="tx-body" style="font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; color:#15181D;">One contract, three different engines.</div>
                     <div class="tx-body" style="padding-top:6px; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#3C424A;">
-                      Whatever the front door, the untrusted code lands on the same substrate: an ephemeral, Hyper-V-isolated container on Azure Container Apps. Same posture whether the caller is a developer, a maker, or a service.
+                      Every option promises isolated, ephemeral, egress-gated compute, but the walls differ: OS-level limits for Copilot on a laptop, a GitHub-hosted sandbox in the cloud, an isolated VM for Copilot Studio, and a Hyper-V boundary for Foundry.
                     </div>
                   </td>
                 </tr>
@@ -240,7 +240,7 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
                 </tr>
                 <tr>
                   <td class="border-hair" style="padding:10px 16px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#15181D; font-weight:600;">Isolation</td>
-                  <td class="border-hair" style="padding:10px 12px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#3C424A;">Local / ACA</td>
+                  <td class="border-hair" style="padding:10px 12px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#3C424A;">OS-level / hosted</td>
                   <td class="border-hair" style="padding:10px 12px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#3C424A;">Isolated VM</td>
                   <td class="border-hair" style="padding:10px 12px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#3C424A;">Hyper-V</td>
                 </tr>
@@ -252,7 +252,7 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
                 </tr>
                 <tr>
                   <td class="border-hair" style="padding:10px 16px 12px 16px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#15181D; font-weight:600;">Maturity</td>
-                  <td class="border-hair" style="padding:10px 12px 12px 12px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#3C424A;">Preview</td>
+                  <td class="border-hair" style="padding:10px 12px 12px 12px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#3C424A;">GA</td>
                   <td class="border-hair" style="padding:10px 12px 12px 12px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#3C424A;">GA</td>
                   <td class="border-hair" style="padding:10px 12px 12px 12px; border-top:1px solid #F1F3F5; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; color:#3C424A;">GA</td>
                 </tr>
@@ -300,7 +300,7 @@ td, th, div, p, a { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="border-hair" style="border-top:1px solid #E2E5E9;">
                 <tr>
                   <td style="padding-top:16px; font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; line-height:18px; color:#676E78;" class="tx-muted">
-                    Reflects publicly documented behavior as of June 2026. GitHub Copilot sandboxes are in public preview and may change &mdash; re-verify against current docs before presenting.
+                    Reflects publicly documented behavior as of December 2026. Copilot cloud sandbox compute has been billed since 23 November 2026 &mdash; re-verify against current docs before presenting.
                   </td>
                 </tr>
               </table>

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- ACME design system is light-only -->
   <meta name="color-scheme" content="light">
-  <meta name="description" content="DevSecOps Agentic Automation — a coordinated team of governed AI agents that triage findings, review code, secure the supply chain, watch cloud posture and assemble compliance evidence across Azure, GitHub, Veracode, SonarQube, Nexus, Prisma Cloud, Jira and Confluence. Sequenced by autonomy: Advise → Propose → Act-with-approval.">
+  <meta name="description" content="DevSecOps Agentic Automation — a coordinated team of governed AI agents that triage findings, review code, secure the supply chain, watch cloud posture and assemble compliance evidence across Azure, GitHub, Veracode, SonarQube, Nexus, Cortex Cloud, Jira and Confluence. Sequenced by autonomy: Advise → Propose → Act-with-approval.">
   <meta name="robots" content="noindex">
   <title>DevSecOps Agentic Automation — Programme Plan</title>
 
@@ -744,7 +744,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
       <div class="shell hero-inner">
         <p class="eyebrow reveal">
           <span class="dot" aria-hidden="true"></span>
-          Internal — Restricted · Draft v1.0 · June 2026
+          Internal — Restricted · Draft v1.1 · December 2026
         </p>
         <h1 id="hero-title" class="hero-title reveal">
           A governed team of <span class="grad-text">agentic AI</span> across the DevSecOps lifecycle
@@ -773,7 +773,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
           <span class="stack-label">Stack</span>
           <ul class="stack-chips">
             <li>Azure</li><li>GitHub Enterprise</li><li>Veracode</li><li>SonarQube</li>
-            <li>Sonatype Nexus</li><li>Prisma Cloud</li><li>Jira</li><li>Confluence</li>
+            <li>Sonatype Nexus</li><li>Cortex Cloud</li><li>Jira</li><li>Confluence</li>
           </ul>
         </div>
       </div>
@@ -932,7 +932,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
           <li class="guard reveal">
             <span class="guard-ico" aria-hidden="true">02</span>
             <h4>Registered in Agent 365</h4>
-            <p>Accountable human owner; visible in the registry and Agent Map.</p>
+            <p>Accountable human owner; visible in the registry and Agent Map. Copilot usage can now be monitored there too.</p>
           </li>
           <li class="guard reveal">
             <span class="guard-ico" aria-hidden="true">03</span>
@@ -942,12 +942,12 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
           <li class="guard reveal">
             <span class="guard-ico" aria-hidden="true">04</span>
             <h4>Allow-listed tools</h4>
-            <p>Connectors verified; untrusted tools sandboxed.</p>
+            <p>Connectors verified; untrusted tools sandboxed. Enforce Copilot's MCP allowlist through enterprise managed settings.</p>
           </li>
           <li class="guard reveal">
             <span class="guard-ico" aria-hidden="true">05</span>
             <h4>All activity to Sentinel</h4>
-            <p>Full logging; shadow-agent discovery on.</p>
+            <p>Full logging; shadow-agent discovery on. Defender can now audit or block local agents on Windows (GA).</p>
           </li>
           <li class="guard reveal">
             <span class="guard-ico" aria-hidden="true">06</span>
@@ -1002,7 +1002,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
             <div class="chips">
               <button class="chip is-active" data-filter="build" data-value="all" aria-pressed="true">All</button>
               <button class="chip" data-filter="build" data-value="CS" aria-pressed="false">Copilot Studio</button>
-              <button class="chip" data-filter="build" data-value="AF" aria-pressed="false">Azure AI Foundry</button>
+              <button class="chip" data-filter="build" data-value="AF" aria-pressed="false">Microsoft Foundry</button>
               <button class="chip" data-filter="build" data-value="GH" aria-pressed="false">GitHub Copilot</button>
             </div>
           </div>
@@ -1037,45 +1037,46 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
             <tbody>
               <tr>
                 <th scope="row">Jira &amp; Confluence</th>
-                <td><span class="pill pill-mcp">MCP</span> Atlassian Rovo MCP Server <span class="muted">(GA Feb 2026 · OAuth 2.1)</span></td>
-                <td>Honours account permissions — scope of agent = scope of its credential.</td>
+                <td><span class="pill pill-mcp">MCP</span> Atlassian MCP Server v2 <span class="muted">(OAuth 2.1)</span></td>
+                <td>Honours account permissions — scope of agent = scope of its credential. Build on <code>/v2/mcp</code>: v1 users move automatically on 1 March 2027.</td>
               </tr>
               <tr>
                 <th scope="row">SonarQube</th>
                 <td><span class="pill pill-mcp">MCP</span> Official SonarQube MCP Server</td>
-                <td>Quality gates, issues, hotspots; native AI CodeFix / Remediation Agent to orchestrate.</td>
+                <td>OAuth on Server 2026.6+. Quality gates, issues, hotspots; native AI CodeFix / Remediation Agent to orchestrate.</td>
               </tr>
               <tr>
                 <th scope="row">GitHub Enterprise</th>
                 <td><span class="pill pill-mcp">MCP</span> GitHub MCP + REST/GraphQL + webhooks</td>
-                <td>Advanced Security; native Copilot coding / autofix agents available.</td>
+                <td>Advanced Security; native Copilot cloud and autofix agents available. Agentic Workflows are GA, read-only by default.</td>
               </tr>
               <tr>
                 <th scope="row">Azure / Azure DevOps</th>
-                <td><span class="pill pill-mcp">MCP</span> Azure DevOps MCP + REST/SDK + managed identity</td>
+                <td><span class="pill pill-mcp">MCP</span> Azure DevOps remote MCP (Entra) + REST/SDK + managed identity</td>
                 <td>Pipelines, releases, Key Vault, deployments.</td>
               </tr>
               <tr>
                 <th scope="row">Veracode</th>
-                <td><span class="pill pill-rest">REST</span> Findings / SCA / Pipeline APIs + CI plugins</td>
-                <td>Wrap read endpoints as OpenAPI tools.</td>
+                <td><span class="pill pill-mcp">MCP</span> Official server in Veracode CLI 2.59+ <span class="muted">(Dec 2026)</span> + REST</td>
+                <td>MCP covers static scans and Fix; wrap the Findings and SCA APIs for the rest.</td>
               </tr>
               <tr>
                 <th scope="row">Sonatype Nexus</th>
-                <td><span class="pill pill-rest">REST</span> Repository + IQ Server (Lifecycle / Firewall)</td>
-                <td>Component policy, SBOM, quarantine, waivers.</td>
+                <td><span class="pill pill-mcp">MCP</span> Official dependency-intelligence server + IQ Server REST</td>
+                <td>MCP answers version and risk questions; policy, quarantine and waivers still go through REST.</td>
               </tr>
               <tr>
-                <th scope="row">Prisma Cloud</th>
-                <td><span class="pill pill-rest">REST</span> CSPM / CWPP / IaC APIs + CI/CD plugins</td>
-                <td>Posture, IaC scan, container / runtime alerts.</td>
+                <th scope="row">Cortex Cloud <span class="muted">(was Prisma Cloud)</span></th>
+                <td><span class="pill pill-mcp">MCP</span> Cortex MCP Server + REST + CI/CD plugins</td>
+                <td>Posture, IaC scan, container / runtime alerts. Prisma Cloud customers are being upgraded; plan the API change.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="note reveal">
-          Where no official MCP exists (Veracode, Nexus, Prisma), wrap the REST API as a custom MCP/OpenAPI
-          tool for the Foundry agents. Confirm current vendor MCP availability before building.
+          Every tool in the stack now has an official MCP server, but coverage is uneven. Where an action is
+          missing, above all Nexus quarantine and waivers, wrap the REST API as a custom MCP/OpenAPI tool.
+          Current MCP spec: 2026-07-28. Confirm which revision each vendor supports before building.
         </p>
 
         <h3 class="subhead reveal">Build platforms</h3>
@@ -1087,12 +1088,12 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
           </article>
           <article class="plat-card reveal">
             <span class="plat-tag">AF</span>
-            <h4>Azure AI Foundry / Agent Service</h4>
+            <h4>Microsoft Foundry / Agent Service</h4>
             <p>Code-first, multi-tool orchestration, custom API/MCP wrapping and runtime logic — run network-isolated.</p>
           </article>
           <article class="plat-card reveal">
             <span class="plat-tag">GH</span>
-            <h4>GitHub Copilot coding agent</h4>
+            <h4>GitHub Copilot cloud agent</h4>
             <p>Anything that writes code or operates inside the repo / CI, with code &amp; secret scanning on agent PRs.</p>
           </article>
         </div>
@@ -1309,7 +1310,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 5 7v8c0 6.1 4.4 10.7 11 13 6.6-2.3 11-6.9 11-13V7Z"/><circle cx="16" cy="14" r="3"/><path d="M16 17v4M11 21h10"/></svg>
         </span>
-        <p><strong>DevSecOps Agentic Automation</strong><br>Programme Plan — Draft v1.0, June 2026</p>
+        <p><strong>DevSecOps Agentic Automation</strong><br>Programme Plan — Draft v1.1, December 2026</p>
       </div>
       <div class="footer-meta">
         <p><span class="badge-restricted">Internal — Restricted</span></p>
@@ -1340,7 +1341,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ----------------------------------------------------- AGENT CATALOGUE -- */
-  const BUILD_NAMES = { CS: "Copilot Studio", AF: "Azure AI Foundry", GH: "GitHub Copilot" };
+  const BUILD_NAMES = { CS: "Copilot Studio", AF: "Microsoft Foundry", GH: "GitHub Copilot" };
   const VERB = { L1: "Advise", L2: "Propose", L3: "Act-with-approval" };
 
   // group, groupName, name, desc, tools[], level (accent), levels[] (filter), auto (label), build[]
@@ -1386,14 +1387,14 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
       tools: ["GitHub", "Sonatype Nexus", "CI"], level: "L3", levels: ["L3"], auto: "L3", build: ["GH"], wave: 3 },
 
     { n: 13, g: "E", gn: "Cloud, IaC & Containers", name: "CSPM Drift & Misconfig",
-      desc: "On a Prisma posture alert: explain it, propose an IaC fix, and track the SLA.",
-      tools: ["Prisma Cloud", "Azure", "GitHub"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
+      desc: "On a Cortex Cloud posture alert: explain it, propose an IaC fix, and track the SLA.",
+      tools: ["Cortex Cloud", "Azure", "GitHub"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
     { n: 14, g: "E", gn: "Cloud, IaC & Containers", name: "IaC Security Scan",
       desc: "Scans Terraform / Bicep pre-deploy, blocks high-risk changes, and comments fixes.",
-      tools: ["Prisma Cloud", "GitHub / ADO"], level: "L2", levels: ["L2"], auto: "L2", build: ["AF"], wave: 2 },
+      tools: ["Cortex Cloud", "GitHub / ADO"], level: "L2", levels: ["L2"], auto: "L2", build: ["AF"], wave: 2 },
     { n: 15, g: "E", gn: "Cloud, IaC & Containers", name: "Container & Image Compliance",
-      desc: "Gates images (Prisma + Nexus / ACR) and suggests base-image fixes.",
-      tools: ["Prisma Cloud", "Sonatype Nexus", "ACR"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
+      desc: "Gates images (Cortex Cloud + Nexus / ACR) and suggests base-image fixes.",
+      tools: ["Cortex Cloud", "Sonatype Nexus", "ACR"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
 
     { n: 16, g: "F", gn: "Release & Deploy", name: "Release-Readiness & Change-Gate",
       desc: "Verifies all gates, assembles the change record, and posts a go / no-go.",
@@ -1411,7 +1412,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
 
     { n: 20, g: "H", gn: "Incident Response", name: "Security Incident Response",
       desc: "Triage and enrich the alert, open an incident, draft comms, scope containment, and a postmortem.",
-      tools: ["Prisma", "GitHub", "Azure / Sentinel", "Jira", "Confluence"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
+      tools: ["Cortex Cloud", "GitHub", "Azure / Sentinel", "Jira", "Confluence"], level: "L3", levels: ["L3"], auto: "L3", build: ["AF"], wave: 3 },
 
     { n: 21, g: "I", gn: "Enablement", name: "Secure Pipeline / Golden-Path Scaffold",
       desc: "Scaffolds a compliant pipeline: repo, CI gates, Jira project and Confluence space.",

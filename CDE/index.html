@@ -112,7 +112,7 @@
           <article class="card reveal">
             <div class="card-icon" data-variant="violet" aria-hidden="true">§</div>
             <h3>Regulatory gravity</h3>
-            <p>SBOM mandates, supply-chain integrity (SLSA), EU AI Act and sector rules expect provenance and control over how — and by what — code is produced. Our inner loop must become evidence-grade.</p>
+            <p>EU Cyber Resilience Act incident reporting has applied since 11 September 2026. SBOM mandates, SLSA, the EU AI Act and sector rules expect provenance and control over how — and by what — code is produced. Our inner loop must become evidence-grade.</p>
           </article>
         </div>
 
@@ -520,7 +520,7 @@
           </article>
           <article class="value reveal">
             <h3>Risk avoidance</h3>
-            <p>Containing one material breach or supply-chain incident — average cost in the tens of millions — can pay for the entire program. Insurance and audit posture improve materially.</p>
+            <p>The average breach now costs $4.99M globally and $11.5M in the US (IBM, 2026). Avoiding one or two at US cost levels covers much or all of the program. Insurance and audit posture improve materially.</p>
           </article>
           <article class="value reveal">
             <h3>Rationalization</h3>
@@ -530,15 +530,15 @@
 
         <div class="cost-basis reveal">
           <h3 class="mini-head">Cost basis — benchmarked against real CDE tooling</h3>
-          <p>The dominant cost of a CDE is <strong>Azure compute for ephemeral, auto-stopped workspaces</strong> — not platform licensing. A tool like <strong>Coder</strong>, GitHub Codespaces or Microsoft Dev Box adds a comparatively small per-seat orchestration layer on top of compute you already pay Azure for.</p>
+          <p>The dominant cost of a CDE is <strong>Azure compute for ephemeral, auto-stopped workspaces</strong> — not platform licensing. A tool like <strong>Coder</strong>, or GitHub Codespaces adds a comparatively small per-seat orchestration layer on top of compute you already pay Azure for.</p>
           <div class="cost-table">
-            <div class="cost-row cost-head"><span>Cost component</span><span>Per dev / mo</span><span>Pricing basis (list, Jun 2026)</span></div>
+            <div class="cost-row cost-head"><span>Cost component</span><span>Per dev / mo</span><span>Pricing basis (list, Dec 2026)</span></div>
             <div class="cost-row"><span>CDE compute &amp; storage (Azure, ephemeral)</span><span>$120–180</span><span>8 vCPU / 32 GB at ~160 active hrs/mo with auto-shutdown &amp; reserved capacity</span></div>
-            <div class="cost-row"><span>Workspace orchestration — e.g. Coder</span><span>$3–6</span><span>Coder Premium / Codespaces / Dev Box service — small next to compute</span></div>
+            <div class="cost-row"><span>Workspace orchestration — e.g. Coder</span><span>$3–6</span><span>Coder Premium or Codespaces service; planning figure, Coder quotes per user</span></div>
             <div class="cost-row"><span>Egress proxy, Key Vault, Sentinel, gateway</span><span>$25–40</span><span>Azure platform services + SIEM log ingestion</span></div>
             <div class="cost-row cost-total"><span>Blended run-rate</span><span>~$165</span><span>&asymp; $6M / yr at 3,000 developers, plus the platform team (~$2M/yr)</span></div>
           </div>
-          <p class="cost-foot">Reference list pricing: <strong>GitHub Codespaces</strong> compute from $0.18/core-hr + $0.07/GB-mo storage · <strong>Microsoft Dev Box</strong> ~$138–629/mo compute + $19–152/mo storage per box · <strong>Coder</strong> Premium licensed separately and runs on your own Azure compute (no public per-seat list price — quote via sales). Ephemeral auto-shutdown and reserved/savings-plan capacity are what keep the compute line affordable; validate with a paid pilot before committing.</p>
+          <p class="cost-foot">Reference list pricing: <strong>GitHub Codespaces</strong> compute $0.18/hr for 2 cores ($0.09/core-hr; $0.72/hr for 8 cores) + $0.07/GB-mo storage · <strong>Coder</strong> Premium licensed separately and runs on your own Azure compute (no public per-seat list price — quote via sales); its AI gateway and agent governance are included. <strong>Microsoft Dev Box</strong> is no longer an option for new builds: it is closing down and retires on 18 September 2028, with Windows 365 as Microsoft's suggested path. Ephemeral auto-shutdown and reserved/savings-plan capacity are what keep the compute line affordable; validate with a paid pilot before committing.</p>
         </div>
       </div>
     </section>

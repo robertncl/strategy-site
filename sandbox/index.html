@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="An enterprise comparison of the sandbox (isolated code-execution) options across GitHub Copilot, Microsoft Copilot Studio, and Azure AI Foundry — what each one is, how they isolate AI-generated code, and when to use which." />
+  <meta name="description" content="An enterprise comparison of the sandbox (isolated code-execution) options across GitHub Copilot, Microsoft Copilot Studio, and Microsoft Foundry — what each one is, how they isolate AI-generated code, and when to use which." />
   <title>Sandboxes for Agentic AI — Copilot · Copilot Studio · Foundry</title>
   <link rel="stylesheet" href="../_acme/tokens.css" />
   <link rel="stylesheet" href="styles.css" />
@@ -29,7 +29,7 @@
     <!-- 01 — TITLE -->
     <section class="slide slide--title" id="s1" data-label="Title">
       <div class="wrap">
-        <p class="eyebrow reveal">Agentic AI · Secure code execution</p>
+        <p class="eyebrow reveal">Agentic AI · Secure code execution · December 2026</p>
         <h1 class="reveal">Where should AI <span class="grad">run its code?</span></h1>
         <p class="lede reveal">Every agentic feature now writes and executes code, processes files, and runs
           tools on your behalf. The question is no longer <em>whether</em> — it's <b>in which sandbox</b>.
@@ -37,7 +37,7 @@
         <div class="title-meta reveal">
           <span class="pill">GitHub Copilot sandboxes</span>
           <span class="pill">Copilot Studio code interpreter</span>
-          <span class="pill">Azure AI Foundry</span>
+          <span class="pill">Microsoft Foundry</span>
         </div>
         <p class="scrollcue reveal" aria-hidden="true">Scroll or press → to begin</p>
       </div>
@@ -54,7 +54,7 @@
         <div class="stat-row">
           <div class="stat reveal"><span class="stat__num">100%</span><span class="stat__lbl">of agentic actions execute model-generated code or tool calls</span></div>
           <div class="stat reveal"><span class="stat__num">3</span><span class="stat__lbl">distinct sandbox surfaces in the GitHub + Microsoft stack</span></div>
-          <div class="stat reveal"><span class="stat__num">1</span><span class="stat__lbl">shared isolation substrate underneath them all</span></div>
+          <div class="stat reveal"><span class="stat__num">1</span><span class="stat__lbl">contract behind them all: isolated, ephemeral, egress-gated</span></div>
         </div>
         <p class="foot reveal">A sandbox is the contract that lets you say <b>yes</b> to autonomy: an isolated,
           ephemeral environment where AI can act freely and still touch nothing it shouldn't.</p>
@@ -104,12 +104,12 @@
           </div>
           <div class="lane reveal">
             <span class="lane__tag">For builders &amp; pros</span>
-            <h3>Azure AI Foundry</h3>
-            <p>Code-first agents with a sandboxed Python tool and per-session VM-isolated hosted agents,
+            <h3>Microsoft Foundry</h3>
+            <p>Formerly Azure AI Foundry. Code-first agents with a sandboxed Python tool and per-session VM-isolated hosted agents,
               wired into your Azure project.</p>
           </div>
         </div>
-        <p class="foot reveal">All three converge on the same plumbing — covered on the architecture slide.</p>
+        <p class="foot reveal">All three keep the same promise with different machinery — covered on the architecture slide.</p>
       </div>
     </section>
 
@@ -118,43 +118,43 @@
       <div class="wrap wrap--wide">
         <p class="kicker reveal">Option 1 · For developers</p>
         <h2 class="reveal">GitHub Copilot — local &amp; cloud sandboxes.</h2>
-        <p class="body reveal">In public preview (June 2026), Copilot can run inside an isolated sandbox so the
-          agent can touch code, tools, the filesystem, and the network <em>safely</em> — either contained
-          on your own machine or in a throwaway cloud box.</p>
+        <p class="body reveal">Both are generally available: local sandboxing since 7 October 2026, cloud sandboxes
+          since 28 October. They are separate technologies with separate settings — one restricts Copilot
+          on your machine, the other moves the whole session off it.</p>
         <div class="cards">
           <article class="card card--gh reveal">
             <header><h3>Local sandbox</h3><span class="card__tag">On your machine</span></header>
-            <p>Enable with <code>/sandbox enable</code> in the Copilot CLI. Restricts the agent's access to
-              filesystem, network, and system capabilities — macOS, Linux &amp; Windows.</p>
+            <p>Turn on with <code>/sandbox enable</code>. OS-level limits on commands and local MCP
+              servers — macOS, Linux, Windows 11. Lighter than a VM; built-in file tools and remote MCP run outside it.</p>
             <ul>
-              <li>No extra cost on Copilot seats</li>
-              <li>Policy via Intune / MDM</li>
-              <li>Keeps execution on-box</li>
+              <li>Off by default; included in the seat</li>
+              <li>Managed settings can require it and fail closed</li>
+              <li>Can mask credentials behind a local proxy</li>
             </ul>
           </article>
           <article class="card card--gh reveal">
             <header><h3>Cloud sandbox</h3><span class="card__tag">Ephemeral Linux</span></header>
-            <p>Launch with <code>copilot --cloud</code> for a fully isolated, ephemeral Linux box hosted by
-              GitHub. Sessions are Active, Stopped, or Deleted — resume across devices.</p>
+            <p>The default home for cloud sessions started from github.com, mobile, Slack, Teams, the app,
+              IDEs, or <code>copilot --cloud</code>. GitHub-hosted Linux, resumable from snapshots.</p>
             <ul>
-              <li>Built on Azure Container Apps</li>
+              <li>Metered since 23 Nov: about $0.04 per 10 minutes*</li>
               <li>Parallel, off-machine compute</li>
-              <li>Inherits cloud-agent policy</li>
+              <li>Same firewall as the cloud agent</li>
             </ul>
           </article>
           <article class="card card--gh reveal">
-            <header><h3>Coding agent</h3><span class="card__tag">PR-gated</span></header>
-            <p>The coding agent works in an ephemeral environment powered by GitHub Actions — one container
-              per task. Nothing merges without human review.</p>
+            <header><h3>Cloud agent on Actions</h3><span class="card__tag">PR-gated</span></header>
+            <p>Issues assigned to Copilot and <code>@copilot</code> on pull requests still run on GitHub
+              Actions, as do custom setup steps. Nothing merges without human review.</p>
             <ul>
-              <li>Per-task isolation</li>
+              <li>Per-task runner</li>
               <li>Human approval to merge</li>
               <li>Self-hosted runners via ARC</li>
             </ul>
           </article>
         </div>
-        <p class="foot reveal">GitHub owns the identity, policy, and billing layer; the isolation runs on
-          Azure. Org admins gate access with the <b>Cloud Sandbox access policy</b>.</p>
+        <p class="foot reveal">One <b>Copilot in the cloud</b> policy now replaces the separate cloud switches.
+          <span class="muted">*2 vCPU / 4 GiB. Compute draws on the Actions entitlement, so an AI-credits budget does not cap it.</span></p>
       </div>
     </section>
 
@@ -167,7 +167,7 @@
           Low-code makers get real data analysis and file processing — Excel, Word, PowerPoint, PDF — without
           ever leaving the Power Platform, and without the agent touching anything outside the session.</p>
         <div class="feat-grid">
-          <div class="feat reveal"><h3>Isolated VMs</h3><p>Runs in Microsoft-hosted, isolated virtual machines on Azure; each session is separated from others and from core services.</p></div>
+          <div class="feat reveal"><h3>Isolated VMs</h3><p>Runs in Microsoft-hosted, isolated virtual machines; each session is separated from others and from core services.</p></div>
           <div class="feat reveal"><h3>No network</h3><p>Strict constraints block external network access, system commands, and unauthorized file operations by design.</p></div>
           <div class="feat reveal"><h3>Live-monitored</h3><p>All executed code is scanned in real time; suspicious activity terminates the session and alerts security teams.</p></div>
           <div class="feat reveal"><h3>Ephemeral</h3><p>Compute is created for the session and disposed of afterward — no data persistence between runs.</p></div>
@@ -180,10 +180,10 @@
     </section>
 
     <!-- 07 — AZURE AI FOUNDRY -->
-    <section class="slide" id="s7" data-label="Azure AI Foundry">
+    <section class="slide" id="s7" data-label="Microsoft Foundry">
       <div class="wrap wrap--wide">
         <p class="kicker reveal">Option 3 · For builders &amp; pros</p>
-        <h2 class="reveal">Azure AI Foundry — code interpreter &amp; hosted agents.</h2>
+        <h2 class="reveal">Microsoft Foundry — code interpreter &amp; hosted agents.</h2>
         <p class="body reveal">Code-first agents get a sandboxed Python tool: the Foundry model writes and runs
           code iteratively for data analysis, math, and chart generation, with files uploaded in and artifacts
           downloaded out. Available across the Python, C#, JavaScript, Java &amp; REST SDKs.</p>
@@ -192,7 +192,7 @@
           <div class="feat reveal"><h3>Hyper-V isolation</h3><p>Each session is isolated by a hardware-level Hyper-V boundary; concurrent conversations get separate sessions.</p></div>
           <div class="feat reveal"><h3>No egress</h3><p>The sandbox can't make outbound network requests and doesn't inherit your agent's subnet configuration.</p></div>
           <div class="feat reveal"><h3>Region-pinned</h3><p>Runs in the same Azure region as your Foundry project — predictable data residency.</p></div>
-          <div class="feat reveal"><h3>Hosted agents</h3><p>Deployed agents run in per-session VM-isolated sandboxes, reaching tools via a managed Toolbox MCP endpoint.</p></div>
+          <div class="feat reveal"><h3>Hosted agents</h3><p>Deployed agents run in per-session VM-isolated sandboxes, each with its own Entra agent identity, reaching tools via a managed toolbox MCP endpoint.</p></div>
           <div class="feat reveal"><h3>Custom control</h3><p>Need custom packages or a VNet? The custom code interpreter gives you control over the runtime &amp; isolation model.</p></div>
         </div>
         <p class="foot reveal">Sessions stay active up to <b>1 hour</b> with a <b>30-minute</b> idle timeout, and bill
@@ -212,47 +212,47 @@
                 <th>Dimension</th>
                 <th class="col-gh">GitHub Copilot</th>
                 <th class="col-cs">Copilot Studio</th>
-                <th class="col-af">Azure AI Foundry</th>
+                <th class="col-af">Microsoft Foundry</th>
               </tr>
             </thead>
             <tbody>
               <tr><td>Primary user</td><td>Developers</td><td>Low-code makers</td><td>Pro / code-first builders</td></tr>
-              <tr><td>What runs</td><td>Shell + repo edits, coding agent</td><td>Python on business files</td><td>Python: analysis, math, charts</td></tr>
+              <tr><td>What runs</td><td>Shell, repo edits, cloud agent</td><td>Python on business files</td><td>Python: analysis, math, charts</td></tr>
               <tr><td>Where</td><td>Local box <em>or</em> GitHub cloud</td><td>Microsoft-hosted Azure VM</td><td>Your Foundry project's region</td></tr>
-              <tr><td>Isolation</td><td>Local restrictions / ACA sandbox</td><td>Isolated VM per session</td><td>Hyper-V boundary per session</td></tr>
-              <tr><td>Network</td><td>Restricted / policy-gated</td><td>No external access</td><td>No outbound egress</td></tr>
-              <tr><td>Lifecycle</td><td>Ephemeral; resume / per-task</td><td>Ephemeral; disposed after use</td><td>≤1 hr, 30-min idle timeout</td></tr>
-              <tr><td>Governance</td><td>Org access policy + Intune/MDM</td><td>Tenant admin; off by default</td><td>Azure RBAC + project controls</td></tr>
-              <tr><td>Maturity</td><td>Public preview (Jun 2026)</td><td>GA, admin-enabled</td><td>GA tool; custom CI option</td></tr>
+              <tr><td>Isolation</td><td>Local: OS-level limits. Cloud: GitHub-hosted sandbox</td><td>Isolated VM per session</td><td>Hyper-V boundary per session</td></tr>
+              <tr><td>Network</td><td>Local: policy. Cloud: firewall + allowlist</td><td>No external access</td><td>No outbound egress</td></tr>
+              <tr><td>Lifecycle</td><td>Per session; snapshots and resume</td><td>Ephemeral; disposed after use</td><td>≤1 hr, 30-min idle timeout</td></tr>
+              <tr><td>Governance</td><td>Cloud policy + enterprise managed settings</td><td>Tenant admin; off by default</td><td>Azure RBAC + project controls</td></tr>
+              <tr><td>Maturity</td><td>GA (October 2026)</td><td>GA, admin-enabled</td><td>GA tool; custom interpreter option</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="foot reveal">Different doors into the same building — choose by who's building and what they run.</p>
+        <p class="foot reveal">Same contract, different machinery — choose by who's building and what they run.</p>
       </div>
     </section>
 
     <!-- 09 — SHARED ARCHITECTURE -->
-    <section class="slide slide--accent" id="s9" data-label="Shared substrate">
+    <section class="slide slide--accent" id="s9" data-label="Under the hood">
       <div class="wrap wrap--wide">
         <p class="kicker reveal">Under the hood</p>
-        <h2 class="reveal">One isolation engine powers all three.</h2>
-        <p class="body reveal">Whatever the front door, the untrusted code lands in the same place: an
-          ephemeral, Hyper-V-isolated container on <b>Azure Container Apps</b>. That convergence is the
-          strategic point — you're standardizing on one proven substrate.</p>
+        <h2 class="reveal">One contract. Three different engines.</h2>
+        <p class="body reveal">The promise is shared; the strength of the wall is not. Only Foundry documents a
+          <b>Hyper-V boundary</b> (Azure Container Apps dynamic sessions). Copilot's local sandbox is
+          operating-system restrictions, so standardize on the contract and check each engine.</p>
         <div class="flow reveal">
-          <div class="node node--gh">Copilot<small>local + cloud</small></div>
-          <div class="node node--cs">Copilot Studio<small>code interpreter</small></div>
-          <div class="node node--af">Foundry<small>agents + hosted</small></div>
+          <div class="node node--gh">Copilot<small>OS limits / hosted Linux</small></div>
+          <div class="node node--cs">Copilot Studio<small>isolated VM</small></div>
+          <div class="node node--af">Foundry<small>Hyper-V sessions</small></div>
           <span class="arrow">→</span>
-          <div class="node node--hub">Azure Container Apps<small>dynamic sessions / sandboxes</small></div>
+          <div class="node node--hub">One contract<small>isolated, egress-gated</small></div>
           <span class="arrow">→</span>
-          <div class="node">Hyper-V<small>ephemeral, no egress</small></div>
+          <div class="node">Your estate<small>stays outside</small></div>
         </div>
         <ul class="checklist checklist--tight reveal">
-          <li data-ok>Per-session, hardware-level isolation — destroyed when the task ends</li>
-          <li data-ok>Network egress denied (or tightly policy-gated) by default</li>
-          <li data-ok>Compute scoped to one conversation / task — no shared, long-lived state</li>
-          <li data-ok>Same posture whether the caller is a dev, a maker, or a service</li>
+          <li data-ok>Per-session isolation — VM-level for Copilot Studio and Foundry, OS-level for Copilot on a laptop</li>
+          <li data-ok>Egress denied in both interpreters; firewall-gated in Copilot cloud; policy-set in Copilot local</li>
+          <li data-ok>Compute scoped to one conversation or task; Copilot cloud snapshots persist until deleted</li>
+          <li data-ok>Same review questions whether the caller is a dev, a maker, or a service</li>
         </ul>
       </div>
     </section>
@@ -289,7 +289,7 @@
               <span class="match__why">Code interpreter for low-code business agents</span>
             </div>
             <div class="match match--af" data-key="af">
-              <div class="match__top"><span class="match__name">Azure AI Foundry</span><span class="match__pct" data-pct>—</span></div>
+              <div class="match__top"><span class="match__name">Microsoft Foundry</span><span class="match__pct" data-pct>—</span></div>
               <span class="match__track"><span class="match__fill" data-fill></span></span>
               <span class="match__why">Code-first agents with full isolation control</span>
             </div>
@@ -308,12 +308,12 @@
         <p class="body reveal">A sandbox isn't one control — it's a stack of them. The same layers show up,
           in different combinations, across all three offerings.</p>
         <div class="feat-grid">
-          <div class="feat reveal"><h3>Hardware isolation</h3><p>Hyper-V / VM boundaries separate each session from other sessions and from the host platform.</p></div>
-          <div class="feat reveal"><h3>Ephemerality</h3><p>Created per task, destroyed after — there is nothing persistent for an attacker to land on.</p></div>
+          <div class="feat reveal"><h3>Hardware isolation</h3><p>VM boundaries separate hosted sessions from each other and the host. Local Copilot sandboxing is lighter: OS-level only.</p></div>
+          <div class="feat reveal"><h3>Ephemerality</h3><p>Created per session, disposed after. Set a retention rule for Copilot cloud snapshots, which persist and bill.</p></div>
           <div class="feat reveal"><h3>No / gated egress</h3><p>Outbound network is denied or policy-controlled, cutting exfiltration and malware-pull paths.</p></div>
           <div class="feat reveal"><h3>Least-privilege data</h3><p>The runtime sees only the inputs explicitly attached — not tenant data or ambient secrets.</p></div>
           <div class="feat reveal"><h3>Runtime monitoring</h3><p>Executed code is scanned for malicious patterns; suspicious sessions are killed and alerted.</p></div>
-          <div class="feat reveal"><h3>Human gates</h3><p>Coding-agent changes need review before merge; admins must opt the capability on.</p></div>
+          <div class="feat reveal"><h3>Human gates</h3><p>Agent pull requests need review before merge; admins opt capabilities on.</p></div>
         </div>
       </div>
     </section>
@@ -325,7 +325,7 @@
         <h2 class="reveal">Enterprise controls, not a free-for-all.</h2>
         <div class="grid-2">
           <ul class="checklist reveal">
-            <li data-ok>Copilot cloud sandboxes gated by an <b>org access policy</b>; local enforced via Intune/MDM</li>
+            <li data-ok>Copilot cloud gated by one <b>Copilot in the cloud</b> policy; local required through enterprise managed settings (server, MDM, or file)</li>
             <li data-ok>Copilot Studio code interpreter is <b>off by default</b> — tenant admin opts in per environment</li>
             <li data-ok>Foundry sandboxes inherit Azure RBAC, region pinning, and project-level controls</li>
             <li data-ok>Execution traces, prompts, and outputs are logged for audit across the board</li>
@@ -349,8 +349,8 @@
         <h2 class="reveal">A pragmatic, low-risk rollout.</h2>
         <ol class="timeline">
           <li class="reveal"><span class="timeline__no">1</span><div><h3>Frame · Weeks 1–2</h3><p>Map who needs to run AI code — developers, makers, services — and match each to a sandbox surface. Confirm region &amp; data-residency needs.</p></div></li>
-          <li class="reveal"><span class="timeline__no">2</span><div><h3>Enable · Weeks 3–4</h3><p>Turn on the Copilot cloud-sandbox access policy and Copilot Studio code interpreter in a pilot environment. Stand up a Foundry project for code-first teams.</p></div></li>
-          <li class="reveal"><span class="timeline__no">3</span><div><h3>Govern · Weeks 5–7</h3><p>Wire Intune/MDM policy, Azure RBAC, and audit-log routing. Define which environments allow execution and review the human-gate steps.</p></div></li>
+          <li class="reveal"><span class="timeline__no">2</span><div><h3>Enable · Weeks 3–4</h3><p>Turn on the Copilot in the cloud policy and Copilot Studio code interpreter in a pilot environment. Stand up a Foundry project for code-first teams.</p></div></li>
+          <li class="reveal"><span class="timeline__no">3</span><div><h3>Govern · Weeks 5–7</h3><p>Require local sandboxing in managed settings with <code>failIfUnavailable</code>, then wire Azure RBAC, compute budgets and audit-log routing. Define which environments allow execution and review the human-gate steps.</p></div></li>
           <li class="reveal"><span class="timeline__no">4</span><div><h3>Scale · Quarter 2+</h3><p>Make sandboxed execution the default path for agentic work; track usage, sessions, and cost; expand from pilots to the wider org.</p></div></li>
         </ol>
       </div>
@@ -362,9 +362,9 @@
         <p class="kicker reveal">Honest about trade-offs</p>
         <h2 class="reveal">Risks &amp; mitigations.</h2>
         <div class="risk-grid">
-          <div class="risk reveal"><h3>Preview surface</h3><p>Copilot sandboxes are public preview and may change. Pilot deliberately; avoid betting critical workflows on preview-only behavior yet.</p></div>
+          <div class="risk reveal"><h3>Local is not a VM</h3><p>Copilot's local sandbox skips built-in file tools and remote MCP servers. Use the cloud sandbox or a microVM for untrusted repos.</p></div>
           <div class="risk reveal"><h3>No egress = limits</h3><p>Locked-down networking blocks legitimate API calls too. Use Foundry's custom code interpreter or connectors when controlled egress is genuinely required.</p></div>
-          <div class="risk reveal"><h3>Cost &amp; sessions</h3><p>Cloud sandboxes and Foundry sessions bill on top of usage; concurrent conversations spawn separate sessions. Monitor and consolidate.</p></div>
+          <div class="risk reveal"><h3>Cost &amp; sessions</h3><p>Copilot cloud compute and Foundry sessions bill on top of tokens, and an AI-credits budget caps neither. Set an Actions budget too.</p></div>
           <div class="risk reveal"><h3>Sovereign gaps</h3><p>Copilot Studio code interpreter is public-cloud only today (no GCC / GCC High). Validate regional &amp; sovereign coverage before committing regulated workloads.</p></div>
         </div>
       </div>
@@ -380,7 +380,7 @@
           report adoption, isolation posture, and cost back to this group.</p>
         <div class="title-meta reveal">
           <span class="pill pill--solid">Right sandbox per audience</span>
-          <span class="pill pill--solid">One proven substrate</span>
+          <span class="pill pill--solid">One contract to audit</span>
           <span class="pill pill--solid">Autonomy you can govern</span>
         </div>
         <p class="foot reveal">Let agents act — inside a box you control.</p>

@@ -50,6 +50,13 @@ environment. Before presenting, validate against a scan of your own images and y
 | `ENG_RATE` — loaded engineering cost / hour | `$100` | Finance / engineering cost model |
 | `REDUCTION` — share of CVE work removed on hardened images | `0.95` | Compare scanner output before/after a pilot |
 
+Market facts were refreshed in December 2026: CVE volume from
+[NVD data on DataHub](https://datahub.io/core/software-vulnerabilities-cve), time-to-exploit from VulnCheck as
+reported by eSecurity Planet, and product coverage from Chainguard's
+[Assemble](https://www.chainguard.dev/assemble26-announcements) and
+[Assemble London](https://www.chainguard.dev/assemble26-london-announcements) announcements. The earlier
+"3 days median to exploit" had no source and was replaced.
+
 The CVE-comparison bars on slide 7 are hard-coded in `index.html` (the `--w` widths and labels) —
 update them alongside the calculator rates with counts from your own images.
 

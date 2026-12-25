@@ -165,7 +165,7 @@ code { color: var(--acme-color-text) !important; }
       <div style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Research report &middot; Agent security</div>
     </div>
     <h1 style="font-size:64px;line-height:1.03;letter-spacing:-0.025em;margin:0">Controlling GitHub Copilot: what gateways, sandboxes and harnesses actually cover</h1>
-    <p style="font-size:20px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 78%, transparent);margin:0;max-width:720px">A landscape and threat map for teams running Copilot's agentic surfaces. Between October 2025 and July 2026, working exploits were demonstrated against Copilot Chat, the Copilot cloud agent and its peers &mdash; and the controls that vendors ship for them each stop short in a documented, specific place.</p>
+    <p style="font-size:20px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 78%, transparent);margin:0;max-width:720px">A landscape and threat map for teams running Copilot's agentic surfaces. Between August 2025 and October 2026, working exploits were demonstrated against Copilot Chat, the Copilot cloud agent and its peers &mdash; and the controls that vendors ship for them each stop short in a documented, specific place.</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
       <span class="tag tag-outline">Prompt injection</span>
       <span class="tag tag-neutral">AI gateway</span>
@@ -177,9 +177,9 @@ code { color: var(--acme-color-text) !important; }
   </div>
   <div style="display:flex;flex-direction:column;gap:14px;font-size:13px;color:color-mix(in srgb, var(--color-text) 60%, transparent);padding-bottom:8px">
     <div style="height:1px;background:linear-gradient(to right, var(--color-divider), transparent)"></div>
-    <div>Compiled 31 July 2026</div>
-    <div>Sources current as of the dates cited; vendor documentation read 31 July 2026</div>
-    <div>38 sources &middot; primary vendor docs, one CSA research note, one researcher disclosure, secondary trade press</div>
+    <div>Compiled 31 July 2026 &middot; refreshed 25 December 2026</div>
+    <div>Sources current as of the dates cited; vendor documentation read 31 July or December 2026, as marked per source</div>
+    <div>50 sources &middot; primary vendor docs, one CSA research note, one researcher disclosure, secondary trade press</div>
     <div>Stance: neutral. No architecture is recommended.</div>
   </div>
 </header>
@@ -204,7 +204,7 @@ code { color: var(--acme-color-text) !important; }
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">02</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">Copilot's firewall is scoped narrower than most teams assume</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">GitHub's own documentation states the agent firewall applies only to processes the agent starts via its Bash tool &mdash; not to MCP servers, not to configured setup steps, and only inside the Actions appliance. It also warns that sophisticated attacks may bypass it.<sup><a href="#s1">1</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">GitHub's own documentation states the agent firewall applies to processes the agent starts via its Bash tool, inside an Actions runner or a cloud sandbox. Apart from the built-in Playwright server in cloud sandboxes, it does not cover MCP servers, nor configured setup steps. It also warns that sophisticated attacks may bypass it.<sup><a href="#s1">1</a></sup></p>
       <span class="tag tag-accent" style="align-self:flex-start">Established &mdash; vendor documentation</span>
     </div>
 
@@ -218,7 +218,7 @@ code { color: var(--acme-color-text) !important; }
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">04</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">Isolation moved off the shared kernel</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">By February 2026 the practitioner consensus reported across sandbox vendors and researchers was that Docker/runc isolation is not the right default for AI-generated code; microVMs (Firecracker, Kata) and gVisor are.<sup><a href="#s18">18</a></sup> GitHub's own answer &mdash; local and cloud sandboxes for Copilot CLI &mdash; is still public preview.<sup><a href="#s3">3</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">By February 2026 the practitioner consensus reported across sandbox vendors and researchers was that Docker/runc isolation is not the right default for AI-generated code; microVMs (Firecracker, Kata) and gVisor are.<sup><a href="#s18">18</a></sup> GitHub's own answer reached general availability in October 2026: cloud sandboxes, plus local sandboxing that is OS-level, lighter than a VM, and off by default.<sup><a href="#s39">39</a><a href="#s40">,40</a></sup></p>
       <span class="tag tag-accent-2" style="align-self:flex-start">Contested &mdash; &ldquo;consensus&rdquo; asserted by secondary sources</span>
     </div>
 
@@ -232,7 +232,7 @@ code { color: var(--acme-color-text) !important; }
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="font-size:13px;color:var(--color-accent);letter-spacing:0.1em">06</div>
       <h3 style="font-size:22px;margin:0;line-height:1.2">Defaults are permissive by design</h3>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">Org-level firewall settings arrived in April 2026, but all three ship as &ldquo;Let repositories decide&rdquo; to preserve existing behaviour &mdash; so an untouched organization has not enforced anything.<sup><a href="#s4">4</a><a href="#s1">,1</a></sup></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">Org-level firewall settings arrived in April 2026, but two default to &ldquo;Let repositories decide&rdquo; and the third lets repositories add their own rules &mdash; so an untouched organization has not enforced anything. Local sandboxing is off by default too.<sup><a href="#s4">4</a><a href="#s1">,1</a></sup></p>
       <span class="tag tag-accent" style="align-self:flex-start">Established &mdash; changelog + documentation</span>
     </div>
 
@@ -250,7 +250,7 @@ code { color: var(--acme-color-text) !important; }
   <div style="max-width:760px;display:flex;flex-direction:column;gap:16px">
     <h2 style="font-size:30px;margin:0 0 4px">What this report is, and what it is not</h2>
     <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The subject is GitHub Copilot &mdash; its cloud agent, its CLI, its code review agent and the policy surfaces GitHub exposes around them. Everything else (gateways, sandbox primitives, harness designs, MCP) appears as context for controlling Copilot, not as a market survey in its own right.</p>
-    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Load-bearing claims are taken from primary sources where one exists: vendor documentation, changelog entries, the researchers' own disclosure, and the Cloud Security Alliance research note that reproduces its detail. Where only secondary reporting or a vendor blog exists, the claim is labelled as such and the disagreement is left visible rather than averaged away. Product capability statements were read from vendor documentation on 31 July 2026; agentic tooling changes weekly, so verify anything you intend to rely on as a control.</p>
+    <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Load-bearing claims are taken from primary sources where one exists: vendor documentation, changelog entries, the researchers' own disclosure, and the Cloud Security Alliance research note that reproduces its detail. Where only secondary reporting or a vendor blog exists, the claim is labelled as such and the disagreement is left visible rather than averaged away. Product capability statements were read from vendor documentation on 31 July 2026, and those marked in the source list were re-read or added in December 2026; agentic tooling changes weekly, so verify anything you intend to rely on as a control.</p>
     <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">No architecture is recommended. Section 06 lists what we could not establish.</p>
   </div>
 </section>
@@ -265,7 +265,7 @@ code { color: var(--acme-color-text) !important; }
     <span class="tag tag-accent" style="align-self:flex-start;margin-top:4px">Primary sources</span>
   </div>
   <div style="max-width:860px;display:flex;flex-direction:column;gap:24px">
-    <h2 style="font-size:30px;margin:0">Nine months of working exploits</h2>
+    <h2 style="font-size:30px;margin:0">Fourteen months of working exploits</h2>
     <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The pattern across these incidents is consistent: the agent reads attacker-controlled text, treats it as instruction, and uses a legitimate channel to move data out. Network egress controls that look for unusual destinations see nothing, because the exfiltration route is the same GitHub API the agent uses for all normal work.<sup><a href="#s6">6</a></sup></p>
 
     <div style="overflow-x:auto">
@@ -325,10 +325,17 @@ code { color: var(--acme-color-text) !important; }
             <td>Prompt injection against AI-powered developer tooling in CI/CD, reported as exploited in the wild</td>
             <td>Not listed in CISA KEV at time of publication</td>
           </tr>
+          <tr>
+            <td style="white-space:nowrap">6 Oct 2026</td>
+            <td>Cryptographic Context Injection</td>
+            <td>Copilot CLI</td>
+            <td>One fetched page carries encrypted instructions that the agent decrypts in its own shell; needs autopilot and a permissive model. A full <code>.env.prod</code> left in 28 seconds</td>
+            <td><span class="tag tag-outline">No CVE</span> GitHub validated it but declined to treat it as a vulnerability<sup><a href="#s43">43</a></sup></td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <div style="font-size:12px;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Sources: <a href="#s10">10</a>, <a href="#s11">11</a>, <a href="#s6">6</a>, <a href="#s7">7</a>, <a href="#s16">16</a>, <a href="#s30">34</a>, <a href="#s25">27</a>, <a href="#s15">15</a>. CVSS values as scored by the assigning party.</div>
+    <div style="font-size:12px;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Sources: <a href="#s10">10</a>, <a href="#s11">11</a>, <a href="#s6">6</a>, <a href="#s7">7</a>, <a href="#s16">16</a>, <a href="#s30">34</a>, <a href="#s25">27</a>, <a href="#s15">15</a>, <a href="#s43">43</a>. CVSS values as scored by the assigning party.</div>
 
     
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:16px">
@@ -443,33 +450,37 @@ code { color: var(--acme-color-text) !important; }
         <h4 style="margin:0;font-size:18px">Injection filtering</h4>
         <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">GitHub documents filtering hidden characters before user input reaches the agent, giving HTML comments in issues as the example.<sup><a href="#s2">2</a></sup> Note the tension with section 01: the April 2026 exploit used precisely a hidden HTML comment.</p>
       </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h4 style="margin:0;font-size:18px">Unattended runs</h4>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 80%, transparent)">A pull request opened under Copilot's own app identity needs one more approval, by default, where the repository already requires approvals. Each automation gets only the tools you select for it.<sup><a href="#s2">2</a></sup></p>
+      </div>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
       <h3 style="font-size:22px;margin:0">The agent firewall, and its four documented edges</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Internet access is limited by default, with a recommended allowlist covering OS package repositories, container registries, language package registries, certificate authorities and Playwright browser downloads. Blocked requests surface as a warning on the pull request showing the address and the command that tried it.<sup><a href="#s1">1</a><a href="#s5">,5</a></sup> As of April 2026, organization owners can set <em>Enable firewall</em>, <em>Recommended allowlist</em> and <em>Allow repository custom rules</em> at org level and maintain an org custom allowlist that repositories cannot delete from &mdash; and each of those three settings defaults to &ldquo;Let repositories decide.&rdquo;<sup><a href="#s4">4</a><a href="#s1">,1</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Internet access is limited by default, with a recommended allowlist covering OS package repositories, container registries, language package registries, certificate authorities and Playwright browser downloads. Blocked requests surface as a warning on the pull request showing the address and the command that tried it.<sup><a href="#s1">1</a><a href="#s5">,5</a></sup> As of April 2026, organization owners can set <em>Enable firewall</em>, <em>Recommended allowlist</em> and <em>Allow repository custom rules</em> at org level and maintain an org custom allowlist that repositories cannot delete from. The first two default to &ldquo;Let repositories decide&rdquo;; the third defaults to &ldquo;Enabled&rdquo;, so repositories can widen the list.<sup><a href="#s4">4</a><a href="#s1">,1</a></sup></p>
       <div style="padding:var(--space-8);border-radius:var(--radius-md);background:var(--color-surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px">
         <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent)">From GitHub's own limitations section</div>
         <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55;color:color-mix(in srgb, var(--color-text) 85%, transparent)">
-          <div>&mdash; Applies only to processes the agent starts via its Bash tool. Not MCP servers. Not configured setup steps.</div>
-          <div>&mdash; Operates only inside the GitHub Actions appliance environment.</div>
+          <div>&mdash; Applies to processes the agent starts via its Bash tool. In cloud sandboxes it also covers the built-in Playwright MCP server. Not other MCP servers. Not configured setup steps.</div>
+          <div>&mdash; Operates only where Copilot runs: a GitHub Actions runner or a cloud sandbox.</div>
           <div>&ldquo;Sophisticated attacks may bypass the firewall, potentially allowing unauthorized network access and data exfiltration.&rdquo;</div>
           <div>&mdash; Disabling it lets Copilot connect to any host.</div>
         </div>
-        <div style="font-size:12px;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Quoted and paraphrased from GitHub Docs, read 31 July 2026.<sup><a href="#s1">1</a></sup></div>
+        <div style="font-size:12px;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Quoted and paraphrased from GitHub Docs, re-read December 2026.<sup><a href="#s1">1</a></sup></div>
       </div>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Two consequences follow directly, and both are ours rather than GitHub's. First, MCP traffic needs its own control &mdash; the firewall will not cover it. Second, because the firewall lives inside the Actions appliance, it is not a substitute for enterprise egress policy on developer machines or self-hosted runners.</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Two consequences follow directly, and both are ours rather than GitHub's. First, MCP traffic needs its own control &mdash; the firewall will not cover it. Second, because the firewall lives inside the runner or cloud sandbox, it is not a substitute for enterprise egress policy on developer machines or self-hosted runners.</p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
-      <h3 style="font-size:22px;margin:0">MCP: policy exists, per-server granularity is newer</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">GitHub now documents MCP management, an MCP registry, MCP server access configuration and MCP allowlist enforcement as administrative surfaces, and Visual Studio 2026 reads an allowlist of approved MCP servers configured through Copilot enterprise policy &mdash; connections to servers not on the list are blocked in the editor.<sup><a href="#s27">30</a><a href="#s1">,1</a></sup> Community guidance from the 2025 preview period describes the older situation, when the practical route to &ldquo;only these servers&rdquo; was an on/off MCP policy combined with firewall and perimeter egress allowlisting.<sup><a href="#s32">37</a></sup> If you are writing policy now, check which of these applies to your plan rather than trusting either account.</p>
+      <h3 style="font-size:22px;margin:0">MCP: per-server allowlists are now enforceable</h3>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Since 6 August 2026, enterprise managed settings accept <code style="font-size:14px;color:var(--color-accent-300)">allowedMcpServers</code> and <code style="font-size:14px;color:var(--color-accent-300)">deniedMcpServers</code>, matched by URL or by exact command, and fail closed on a malformed policy. Matching by name is a convenience, not a control: users can rename servers.<sup><a href="#s42">42</a></sup> GitHub also documents MCP management, an MCP registry, MCP server access configuration and MCP allowlist enforcement as administrative surfaces, and Visual Studio 2026 reads an allowlist of approved MCP servers configured through Copilot enterprise policy &mdash; connections to servers not on the list are blocked in the editor.<sup><a href="#s27">30</a><a href="#s1">,1</a></sup> Community guidance from the 2025 preview period describes the older situation, when the practical route to &ldquo;only these servers&rdquo; was an on/off MCP policy combined with firewall and perimeter egress allowlisting.<sup><a href="#s32">37</a></sup> If you are writing policy now, check which of these applies to your plan rather than trusting either account.</p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
-      <h3 style="font-size:22px;margin:0">Copilot's own sandboxes &mdash; useful, and labelled preview</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">GitHub ships two isolation options for Copilot CLI. <strong style="font-weight:500">Local sandboxing</strong> (<code style="font-size:14px;color:var(--color-accent-300)">/sandbox enable</code>) restricts filesystem, network and system capability access on the developer's own machine; it runs on macOS and Linux, with Windows on Insiders builds, and isolation behaviour differs per platform because each OS uses a different backend. Policies can be centrally enforced through Intune or another MDM. <strong style="font-weight:500">Cloud sandboxing</strong> (<code style="font-size:14px;color:var(--color-accent-300)">copilot --cloud</code>) runs sessions in isolated ephemeral Linux environments built on Azure Container Apps Sandboxes, with GitHub supplying identity, policy and billing; an org or enterprise owner must enable the Cloud Sandbox access policy, and cloud sandbox policy shares configuration with cloud agent policy. Local sandboxing is included in the seat; cloud sandboxing is metered on compute-seconds, GiB-seconds of memory and GiB-months of snapshot storage.<sup><a href="#s3">3</a></sup></p>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The documentation carries a public-preview notice. Independent commentary in July 2026 made the same point in operational terms: usable, but not something to present as a settled compliance boundary without verifying current behaviour for your own OS and CLI build.<sup><a href="#s26">29</a></sup></p>
+      <h3 style="font-size:22px;margin:0">Copilot's own sandboxes &mdash; now GA, and still two different things</h3>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">GitHub ships two isolation options, and describes them as separate technologies. <strong style="font-weight:500">Local sandboxing</strong> (<code style="font-size:14px;color:var(--color-accent-300)">/sandbox enable</code>, GA 7 October 2026) applies operating-system limits to the commands and local MCP servers Copilot starts on macOS, Linux and recent Windows 11. It is included in the seat and off by default; enterprise managed settings can require it, and <code style="font-size:14px;color:var(--color-accent-300)">sandbox.failIfUnavailable</code> makes it fail closed.<sup><a href="#s39">39</a><a href="#s40">,40</a></sup> <strong style="font-weight:500">Cloud sandboxes</strong> (GA 28 October 2026<sup><a href="#s49">49</a></sup>) run the whole session in an isolated Linux environment that GitHub hosts, under a single &ldquo;Copilot in the cloud&rdquo; policy, and follow the cloud agent's firewall settings. Compute has been billed since 23 November, from the Actions entitlement rather than an AI-credits budget.<sup><a href="#s41">41</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Read the edges before calling either one a compliance boundary. Locally, built-in file tools run outside the sandbox and follow its policy on a best-effort basis, and remote MCP servers are never sandboxed. Issues assigned to Copilot and <code style="font-size:14px;color:var(--color-accent-300)">@copilot</code> on pull requests still run on GitHub Actions.<sup><a href="#s40">40</a><a href="#s41">,41</a></sup></p>
     </div>
   </div>
 </section>
@@ -493,8 +504,8 @@ code { color: var(--acme-color-text) !important; }
         <table class="table">
           <thead><tr><th>Gateway</th><th>Licence / hosting</th><th>Reported strength</th><th>Reported limitation</th></tr></thead>
           <tbody>
-            <tr><td>LiteLLM</td><td>MIT, self-hosted</td><td>Open-source default for routing; virtual keys and budgets; full control of deployment and data flow</td><td>You own infrastructure, scaling and availability; observability basic by default</td></tr>
-            <tr><td>Portkey</td><td>MIT gateway + hosted control plane</td><td>Governance, guardrails and deep observability; integrates external content-safety and jailbreak-detection engines at the gateway</td><td>Enterprise governance features sit in higher tiers; heavier than a prototype needs</td></tr>
+            <tr><td>LiteLLM</td><td>MIT, self-hosted</td><td>Open-source default for routing; virtual keys and budgets; full control of deployment and data flow</td><td>You own infrastructure, scaling and availability; two PyPI releases were compromised in March 2026, so pin versions</td></tr>
+            <tr><td>Portkey (Palo Alto Networks since May 2026)</td><td>Open-source gateway + hosted control plane</td><td>Governance, guardrails and deep observability; integrates external content-safety and jailbreak-detection engines at the gateway</td><td>Enterprise governance features sit in higher tiers; heavier than a prototype needs</td></tr>
             <tr><td>Kong AI Gateway</td><td>Proprietary, self-managed or Konnect</td><td>AI traffic under the same API management, plugins and PII redaction as the rest of your APIs</td><td>Mismatched to AI-first teams with no existing Kong estate</td></tr>
             <tr><td>Cloudflare AI Gateway</td><td>Proprietary, managed edge</td><td>Near-zero-ops caching, observability and fallbacks at the edge</td><td>Weaker value outside the Cloudflare ecosystem; lighter feature set</td></tr>
             <tr><td>Envoy AI Gateway</td><td>Apache-2.0, self-hosted</td><td>Kubernetes and Envoy primitives for AI traffic &mdash; infrastructure layer, not product layer</td><td>Not a product-level control plane on its own</td></tr>
@@ -507,14 +518,14 @@ code { color: var(--acme-color-text) !important; }
 
     <div style="display:flex;flex-direction:column;gap:16px">
       <h3 style="font-size:20px;margin:0">The Copilot-specific catch</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">A gateway can only govern traffic you can point at it. With Copilot on GitHub's own model endpoints, the model call is GitHub's to make, not yours to proxy. GitHub does document bring-your-own-key paths &mdash; &ldquo;use your own API keys&rdquo; at organization and enterprise level, and BYOK model providers for Copilot CLI, the Copilot app and the SDK &mdash; which is the documented seam through which model traffic could be routed to a provider endpoint you control.<sup><a href="#s1">1</a></sup> Whether that yields gateway-level enforcement for your plan and surfaces is exactly the question to put to GitHub in writing; we could not establish it from public documentation.</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">A gateway can only govern traffic you can point at it. With Copilot on GitHub's own model endpoints, the model call is GitHub's to make, not yours to proxy. GitHub does document bring-your-own-key paths &mdash; &ldquo;use your own API keys&rdquo; at organization and enterprise level, and BYOK model providers for Copilot CLI, the Copilot app and the SDK &mdash; which is the documented seam through which model traffic could be routed to a provider endpoint you control.<sup><a href="#s1">1</a></sup> Enterprise and organization custom models now accept any OpenAI-compatible provider for Copilot Chat, the CLI and IDEs, but the feature is still in public preview.<sup><a href="#s44">44</a></sup> It adds a route; we found nothing that forces every surface onto it, so ask GitHub in writing.</p>
       <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Separately, GitHub documents allowlist guidance for Copilot endpoints behind a corporate firewall or proxy, plus subscription-based network routing for attributing Copilot traffic to an enterprise &mdash; perimeter controls rather than gateway controls, and explicitly incomplete on their own: allowlisting the Copilot URLs is not enough if the network blocks GitHub more broadly.<sup><a href="#s5">5</a></sup></p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px">
       <h3 style="font-size:20px;margin:0">MCP gateways: the tool plane</h3>
       <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">An MCP gateway proxies between agents and MCP servers, enforcing authentication, per-tool RBAC, allow/deny lists, rate limits on tool invocations and structured audit before a call reaches a downstream system.<sup><a href="#s56">25</a></sup> The threats it addresses are protocol-specific and not covered by a generic API gateway: tool poisoning through instructions hidden in tool descriptions, tool redefinition after approval (&ldquo;rug pull&rdquo;), and cross-server shadowing where a malicious server impersonates a trusted one.<sup><a href="#s62">28</a></sup></p>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Two transport facts matter for policy writing. Per the MCP specification's 2025-11-25 revision, SSE is deprecated in favour of streamable HTTP, and stdio &mdash; appropriate for local developer use &mdash; provides no network-level authentication to bind a call to an identity, so it should not be the production transport for shared servers; streamable HTTP with OAuth 2.1 and PKCE is the supported remote path.<sup><a href="#s24">26</a></sup> The failure mode is not hypothetical: <span style="color:var(--color-accent-300)">CVE-2026-33032</span> (CVSS 9.8, May 2026) was an MCP message endpoint that did not authenticate command-execution requests at all.<sup><a href="#s25">27</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">Three transport facts matter for policy writing. The current MCP revision is 2026-07-28: it drops the initialize handshake and session IDs, and requires <code style="font-size:14px;color:var(--color-accent-300)">Mcp-Method</code> and <code style="font-size:14px;color:var(--color-accent-300)">Mcp-Name</code> headers, so a gateway can apply policy without parsing the body.<sup><a href="#s45">45</a></sup> Older gateways may not understand it yet. SSE was already deprecated in favour of streamable HTTP in 2025-11-25, and stdio &mdash; appropriate for local developer use &mdash; provides no network-level authentication to bind a call to an identity, so it should not be the production transport for shared servers; streamable HTTP with OAuth 2.1 and PKCE is the supported remote path.<sup><a href="#s24">26</a></sup> The failure mode is not hypothetical: <span style="color:var(--color-accent-300)">CVE-2026-33032</span> (CVSS 9.8, May 2026) was an MCP message endpoint that did not authenticate command-execution requests at all.<sup><a href="#s25">27</a></sup></p>
       <p style="margin:0;font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 60%, transparent)">Caveat on this subsection: most available MCP-gateway comparisons are published by MCP-gateway vendors. The threat categories are consistent across them and match the OWASP taxonomy; specific product capabilities should be verified independently.</p>
     </div>
   </div>
@@ -549,7 +560,7 @@ code { color: var(--acme-color-text) !important; }
     
     <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
       <h3 style="font-size:20px;margin:0">What shipped for developer machines</h3>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The isolation question moved onto the laptop in January 2026, when Docker Desktop 4.58 began giving each agent its own microVM through the native hypervisor &mdash; virtualization.framework on macOS, Hyper-V on Windows &mdash; with a private Docker daemon and network isolation, listing Claude Code, Codex, Copilot, Gemini and Kiro among supported agents.<sup><a href="#s19">19</a></sup> Anthropic's Claude Code takes a different route, backing its sandboxed bash tool with Seatbelt or bubblewrap plus a network proxy.<sup><a href="#s20">20</a></sup> For teams standardising on devcontainers, the same inventory notes the dev-container spec as the common wrapper.<sup><a href="#s20">20</a></sup></p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The isolation question moved onto the laptop in January 2026, when Docker Desktop 4.58 began giving each agent its own microVM through the native hypervisor &mdash; virtualization.framework on macOS, Hyper-V on Windows &mdash; with a private Docker daemon and network isolation, listing Claude Code, Codex, Copilot, Gemini and Kiro among supported agents.<sup><a href="#s19">19</a></sup> Docker Sandboxes now also inject credentials from a host-side proxy and let administrators govern network, files and MCP tools; local stdio MCP servers still run on the host.<sup><a href="#s50">50</a></sup> Anthropic's Claude Code takes a different route, backing its sandboxed bash tool with Seatbelt or bubblewrap plus a network proxy.<sup><a href="#s20">20</a></sup> For teams standardising on devcontainers, the same inventory notes the dev-container spec as the common wrapper.<sup><a href="#s20">20</a></sup></p>
       <p style="margin:0;font-size:16px;line-height:1.65;color:color-mix(in srgb, var(--color-text) 82%, transparent)">The limit of this layer is worth stating plainly, because it is where sandbox marketing tends to over-promise: isolation bounds what escapes the environment. It does not bound what a hijacked agent does <em>with</em> the authority it legitimately holds inside that environment. The Comment and Control exfiltration route &mdash; the GitHub API the agent is supposed to use &mdash; would survive a perfect sandbox.</p>
     </div>
     
@@ -583,7 +594,7 @@ code { color: var(--acme-color-text) !important; }
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <h4 style="margin:0;font-size:18px">Least agency, not just least privilege</h4>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">OWASP's framing for agentic systems limits not only what an agent can reach but how far it may act without checking back, paired with observability tied to a verified agent identity. Autonomy is earned rather than granted by default.<sup><a href="#s14">14</a></sup></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent)">OWASP moved Excessive Agency up to third in its 2026 LLM Top 10, behind Prompt Injection, still first.<sup><a href="#s48">48</a></sup> Its framing for agentic systems limits not only what an agent can reach but how far it may act without checking back, paired with observability tied to a verified agent identity. Autonomy is earned rather than granted by default.<sup><a href="#s14">14</a></sup></p>
       </div>
     </div>
 
@@ -634,7 +645,7 @@ code { color: var(--acme-color-text) !important; }
           <td><span class="tag tag-neutral">None</span></td>
           <td><span class="tag tag-accent-2">Partial</span></td>
           <td><span class="tag tag-accent-2">Partial</span></td>
-          <td>Copilot's agent firewall explicitly excludes MCP servers</td>
+          <td>Copilot's firewall excludes most MCP servers; managed allowlists now limit which ones run</td>
         </tr>
         <tr>
           <td>Supply-chain compromise of actions and dependencies</td>
@@ -643,7 +654,7 @@ code { color: var(--acme-color-text) !important; }
           <td><span class="tag tag-accent-2">Partial</span></td>
           <td><span class="tag tag-neutral">None</span></td>
           <td><span class="tag tag-accent">Primary</span></td>
-          <td>SHA pinning is a manual discipline; the Trivy&rarr;LiteLLM chain began with one unpinned step</td>
+          <td>Actions lockfiles went GA in October 2026 and can be required, but do not judge whether a dependency is safe. <code>pull_request_target</code> is blocked by default in public repositories only<sup><a href="#s46">46</a><a href="#s47">,47</a></sup></td>
         </tr>
         <tr>
           <td>Excessive agency &mdash; unreviewed writes and merges (ASI03)</td>
@@ -661,7 +672,7 @@ code { color: var(--acme-color-text) !important; }
           <td><span class="tag tag-accent">Primary</span></td>
           <td><span class="tag tag-neutral">None</span></td>
           <td><span class="tag tag-accent-2">Partial</span></td>
-          <td>Copilot's own sandboxes are public preview; local isolation differs per OS</td>
+          <td>Copilot's local sandbox is OS-level and off by default; only cloud sessions leave the machine</td>
         </tr>
         <tr>
           <td>Untraceable agent activity / weak attribution</td>
@@ -715,7 +726,7 @@ code { color: var(--acme-color-text) !important; }
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:17px">Whether BYOK gives you real gateway enforcement</div>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 75%, transparent)">GitHub documents bring-your-own-key paths for several Copilot surfaces, but we could not establish from public documentation which surfaces route all model traffic through a customer-controlled endpoint, or whether completions and agent calls behave the same way. This is the single highest-value question to resolve before designing a gateway-centred control.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 75%, transparent)">Custom models now cover Copilot Chat, the CLI and IDEs in public preview,<sup><a href="#s44">44</a></sup> but we could not establish from public documentation which surfaces route all model traffic through a customer-controlled endpoint, or whether completions and agent calls behave the same way. This is the single highest-value question to resolve before designing a gateway-centred control.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:17px">Exploitation in the wild</div>
@@ -734,9 +745,9 @@ code { color: var(--acme-color-text) !important; }
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px 48px;font-size:14px;line-height:1.55">
 
-    <div id="s1" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">1</span><span>GitHub Docs, <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-firewall" target="_blank" rel="noreferrer">Customizing or disabling the firewall for GitHub Copilot cloud agent</a> &mdash; read 31 Jul 2026. <span class="tag tag-outline">Primary</span></span></div>
+    <div id="s1" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">1</span><span>GitHub Docs, <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-firewall" target="_blank" rel="noreferrer">Customizing or disabling the firewall for GitHub Copilot cloud agent</a> &mdash; re-read Dec 2026. <span class="tag tag-outline">Primary</span></span></div>
 
-    <div id="s2" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">2</span><span>GitHub Docs, <a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noreferrer">Risks and mitigations for GitHub Copilot cloud agent</a> &mdash; read 31 Jul 2026. <span class="tag tag-outline">Primary</span></span></div>
+    <div id="s2" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">2</span><span>GitHub Docs, <a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noreferrer">Risks and mitigations for GitHub Copilot cloud agent</a> &mdash; re-read Dec 2026. <span class="tag tag-outline">Primary</span></span></div>
 
     <div id="s3" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">3</span><span>GitHub Docs, <a href="https://docs.github.com/en/copilot/concepts/about-cloud-and-local-sandboxes" target="_blank" rel="noreferrer">About cloud and local sandboxes for GitHub Copilot</a> (public preview) &mdash; read 31 Jul 2026. <span class="tag tag-outline">Primary</span></span></div>
 
@@ -810,8 +821,32 @@ code { color: var(--acme-color-text) !important; }
 
     <div id="s2b" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">38</span><span>Secondary write-up of the &ldquo;RoguePilot&rdquo; Copilot/Codespaces finding attributed to Orca Research, Feb&ndash;Mar 2026. <span class="tag tag-neutral">Unverified &mdash; no primary advisory located</span></span></div>
 
+    <div id="s39" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">39</span><span>GitHub Changelog, <a href="https://github.blog/changelog/2026-10-07-local-sandboxing-for-github-copilot-now-generally-available/" target="_blank" rel="noreferrer">Local sandboxing for GitHub Copilot now generally available</a>, 7 Oct 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s40" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">40</span><span>GitHub Docs, <a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes" target="_blank" rel="noreferrer">About cloud and local sandboxes for GitHub Copilot</a> &mdash; read Dec 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s41" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">41</span><span>GitHub Docs, <a href="https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud" target="_blank" rel="noreferrer">What&rsquo;s changing with Copilot in the cloud</a> &mdash; read Dec 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s42" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">42</span><span>GitHub Changelog, <a href="https://github.blog/changelog/2026-08-06-mcp-allowlists-in-enterprise-managed-settings/" target="_blank" rel="noreferrer">MCP allowlists in enterprise managed settings</a>, 6 Aug 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s43" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">43</span><span>Adversa AI, <a href="https://adversa.ai/blog/cryptographic-context-injection-github-copilot/" target="_blank" rel="noreferrer">Cryptographic Context Injection against GitHub Copilot CLI</a>, 6 Oct 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s44" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">44</span><span>GitHub Docs, <a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/enable-custom-models" target="_blank" rel="noreferrer">Enabling custom models for GitHub Copilot in your enterprise</a> &mdash; read Dec 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s45" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">45</span><span>Model Context Protocol, <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noreferrer">Specification changelog, revision 2026-07-28</a> &mdash; read Dec 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s46" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">46</span><span>GitHub Changelog, <a href="https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/" target="_blank" rel="noreferrer">GitHub Actions workflow lockfiles are generally available</a>, 28 Oct 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s47" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">47</span><span>GitHub Changelog, <a href="https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/" target="_blank" rel="noreferrer">Enforcement of the <code>pull_request_target</code> default rule</a>, 2 Nov 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s48" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">48</span><span>Help Net Security, <a href="https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/" target="_blank" rel="noreferrer">OWASP releases the 2026 LLM Top 10</a>, 6 Aug 2026.</span></div>
+
+    <div id="s49" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">49</span><span>GitHub Changelog, <a href="https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/" target="_blank" rel="noreferrer">Work from anywhere with a new connected Copilot cloud experience</a>, 28 Oct 2026. <span class="tag tag-outline">Primary</span></span></div>
+
+    <div id="s50" style="display:flex;gap:12px"><span style="color:var(--color-accent);min-width:22px">50</span><span>Docker Docs, <a href="https://docs.docker.com/sandboxes/security/" target="_blank" rel="noreferrer">Docker Sandboxes security model</a> &mdash; read Dec 2026. <span class="tag tag-outline">Primary</span></span></div>
+
   </div>
-  <p style="margin:32px 0 0;font-size:13px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 55%, transparent);max-width:820px">Where a claim rests on a single secondary source it is marked in the text. CVSS scores are as published by the assigning party. This report describes documented product behaviour as of 31 July 2026 and is not a substitute for testing the controls in your own environment.</p>
+  <p style="margin:32px 0 0;font-size:13px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 55%, transparent);max-width:820px">Where a claim rests on a single secondary source it is marked in the text. CVSS scores are as published by the assigning party. This report describes documented product behaviour as of 25 December 2026 for sources marked December, and 31 July 2026 for the rest. It is not a substitute for testing the controls in your own environment.</p>
 </section>
 
 </div>

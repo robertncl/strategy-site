@@ -44,7 +44,7 @@ python3 -m http.server 8000
 12. **Governance gap** — most AI use is unsupervised, and shadow AI is the expensive part
 13. **Part 3 divider** — What it costs
 14. **Cost of inaction** — breach economics, and the AI-specific slice of them
-15. **Regulatory clock** — SEC disclosure, EU AI Act GPAI obligations, and the EU CRA deadlines
+15. **Regulatory clock** — SEC disclosure, EU AI Act, and the EU CRA deadlines
 16. **Part 4 divider** — What good looks like
 17. **Five controls** — inventory, least privilege, curated dependencies, logging, and a human gate
 18. **First 90 days** — see the estate, cut the blast radius, close the loop
@@ -59,10 +59,12 @@ dates have been subject to amendment.
 | Claim | Source to confirm against |
 |---|---|
 | 19.7% of recommended packages don't exist; 21.7% open-source vs. 5.2% commercial; 205k unique names; 43% recur across runs | Spracklen et al., *"We Have a Package for You!"* — USENIX Security 2025 |
-| $4.44M global / $10.22M US average breach cost; 13% breached AI models or apps; 97% lacked AI access controls; 63% no AI governance policy; +$670K shadow AI | IBM *Cost of a Data Breach Report 2025* (Ponemon) |
-| Prompt injection ranked LLM01 | OWASP *Top 10 for LLM Applications* |
-| CRA Article 14 reporting (24h/72h) from 11 Sep 2026; full application 11 Dec 2027 | EU Cyber Resilience Act, official text / Commission guidance |
-| EU AI Act GPAI obligations in force | EU AI Act implementation timeline — **re-check, this has been amended** |
+| $4.99M global average breach cost (+12%); $1.93M saved by extensive security AI | [IBM *Cost of a Data Breach Report 2026*](https://www.ibm.com/reports/data-breach) |
+| $11.5M US average; 21% had an incident in their own AI models or apps; 92% of those lacked AI access controls; 68% had no AI governance; shadow AI in 43%, averaging $5.39M; prompt injection averaging $5.89M | The same IBM report, **read through summaries** by [Varonis](https://www.varonis.com/blog/ibm-cost-of-a-data-breach-report-2026), [Cycode](https://cycode.com/blog/ibm-cost-of-data-breach-2026/) and [Baker Donelson](https://www.bakerdonelson.com/ten-takeaways-from-ibms-2026-cost-of-a-data-breach-report) — check the full PDF |
+| Copilot CLI sent out a secrets file in 28 seconds (autopilot mode, permissive model) | [Adversa AI, October 2026](https://adversa.ai/blog/cryptographic-context-injection-github-copilot/) |
+| Prompt injection ranked LLM01; excessive agency third | OWASP *Top 10 for LLM Applications 2026* ([summary](https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/)) |
+| CRA Article 14 reporting (24h/72h) in force since 11 Sep 2026; full application 11 Dec 2027 | [European Commission, CRA reporting](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) |
+| EU AI Act: AI Office enforcement powers since 2 Aug 2026; high-risk rules moved to 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I) by the AI Omnibus | [European Commission, AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) |
 | Incident details (Rules File Backdoor, EchoLeak / CVE-2025-32711, Nx "s1ngularity") | Original vendor and researcher write-ups |
 
 The two bar charts on slide 6 (**output vs. review capacity**) are explicitly **illustrative** and

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Architecture diagram: Azure API Management fronts every Azure OpenAI call behind one centralized gateway, while Azure API Center governs what gets published without sitting in the request path." />
+<meta name="description" content="Architecture diagram: Azure API Management fronts every Microsoft Foundry call behind one centralized gateway, while Azure API Center governs what gets published without sitting in the request path." />
 <title>Centralized AI Gateway — Architecture</title>
 <link rel="stylesheet" href="../_acme/tokens.css" />
 <script src="https://unpkg.com/lucide/dist/umd/lucide.js"></script>
@@ -49,7 +49,7 @@
 
   <div style="font:700 11px/1 var(--font-sans);text-transform:uppercase;letter-spacing:0.1em;color:var(--red-400);margin-bottom:10px;">Architecture &middot; engineering review</div>
   <h1 style="font:600 40px/1.1 var(--font-display);letter-spacing:-0.01em;color:var(--gray-50);margin:0 0 10px;">Centralized AI gateway</h1>
-  <div style="font:400 15px/1.5 var(--font-sans);color:var(--gray-400);max-width:100%;">Azure API Management fronts every Azure OpenAI call behind one gateway. Azure API Center governs what gets published &mdash; without sitting in the request path.</div>
+  <div style="font:400 15px/1.5 var(--font-sans);color:var(--gray-400);max-width:100%;">Azure API Management fronts every Microsoft Foundry call behind one gateway. Azure API Center governs what gets published &mdash; without sitting in the request path.</div>
 
   <div style="display:flex;gap:28px;align-items:center;margin-top:22px;flex-wrap:wrap;">
     <div style="display:flex;align-items:center;gap:8px;">
@@ -182,7 +182,7 @@
         <div style="font:600 16px var(--font-display);color:var(--gray-50);letter-spacing:-0.01em;">Azure API Management</div>
       </div>
       <div style="font:700 9px/1 var(--font-sans);text-transform:uppercase;letter-spacing:0.06em;color:#fff;background:var(--red-600);padding:4px 8px;border-radius:999px;white-space:nowrap;display:inline-block;margin-bottom:8px;">Runtime &middot; centralized gateway</div>
-      <div style="font:400 11.5px var(--font-sans);color:var(--gray-400);margin-bottom:12px;">Single ingress for all Azure OpenAI traffic</div>
+      <div style="font:400 11.5px var(--font-sans);color:var(--gray-400);margin-bottom:12px;">Single ingress for all Microsoft Foundry traffic</div>
 
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
         <div style="background:var(--gray-800);border:1px solid var(--gray-700);border-radius:9px;padding:9px 10px;display:flex;flex-direction:column;gap:3px;">
@@ -245,28 +245,28 @@
   </div>
 
   <!-- BACKENDS -->
-  <div style="font:700 11px/1 var(--font-sans);text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);text-align:center;margin-bottom:14px;">Model backends &middot; Azure OpenAI</div>
+  <div style="font:700 11px/1 var(--font-sans);text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);text-align:center;margin-bottom:14px;">Model backends &middot; Microsoft Foundry &middot; gpt-4o family retires by April 2027; confirm regional availability of replacements</div>
   <div style="display:flex;justify-content:center;gap:14px;">
     <div style="width:225px;background:var(--gray-900);border:1px solid var(--gray-700);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 2px rgba(16,24,40,0.08);">
       <div style="display:flex;align-items:center;gap:8px;">
         <i data-lucide="server" style="width:16px;height:16px;color:var(--blue-400);"></i>
         <div style="font:700 14px var(--font-sans);color:var(--gray-50);">East US &mdash; primary</div>
       </div>
-      <div style="font:400 12.5px/1.4 var(--font-sans);color:var(--gray-400);">gpt-4o &middot; gpt-4o-mini &middot; text-embedding-3-large</div>
+      <div style="font:400 12.5px/1.4 var(--font-sans);color:var(--gray-400);">gpt-6-sol &middot; gpt-6-luna &middot; text-embedding-3-large</div>
     </div>
     <div style="width:225px;background:var(--gray-900);border:1px solid var(--gray-700);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 2px rgba(16,24,40,0.08);">
       <div style="display:flex;align-items:center;gap:8px;">
         <i data-lucide="server" style="width:16px;height:16px;color:var(--blue-400);"></i>
         <div style="font:700 14px var(--font-sans);color:var(--gray-50);">Sweden Central &mdash; secondary</div>
       </div>
-      <div style="font:400 12.5px/1.4 var(--font-sans);color:var(--gray-400);">gpt-4o &middot; gpt-4o-mini</div>
+      <div style="font:400 12.5px/1.4 var(--font-sans);color:var(--gray-400);">gpt-6-sol &middot; gpt-6-luna</div>
     </div>
     <div style="width:225px;background:var(--gray-900);border:1px solid var(--gray-700);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 2px rgba(16,24,40,0.08);">
       <div style="display:flex;align-items:center;gap:8px;">
         <i data-lucide="server" style="width:16px;height:16px;color:var(--blue-400);"></i>
         <div style="font:700 14px var(--font-sans);color:var(--gray-50);">West US &mdash; tertiary / failover</div>
       </div>
-      <div style="font:400 12.5px/1.4 var(--font-sans);color:var(--gray-400);">gpt-4o-mini &middot; text-embedding-3-large</div>
+      <div style="font:400 12.5px/1.4 var(--font-sans);color:var(--gray-400);">gpt-6-luna &middot; text-embedding-3-large</div>
     </div>
   </div>
 
