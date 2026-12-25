@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <meta name="description" content="One-page brief: self-host open-weight models on Azure AI Foundry and local hardware to fix agentic token costs and hedge US–China model-access risk." />
+  <meta name="description" content="One-page brief: self-host open-weight models on Microsoft Foundry and local hardware to fix agentic token costs and hedge US–China model-access risk." />
   <title>Own the Weights — One-Page Brief</title>
   <style>
 /* Modernist design system tokens (inlined so this page works offline) */
@@ -344,9 +344,9 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
   <div class="page">
 
     <header class="masthead">
-      <p class="eyebrow">AI Platform Strategy · One-Page Brief</p>
+      <p class="eyebrow">AI Platform Strategy · One-Page Brief · December 2026</p>
       <h1>Own the <span class="hl">weights</span>.</h1>
-      <p class="standfirst">Run <b>open-weight models</b> on <b>Azure AI Foundry</b> and
+      <p class="standfirst">Run <b>open-weight models</b> on <b>Microsoft Foundry</b> and
         <b>local hardware</b> — so agentic AI stops bleeding per-token cost, and no
         government's export policy sits between us and our own roadmap.</p>
     </header>
@@ -366,12 +366,12 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
 
     <section>
       <h2><span class="num">02</span>Problem one — per-token pricing turns success into a cost problem</h2>
-      <p>Frontier list prices run roughly <b>$3–15 per million input tokens and $15–75 per
-        million output</b> — before agentic loops multiply the volume. Usage-based pricing means
-        the marginal cost of "thinking" never falls; vendors reprice, deprecate models
+      <p>Frontier list prices run roughly <b>$2–8 per million input tokens and $10–40 per
+        million output</b> (Sonnet 5.6 to Fable 5.2) — before agentic loops multiply the volume. List prices fell this
+        year, but usage-based billing still grows with every loop; vendors reprice, deprecate models
         mid-project, and rate-limit exactly when agents need burst capacity. Illustrative: a
-        20-developer team with always-on agents can reach ~2B tokens/month — at a blended $8/M
-        that's <b>$16k/month for one team</b>.</p>
+        20-developer team with always-on agents can reach ~2B tokens/month — at Opus 5.6's
+        blended $7.20/M that's <b>$14.4k/month for one team</b>, or about $9k if 90% of input is cached.</p>
       <div class="callout"><b>The meter is the business model — and our agents feed it.</b>
         Renting intelligence by the token is rational for scarce, frontier-grade reasoning. It is
         a terrible deal for the bulk work — refactors, tests, docs, extraction, triage — that
@@ -387,7 +387,7 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
           <div class="panel__head"><h3>United States</h3><span class="geo">Bloc A</span></div>
           <ul class="plain">
             <li data-x>Export-control regimes already treat advanced chips — and frontier <b>model weights</b> — as controlled technology.</li>
-            <li data-x>Federal moves to bar PRC-developed models from government systems; entity lists can extend to customers and regions.</li>
+            <li data-x>A DHS order published in October 2026 excludes <b>DeepSeek</b> from federal civilian systems, including products built on it. A House report in November urged going wider.</li>
             <li data-x>US frontier APIs already block service to a growing list of countries.</li>
           </ul>
         </div>
@@ -409,19 +409,19 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
 
     <section>
       <h2><span class="num">04</span>The hedge — open weights, from three blocs at once</h2>
-      <p>Frontier-class open models now ship from the US, China, and the EU under permissive
-        licenses. Sourcing from all three blocs and running them ourselves is the hedge: no
+      <p>Open models now ship from the US, China, and the EU, but the largest have moved to custom
+        licences; MIT and Apache now mostly cover the smaller tier, plus DeepSeek. Sourcing from all three blocs and running them ourselves is the hedge: no
         single government can switch our stack off.</p>
       <div class="tablewrap">
         <table>
           <thead><tr><th>Model</th><th>Origin</th><th>License</th><th>Why it's in the portfolio</th></tr></thead>
           <tbody>
-            <tr><td>DeepSeek V3 / R1</td><td><span class="origin origin--cn">CN</span></td><td class="lic">MIT</td><td>Frontier-class reasoning at open-weight prices; the model that reset expectations.</td></tr>
-            <tr><td>Qwen 3</td><td><span class="origin origin--cn">CN</span></td><td class="lic">Apache 2.0</td><td>Strong tool use across sizes from 0.6B to 235B — one family for edge to datacenter.</td></tr>
-            <tr><td>Kimi K2</td><td><span class="origin origin--cn">CN</span></td><td class="lic">Modified MIT</td><td>1T-parameter MoE built for agentic tool-calling — a standout on exactly our workload.</td></tr>
-            <tr><td>gpt-oss-120b</td><td><span class="origin origin--us">US</span></td><td class="lic">Apache 2.0</td><td>OpenAI's open-weight reasoner; runs on a single 80&nbsp;GB GPU — or a loaded workstation.</td></tr>
-            <tr><td>Llama 4</td><td><span class="origin origin--us">US</span></td><td class="lic">Llama license</td><td>The ecosystem default — broadest tooling, quantization, and serving support.</td></tr>
-            <tr><td>Mistral / Magistral</td><td><span class="origin origin--eu">EU</span></td><td class="lic">Apache 2.0</td><td>Efficient European option — a third bloc in the portfolio, strong at its size.</td></tr>
+            <tr><td>DeepSeek V4.1 Flash / V4 Pro</td><td><span class="origin origin--cn">CN</span></td><td class="lic">MIT</td><td>Flash (December 2026) for volume, Pro for depth. Barred from US federal systems.</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td><span class="origin origin--cn">CN</span></td><td class="lic">Apache 2.0</td><td>Released 3 December: 1M context in a size a workstation can hold. The 2.4T Qwen3.8 is custom-licensed.</td></tr>
+            <tr><td>Kimi K3.1 Pro</td><td><span class="origin origin--cn">CN</span></td><td class="lic">Custom licence</td><td>2.8T-parameter MoE, 1M context. Internal use is unrestricted; large model-hosting businesses need a separate agreement.</td></tr>
+            <tr><td>gpt-oss-120b</td><td><span class="origin origin--us">US</span></td><td class="lic">Apache 2.0</td><td>Still OpenAI's open-weight release; runs on a single 80&nbsp;GB GPU — or a loaded workstation.</td></tr>
+            <tr><td>Llama 4</td><td><span class="origin origin--us">US</span></td><td class="lic">Llama license</td><td>Broad tooling and serving support, but now an older generation; keep it for compatibility.</td></tr>
+            <tr><td>Mistral Large 4</td><td><span class="origin origin--eu">EU</span></td><td class="lic">Modified MIT</td><td>1T-parameter MoE, 1M context — the European third bloc. Hosting it for others needs a commercial licence.</td></tr>
           </tbody>
         </table>
       </div>
@@ -433,12 +433,12 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
       <h2><span class="num">05</span>The platform — two tiers, one API</h2>
       <div class="cols">
         <div class="panel">
-          <div class="panel__head"><h3>Azure AI Foundry · production</h3><span class="geo">Tenant</span></div>
+          <div class="panel__head"><h3>Microsoft Foundry · production</h3><span class="geo">Tenant</span></div>
           <p><b>Serverless endpoints</b> to start: pay-as-you-go open-weight pricing at a fraction
             of frontier list, zero infrastructure. <b>Managed compute</b> to scale: dedicated GPU
             capacity in our subscription — flat-rate, no per-token meter, no shared rate limits.
             Entra ID, VNet + Private Link, content-safety filters, observability; prompts stay in
-            our tenant, in the region we choose; model versions retire on <b>our</b> schedule.</p>
+            our tenant, in the region we choose; on managed compute, model versions retire on <b>our</b> schedule.</p>
         </div>
         <div class="panel">
           <div class="panel__head"><h3>Local hardware · edge</h3><span class="geo">Desk</span></div>
@@ -459,7 +459,7 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
         <div class="arch__bus" aria-hidden="true"></div>
         <div class="arch__node arch__node--gw">
           <h4>OpenAI-compatible gateway</h4>
-          <p>LiteLLM / Foundry model router — routes on task class, data classification, cost ceiling, fallback order</p>
+          <p>API Management, Azure AI Gateway or LiteLLM — routes on task class, data classification, cost ceiling, fallback order</p>
         </div>
         <div class="arch__bus" aria-hidden="true"></div>
         <div class="arch__tier arch__tier--lanes">
@@ -473,18 +473,18 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
     </section>
 
     <section>
-      <h2><span class="num">06</span>The numbers — every open lane is a step-change cheaper</h2>
+      <h2><span class="num">06</span>The numbers — open lanes undercut the frontier tier, not the light tier</h2>
       <div class="chart">
-        <p class="chart__title">Illustrative blended cost per million tokens — agentic input/output mix</p>
-        <p class="chart__sub">Directional planning figures, not quotes · assumptions below</p>
+        <p class="chart__title">Blended cost per million tokens — 4:1 input to output, no caching</p>
+        <p class="chart__sub">List prices, December 2026; managed and local are planning estimates · assumptions below</p>
         <div class="chart__plot">
           <div class="chart__grid" aria-hidden="true">
             <i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i>
           </div>
           <div class="chart__row">
-            <span class="chart__cat"><b>Frontier closed API</b>rented, metered</span>
-            <div class="chart__track" style="--v:8; --c:var(--lane-frontier)">
-              <div class="chart__bar"></div><span class="chart__val chart__val--in">$8.00</span>
+            <span class="chart__cat"><b>Frontier closed API</b>Opus 5.6, metered</span>
+            <div class="chart__track" style="--v:7.2; --c:var(--lane-frontier)">
+              <div class="chart__bar"></div><span class="chart__val chart__val--in">$7.20</span>
             </div>
           </div>
           <div class="chart__row">
@@ -495,8 +495,14 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
           </div>
           <div class="chart__row">
             <span class="chart__cat"><b>Foundry serverless</b>open weights, elastic</span>
-            <div class="chart__track" style="--v:1.1; --c:var(--lane-serverless)">
-              <div class="chart__bar"></div><span class="chart__val">$1.10</span>
+            <div class="chart__track" style="--v:0.48; --c:var(--lane-serverless)">
+              <div class="chart__bar"></div><span class="chart__val">$0.48</span>
+            </div>
+          </div>
+          <div class="chart__row">
+            <span class="chart__cat"><b>Closed light model</b>GPT-6 Luna, metered</span>
+            <div class="chart__track" style="--v:0.18; --c:var(--lane-frontier)">
+              <div class="chart__bar"></div><span class="chart__val">$0.18</span>
             </div>
           </div>
           <div class="chart__row">
@@ -512,15 +518,15 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
             <span style="left:0%">$0</span><span style="left:25%">$2</span><span style="left:50%">$4</span><span style="left:75%">$6</span><span style="left:100%">$8/M</span>
           </div>
         </div>
-        <p class="chart__notes"><b>Assumptions:</b> frontier — list-price mix at agentic input:output
-          ratios; managed compute — reserved 8×H100-class node serving a DeepSeek-V3-class MoE at
-          ~65% utilization (falls as utilization rises); serverless — DeepSeek-V3-class MaaS blended
-          rate; local — hardware already purchased for development, marginal cost is electricity.</p>
+        <p class="chart__notes"><b>Assumptions:</b> frontier — Opus 5.6 at $4 in / $20 out, before
+          caching; managed compute — mid-2026 planning estimate, not re-quoted: reserved 8×H100-class node
+          serving a large MoE at ~65% utilization; serverless — DeepSeek V4.1 Flash at $0.30 / $1.20
+          (V4 Pro blends to $2.09); light — GPT-6 Luna at $0.10 / $0.50; local — hardware already purchased for development, marginal cost is electricity.</p>
       </div>
-      <p class="foot">The strategic point isn't any single number — it's the <b>shape</b>. Metered
-        frontier pricing scales linearly with agent success; owned capacity amortizes toward zero.
-        Route the bulk 95% of tokens through open lanes and the frontier bill becomes a rounding
-        error instead of the roadmap constraint.</p>
+      <p class="foot">Price alone no longer makes the case: closed light models now undercut open
+        serverless. Open weights earn their place on <b>control</b> — residency, no revocation, fixed
+        capacity — and by keeping bulk tokens off the frontier tier, where Opus 5.6 costs 15× DeepSeek
+        V4.1 Flash.</p>
     </section>
 
     <section>
@@ -543,7 +549,7 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
             <li data-x><b>Frontier gap</b> — hardest reasoning favors closed leaders. <small>The escape-valve lane routes the hardest ~5% out, by policy.</small></li>
             <li data-x><b>Commitment risk</b> — reserved GPUs pay off only when utilized. <small>Start serverless; reserve on observed utilization.</small></li>
             <li data-x><b>Eval burden</b> — model swaps need regression gates. <small>Eval suite in CI is phase-one work.</small></li>
-            <li data-x><b>License &amp; provenance review</b> — per checkpoint. <small>Standing review gate; favored set is MIT/Apache.</small></li>
+            <li data-x><b>License &amp; provenance review</b> — per checkpoint. <small>Standing review gate; MIT/Apache by default, custom licences by sign-off.</small></li>
           </ul>
         </div>
       </div>
@@ -555,7 +561,7 @@ ul.plain li small { display: block; color: var(--ink-dim); font-size: .8rem; }
         <div class="phase"><b>Days 0–30 · Prove</b>
           <ul class="plain">
             <li>Pick two token-heavy workloads (agentic coding, doc/RAG pipeline).</li>
-            <li>Deploy the gateway; wire Foundry serverless DeepSeek/Qwen + local Ollama.</li>
+            <li>Deploy the gateway; wire Foundry serverless DeepSeek/Kimi + local Ollama with Qwen.</li>
             <li>Baseline evals and per-lane cost telemetry from day one.</li>
           </ul>
         </div>

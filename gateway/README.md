@@ -7,10 +7,10 @@ requirements:
    control plane, JWT/OIDC on the data plane, managed identity to backends.
 2. **GitHub Copilot integration (BYOK)** — routing Copilot chat/agent traffic
    through the gateway's OpenAI-compatible endpoint.
-3. **Azure AI Foundry models** — first-class provider support for Foundry
+3. **Microsoft Foundry models** (formerly Azure AI Foundry) — first-class provider support for Foundry
    deployments.
 
-Products covered: Azure API Management AI Gateway, LiteLLM, Portkey,
+Products covered: Azure API Management, Azure AI Gateway, LiteLLM, Portkey,
 Kong AI Gateway, TrueFoundry, Bifrost (Maxim), Cloudflare AI Gateway.
 
 ## Files
@@ -21,6 +21,6 @@ Kong AI Gateway, TrueFoundry, Bifrost (Maxim), Cloudflare AI Gateway.
   diagram: Azure API Management fronting every model call, Azure API Center
   for design-time governance.
 
-Research compiled July 2026 from vendor docs, GitHub changelogs/community
+Research compiled July 2026 and refreshed December 2026 from vendor docs, GitHub changelogs/community
 discussions, and 2026 gateway market comparisons (full source list in the
 deck's Sources section).

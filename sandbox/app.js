@@ -107,7 +107,7 @@
   const matches = Array.from(document.querySelectorAll("#matches .match"));
   const hint    = document.getElementById("pickerHint");
 
-  const NAMES = { gh: "GitHub Copilot", cs: "Copilot Studio", af: "Azure AI Foundry" };
+  const NAMES = { gh: "GitHub Copilot", cs: "Copilot Studio", af: "Microsoft Foundry" };
 
   function recalc() {
     const totals = { gh: 0, cs: 0, af: 0 };

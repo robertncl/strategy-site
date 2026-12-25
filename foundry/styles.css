@@ -1,5 +1,5 @@
 /* ============================================================
-   Stretch the $30 — Copilot × Azure AI Foundry pitch deck
+   Stretch the $30 — Copilot × Microsoft Foundry pitch deck
    Framework-free. Scroll-snap slides + scroll-driven reveals
    with progressive-enhancement fallbacks.
    ============================================================ */
@@ -267,6 +267,9 @@ h3 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin: 0 0 .
   transition: width .9s var(--ease);
 }
 .bar__fill--alt { background: var(--grad); }
+/* too short to hold its value: true width, label outside the bar */
+.bar__fill--sm { min-width: 4px; padding: 0; }
+.bar__fill--sm b { transform: translateX(calc(100% + 10px)); color: var(--m-ink); white-space: nowrap; }
 
 /* ---------- TABLE / MATRIX ---------- */
 .table-wrap { border-radius: 0; border:1px solid var(--stroke); overflow:hidden; background: var(--panel); }

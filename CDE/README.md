@@ -73,11 +73,11 @@ These are **illustrative planning estimates**, but the cost side is built
 bottom-up and benchmarked against real CDE tooling (see the *Cost basis* table
 in the Business Case section). The key insight: the dominant cost is **Azure
 compute for ephemeral, auto-stopped workspaces**, not platform licensing — a
-tool like **Coder** (or GitHub Codespaces / Microsoft Dev Box) is a small
-per-seat layer on top. Reference list pricing used (June 2026):
+tool like **Coder** (or GitHub Codespaces) is a small
+per-seat layer on top. Reference list pricing used (December 2026):
 
-- **GitHub Codespaces** — compute from ~$0.18/core-hr, storage ~$0.07/GB-month
-- **Microsoft Dev Box** — ~$138–629/mo compute + ~$19–152/mo storage per box
+- **GitHub Codespaces** — compute $0.18/hr for a 2-core machine ($0.09/core-hr), storage ~$0.07/GB-month
+- **Microsoft Dev Box** — dropped as an option: [retires 18 September 2028](https://learn.microsoft.com/en-us/azure/dev-box/dev-box-retirement-guide)
 - **Coder** — Premium licensed via sales (no public per-seat price); runs on
   your own Azure compute, so budget the VM cost separately
 

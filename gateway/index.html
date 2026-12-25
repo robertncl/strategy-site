@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="The AI gateway market in 2026 — the top products compared against three enterprise requirements: Microsoft Entra ID access control, GitHub Copilot BYOK integration, and Azure AI Foundry models." />
+<meta name="description" content="The AI gateway market in 2026 — the top products compared against three enterprise requirements: Microsoft Entra ID access control, GitHub Copilot BYOK integration, and Microsoft Foundry models." />
 <meta name="robots" content="noindex" />
 <title>Choosing an AI Gateway — Market Landscape 2026</title>
 <link rel="stylesheet" href="../_modernist/tokens.css" />
@@ -226,7 +226,7 @@
   <!-- ============================ HERO ============================ -->
   <div class="hero" id="top">
     <div class="shell">
-      <p class="eyebrow">Internal · Market research · July 2026</p>
+      <p class="eyebrow">Internal · Market research · December 2026</p>
       <h1>Choosing an AI gateway:<br />the 2026 market, scored against our stack</h1>
       <p class="lede">
         Every serious AI platform now puts a gateway between apps and models — one control
@@ -236,7 +236,7 @@
       <ul class="req-chips">
         <li><span class="dot" aria-hidden="true"></span>Enterprise access control with Microsoft Entra ID</li>
         <li><span class="dot" aria-hidden="true"></span>GitHub Copilot integration (BYOK)</li>
-        <li><span class="dot" aria-hidden="true"></span>Azure AI Foundry models</li>
+        <li><span class="dot" aria-hidden="true"></span>Microsoft Foundry models (formerly Azure AI Foundry)</li>
       </ul>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#comparison">Jump to the comparison
@@ -333,13 +333,13 @@
           <p style="font-size:14px;color:var(--ink-2);margin:0">
             Since 2025 Copilot supports <em>bring-your-own-key</em>: pointing chat and agent
             sessions at your own model endpoint — Azure OpenAI, Microsoft Foundry, Anthropic, or
-            <strong>any OpenAI-compatible gateway</strong>. In June 2026 GitHub extended BYOK to the
-            Copilot coding-agent app, and an enterprise-grade BYOK policy for organizations is in
-            public preview. Routing Copilot through the gateway gives you audit, budgets, and
+            <strong>any OpenAI-compatible gateway</strong>. It now reaches Copilot Chat, the CLI, the
+            Copilot app and IDEs, but not code completions. Enterprise-managed custom models are
+            <strong>still in public preview</strong>; their usage joined the Copilot usage API in November 2026. Routing Copilot through the gateway gives you audit, budgets, and
             data-boundary control over IDE AI traffic.
           </p>
           <ul>
-            <li><strong>Good:</strong> a first-party, documented Copilot BYOK integration (Kong and TrueFoundry publish one; LiteLLM documents the VS Code proxy-override pattern).</li>
+            <li><strong>Good:</strong> a first-party, documented Copilot BYOK integration (Kong, TrueFoundry and Bifrost publish one; LiteLLM documents the VS Code proxy-override pattern).</li>
             <li><strong>Acceptable:</strong> any spec-faithful OpenAI-compatible endpoint — Copilot BYOK accepts a custom base URL and key.</li>
           </ul>
           <div class="callout">
@@ -352,7 +352,7 @@
 
         <article>
           <span class="tag">Requirement 3</span>
-          <h3>Azure AI Foundry models</h3>
+          <h3>Microsoft Foundry models</h3>
           <p style="font-size:14px;color:var(--ink-2);margin:0">
             Foundry (which absorbed Azure OpenAI) is where our models live — GPT, Claude,
             Llama, Mistral, DeepSeek and the rest of the catalog. The gateway must treat it as a
@@ -361,7 +361,7 @@
           <ul>
             <li><strong>Native provider support</strong> for Foundry model deployments, not a generic HTTP passthrough.</li>
             <li><strong>Managed-identity authentication</strong> to Foundry endpoints.</li>
-            <li><strong>Notable:</strong> Foundry now ships a built-in “AI Gateway” configuration that is Azure API Management under the hood — Microsoft's own answer to this requirement.</li>
+            <li><strong>Changed in November:</strong> Foundry now connects to either Azure AI Gateway or API Management, as separate resource types. Connecting one does <em>not</em> route all traffic: only gateway-backed connected models pass through it, so block the direct route with RBAC and private endpoints.</li>
           </ul>
         </article>
       </div>
@@ -374,24 +374,39 @@
       <p class="kicker">The field</p>
       <h2>Top products in the 2026 gateway market</h2>
       <p class="section-lede">
-        Seven products dominate enterprise shortlists this year. Each profile below notes how it
+        Seven products dominated enterprise shortlists this year, and Microsoft added an eighth in November. Each profile below notes how it
         meets — or misses — the three requirements.
       </p>
 
       <div class="products">
         <article class="product lead">
-          <header><h3>Azure API Management · AI Gateway</h3><span class="pick">Best Azure fit</span></header>
+          <header><h3>Azure API Management · AI gateway</h3><span class="pick">Best Azure fit</span></header>
           <p class="meta">Microsoft · Azure PaaS · commercial</p>
           <p class="desc">
             APIM's GenAI gateway capabilities — token limiting, token metrics, semantic caching,
-            load balancing across deployments, content-safety enforcement — applied to AI APIs.
-            It is the engine behind Foundry's built-in AI Gateway, and the architecture we already
+            load balancing across deployments, content-safety enforcement — applied to AI APIs, and
+            now to MCP servers and agent-to-agent APIs. Not deprecated by Azure AI Gateway, and the architecture we already
             drew up: <a href="architecture.html">see the diagram</a>.
           </p>
           <div class="fit">
             <div class="fit-row"><span class="k">Entra</span><span class="v"><span class="yes">✓ Native.</span>Entra everywhere: JWT validation policies, OAuth credential manager, managed identity to backends.</span></div>
             <div class="fit-row"><span class="k">Copilot</span><span class="v"><span class="yes">✓ Yes.</span>Exposes an OpenAI-compatible endpoint Copilot BYOK can target; same Microsoft support chain.</span></div>
-            <div class="fit-row"><span class="k">Foundry</span><span class="v"><span class="yes">✓ Native.</span>One-click Foundry API import wizard; powers Foundry's own gateway feature.</span></div>
+            <div class="fit-row"><span class="k">Foundry</span><span class="v"><span class="yes">✓ Native.</span>Foundry API import wizard; publishes gateway-backed connected models to Foundry projects.</span></div>
+          </div>
+        </article>
+
+        <article class="product">
+          <header><h3>Azure AI Gateway</h3></header>
+          <p class="meta">Microsoft · Azure PaaS · GA November 2026</p>
+          <p class="desc">
+            A standalone product for model and MCP traffic only, split out of API Management. It fronts Foundry,
+            OpenAI, Anthropic, Bedrock and Vertex AI, with per-caller spend policies. Free to 10,000 requests a month;
+            from 1 January 2027, $500 per gateway for up to 10 million.
+          </p>
+          <div class="fit">
+            <div class="fit-row"><span class="k">Entra</span><span class="v"><span class="yes">✓ Native.</span>Entra roles or keys for callers; managed identities can be granted runtime access.</span></div>
+            <div class="fit-row"><span class="k">Copilot</span><span class="v"><span class="part">◐ Generic.</span>OpenAI-compatible and Anthropic Messages APIs; we found no Copilot BYOK guide. Test it.</span></div>
+            <div class="fit-row"><span class="k">Foundry</span><span class="v"><span class="yes">✓ Native.</span>Hub for Foundry projects. Private Link and VNet integration are still in preview.</span></div>
           </div>
         </article>
 
@@ -400,7 +415,7 @@
           <p class="meta">BerriAI · self-hosted proxy · OSS core + enterprise tier</p>
           <p class="desc">
             The most widely adopted open-source gateway: an OpenAI-compatible proxy over 100+
-            providers with virtual keys, budgets, and team management. Huge community; Python-based.
+            providers with virtual keys, budgets, and team management. Pin versions: PyPI releases 1.82.7 and 1.82.8 were malicious for about three hours in March 2026; 1.83.0 is the clean restart.
           </p>
           <div class="fit">
             <div class="fit-row"><span class="k">Entra</span><span class="v"><span class="yes">✓ Yes.</span>Entra SSO for the admin UI, JWT/OIDC auth on the data plane, Entra-group-to-team sync (enterprise).</span></div>
@@ -411,10 +426,11 @@
 
         <article class="product">
           <header><h3>Portkey</h3></header>
-          <p class="meta">Portkey AI · SaaS or self-hosted · gateway open-sourced (Apache 2.0, Mar 2026)</p>
+          <p class="meta">Palo Alto Networks · SaaS or self-hosted · gateway open-sourced (Apache 2.0, Mar 2026)</p>
           <p class="desc">
             Production-safety-focused gateway: guardrails, PII redaction, jailbreak detection, and
-            audit trails built in. 1,800+ models; deployable from the Azure Marketplace.
+            audit trails built in. Palo Alto Networks closed its acquisition on 29 May 2026 and is making it the
+            AI gateway of Prisma AIRS, so confirm the standalone roadmap and pricing.
           </p>
           <div class="fit">
             <div class="fit-row"><span class="k">Entra</span><span class="v"><span class="yes">✓ Yes.</span>Strongest IdP story of the SaaS field: Entra SSO + SCIM auto-provisioning, JWT gateway auth (enterprise plan).</span></div>
@@ -460,7 +476,7 @@
           </p>
           <div class="fit">
             <div class="fit-row"><span class="k">Entra</span><span class="v"><span class="yes">✓ Yes.</span>OIDC including Entra; SAML + RBAC in the enterprise edition; Azure Key Vault for secrets.</span></div>
-            <div class="fit-row"><span class="k">Copilot</span><span class="v"><span class="part">◐ Generic.</span>OpenAI-compatible endpoint should work for BYOK; no dedicated integration docs yet.</span></div>
+            <div class="fit-row"><span class="k">Copilot</span><span class="v"><span class="yes">✓ Documented.</span>Publishes Copilot BYOK docs for the app, CLI and VS Code.</span></div>
             <div class="fit-row"><span class="k">Foundry</span><span class="v"><span class="yes">✓ Yes.</span>Azure provider among 20+ supported.</span></div>
           </div>
         </article>
@@ -470,10 +486,10 @@
           <p class="meta">Cloudflare · edge SaaS · usage-based</p>
           <p class="desc">
             Zero-infrastructure gateway at Cloudflare's edge: caching, rate limiting, retries,
-            unified billing across providers, and a unified REST API (May 2026).
+            unified billing across providers, a unified REST API (May 2026), and access policies (December 2026).
           </p>
           <div class="fit">
-            <div class="fit-row"><span class="k">Entra</span><span class="v"><span class="part">◐ Partial.</span>Gateway auth is its own token header; Entra only indirectly via Cloudflare Access federation — no SCIM/JWT-role model on AI traffic.</span></div>
+            <div class="fit-row"><span class="k">Entra</span><span class="v"><span class="part">◐ Partial.</span>Policies can now set model access and spend caps by Cloudflare Access identity and IdP group. Entra still arrives through Access federation, not natively.</span></div>
             <div class="fit-row"><span class="k">Copilot</span><span class="v"><span class="part">◐ Generic.</span>OpenAI-compatible unified endpoint; no dedicated Copilot story.</span></div>
             <div class="fit-row"><span class="k">Foundry</span><span class="v"><span class="yes">✓ Yes.</span>Azure OpenAI among supported providers.</span></div>
           </div>
@@ -491,25 +507,33 @@
 
       <div class="table-wrap">
         <table>
-          <caption>AI gateways vs. our three requirements (July 2026)</caption>
+          <caption>AI gateways vs. our three requirements (December 2026)</caption>
           <thead>
             <tr>
               <th scope="col">Product</th>
               <th scope="col">Entra ID access control</th>
               <th scope="col">GitHub Copilot (BYOK)</th>
-              <th scope="col">Azure AI Foundry models</th>
+              <th scope="col">Microsoft Foundry models</th>
               <th scope="col">Deployment</th>
               <th scope="col">Licensing</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Azure APIM AI Gateway</th>
+              <th scope="row">Azure API Management</th>
               <td><span class="yes">✓ Native</span><small>JWT policies, credential manager, managed identity</small></td>
               <td><span class="yes">✓ Yes</span><small>OpenAI-compatible endpoint</small></td>
-              <td><span class="yes">✓ Native</span><small>Foundry import wizard; powers Foundry's gateway</small></td>
+              <td><span class="yes">✓ Native</span><small>Import wizard; gateway-backed connected models</small></td>
               <td>Azure PaaS</td>
               <td>Commercial (Azure)</td>
+            </tr>
+            <tr>
+              <th scope="row">Azure AI Gateway</th>
+              <td><span class="yes">✓ Native</span><small>Entra roles or gateway keys</small></td>
+              <td><span class="part">◐ Generic</span><small>OpenAI-compatible; no Copilot guide found</small></td>
+              <td><span class="yes">✓ Native</span><small>Foundry hub; private networking in preview</small></td>
+              <td>Azure PaaS</td>
+              <td>Commercial (billed from Jan 2027)</td>
             </tr>
             <tr>
               <th scope="row">LiteLLM</th>
@@ -520,7 +544,7 @@
               <td>OSS + enterprise</td>
             </tr>
             <tr>
-              <th scope="row">Portkey</th>
+              <th scope="row">Portkey (Palo Alto Networks)</th>
               <td><span class="yes">✓ Yes</span><small>Entra SSO + SCIM + JWT (enterprise plan)</small></td>
               <td><span class="yes">✓ Yes</span><small>OpenAI-compatible endpoint</small></td>
               <td><span class="yes">✓ Native</span><small>Azure Marketplace deploy; 1,800+ models</small></td>
@@ -546,14 +570,14 @@
             <tr>
               <th scope="row">Bifrost (Maxim)</th>
               <td><span class="yes">✓ Yes</span><small>OIDC incl. Entra; SAML/RBAC enterprise</small></td>
-              <td><span class="part">◐ Generic</span><small>OpenAI-compatible; undocumented</small></td>
+              <td><span class="yes">✓ Documented</span><small>BYOK docs: app, CLI, VS Code</small></td>
               <td><span class="yes">✓ Yes</span><small>Azure provider</small></td>
               <td>Self-hosted</td>
               <td>Apache 2.0 + enterprise</td>
             </tr>
             <tr>
               <th scope="row">Cloudflare AI Gateway</th>
-              <td><span class="part">◐ Partial</span><small>Own token header; Entra via CF Access only</small></td>
+              <td><span class="part">◐ Partial</span><small>IdP-group policies via Cloudflare Access</small></td>
               <td><span class="part">◐ Generic</span><small>Unified OpenAI-compatible API</small></td>
               <td><span class="yes">✓ Yes</span><small>Azure OpenAI provider</small></td>
               <td>Edge SaaS</td>
@@ -575,36 +599,36 @@
       <p class="kicker">Verdict</p>
       <h2>Recommendation</h2>
       <p class="section-lede">
-        Five products clear all three requirements. For an Entra-governed, Foundry-hosted,
+        Six products clear all three requirements. For an Entra-governed, Foundry-hosted,
         Copilot-consuming estate, the shortlist orders itself:
       </p>
 
       <div class="verdict">
         <div class="card">
           <p class="rank">1 · Primary</p>
-          <h3>Azure APIM AI Gateway</h3>
-          <p>Azure-native on all three requirements with zero new vendors; it is literally the engine of Foundry's own gateway feature — and the architecture we've already designed.</p>
+          <h3>Azure API Management</h3>
+          <p>Azure-native on all three requirements with zero new vendors, and the architecture we've already designed. Trial Azure AI Gateway beside it; revisit the choice once its private networking leaves preview.</p>
         </div>
         <div class="card">
           <p class="rank">2 · If OSS control matters</p>
           <h3>LiteLLM</h3>
-          <p>Deepest provider coverage and community; Entra SSO, JWT auth and group sync at enterprise tier. Run it behind APIM or standalone in AKS.</p>
+          <p>Deepest provider coverage and community; Entra SSO, JWT auth and group sync at enterprise tier. Run it behind APIM or standalone in AKS, on pinned and scanned images.</p>
         </div>
         <div class="card">
           <p class="rank">3 · If buying, not building</p>
           <h3>Portkey</h3>
-          <p>Best managed enterprise story: Azure Marketplace deploy, Entra SSO + SCIM, built-in guardrails and audit. Enterprise plan required for the identity features.</p>
+          <p>Strong managed story: Entra SSO + SCIM, built-in guardrails and audit. Now part of Palo Alto Networks, so it fits best where Prisma AIRS is already on the roadmap.</p>
         </div>
         <div class="card">
           <p class="rank">Situational</p>
-          <h3>Kong / TrueFoundry</h3>
-          <p>Both publish official Copilot BYOK integrations — first choice if Kong already fronts your APIs, or if you want one gateway spanning LLM + MCP + agents on AKS.</p>
+          <h3>Kong / TrueFoundry / Bifrost</h3>
+          <p>All publish official Copilot BYOK integrations — first choice if Kong already fronts your APIs, or if you want one gateway spanning LLM + MCP + agents on AKS.</p>
         </div>
       </div>
 
       <div class="pattern">
         <h3>The pattern, whichever product wins</h3>
-        <div class="flow" role="img" aria-label="Flow: GitHub Copilot BYOK and internal apps and agents call the AI gateway, which authenticates callers with Entra ID and forwards via managed identity to Azure AI Foundry models.">
+        <div class="flow" role="img" aria-label="Flow: GitHub Copilot BYOK and internal apps and agents call the AI gateway, which authenticates callers with Entra ID and forwards via managed identity to Microsoft Foundry models.">
           <span class="node">Copilot (BYOK) · apps · agents</span>
           <span class="arrow" aria-hidden="true">→</span>
           <span class="node">Entra ID token</span>
@@ -613,7 +637,7 @@
           <span class="arrow" aria-hidden="true">→</span>
           <span class="node">managed identity</span>
           <span class="arrow" aria-hidden="true">→</span>
-          <span class="node">Azure AI Foundry models</span>
+          <span class="node">Microsoft Foundry models</span>
         </div>
         <p>
           Callers — including Copilot pointed at the gateway's OpenAI-compatible endpoint —
@@ -633,16 +657,21 @@
       <h2>Sources</h2>
       <ul class="sources">
         <li><a href="https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities">Microsoft Learn — AI gateway capabilities in Azure API Management</a></li>
-        <li><a href="https://learn.microsoft.com/en-us/azure/foundry/configuration/enable-ai-api-management-gateway-portal">Microsoft Learn — Configure AI Gateway in Foundry resources</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/foundry/configuration/enable-ai-api-management-gateway-portal">Microsoft Learn — Configure Azure AI Gateway in Foundry resources</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/overview">Microsoft Learn — What is AI Gateway?</a></li>
+        <li><a href="https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/">InfoQ — Azure AI Gateway reaches general availability (November 2026)</a></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/api-management/azure-ai-foundry-api">Microsoft Learn — Import a Microsoft Foundry API into APIM</a></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-custom-authentication">Azure Architecture Center — Custom authentication to Foundry models through a gateway</a></li>
         <li><a href="https://github.blog/changelog/2026-06-23-github-copilot-app-support-for-byok/">GitHub Changelog — Copilot app support for BYOK (June 2026)</a></li>
         <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-byok-models">GitHub Docs — Using your own LLM models in Copilot CLI</a></li>
+        <li><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/enable-custom-models">GitHub Docs — Custom models for an enterprise (public preview)</a></li>
         <li><a href="https://github.com/orgs/community/discussions/179954">GitHub Community — Enterprise-grade BYOK for Copilot (public preview)</a></li>
         <li><a href="https://github.com/orgs/community/discussions/198472">GitHub Community — Gateway-fronted BYOK endpoints &amp; hostname validation</a></li>
         <li><a href="https://docs.litellm.ai/docs/tutorials/msft_sso">LiteLLM Docs — Microsoft Entra SSO: sync groups &amp; members</a></li>
         <li><a href="https://docs.litellm.ai/docs/proxy/jwt_auth_arch">LiteLLM Docs — Model access control with OIDC (Entra/Azure AD)</a></li>
         <li><a href="https://docs.litellm.ai/docs/providers/azure/">LiteLLM Docs — Azure OpenAI / Azure AI providers</a></li>
+        <li><a href="https://docs.litellm.ai/blog/security-update-march-2026">LiteLLM — Security update on the March 2026 PyPI compromise</a></li>
+        <li><a href="https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents">Palo Alto Networks — Completes acquisition of Portkey (May 2026)</a></li>
         <li><a href="https://portkey.ai/for/azure">Portkey — GenAI apps on Azure (Entra SSO/SCIM, Foundry)</a></li>
         <li><a href="https://marketplace.microsoft.com/en-us/product/saas/portkey.enterprise-saas?tab=overview">Azure Marketplace — Portkey Enterprise</a></li>
         <li><a href="https://developer.konghq.com/cookbooks/github-copilot-byok/">Kong Docs — GitHub Copilot BYOK custom endpoint cookbook</a></li>
@@ -651,7 +680,9 @@
         <li><a href="https://www.truefoundry.com/docs/ai-gateway/github-copilot">TrueFoundry Docs — GitHub Copilot integration</a></li>
         <li><a href="https://www.truefoundry.com/blog/architecting-truefoundry-on-azure-control-plane-and-compute-integration">TrueFoundry — Architecture on Azure (Entra Workload ID)</a></li>
         <li><a href="https://github.com/maximhq/bifrost">Bifrost (Maxim AI) — GitHub repository</a></li>
+        <li><a href="https://docs.getbifrost.ai/cli-agents/github-copilot">Bifrost Docs — GitHub Copilot</a></li>
         <li><a href="https://www.getmaxim.ai/bifrost/enterprise">Bifrost Enterprise — SSO &amp; governance</a></li>
+        <li><a href="https://developers.cloudflare.com/ai-gateway/features/policies/">Cloudflare Docs — AI Gateway policies</a></li>
         <li><a href="https://developers.cloudflare.com/ai-gateway/configuration/authentication/">Cloudflare Docs — Authenticated Gateway</a></li>
         <li><a href="https://www.getmaxim.ai/articles/top-5-llm-gateways-in-2026-a-production-ready-comparison/">Maxim AI — Top 5 LLM gateways in 2026</a></li>
         <li><a href="https://www.truefoundry.com/blog/best-ai-gateway">TrueFoundry — 5 best AI gateways for enterprises in 2026</a></li>
@@ -664,7 +695,7 @@
 
 <footer>
   <div class="shell">
-    <span>AI Gateway market landscape · research compiled July 2026 · internal draft</span>
+    <span>AI Gateway market landscape · research compiled July 2026, refreshed December 2026 · internal draft</span>
     <span><a href="../index.html">← All decks</a> · <a href="architecture.html">Target architecture</a></span>
   </div>
 </footer>

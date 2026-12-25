@@ -100,8 +100,8 @@
      COST CALCULATOR
      Illustrative rates — edit to match contracted pricing.
      ============================================================ */
-  const RATE_PREMIUM = 0.04;   // $ per Copilot premium request (overage)
-  const RATE_FOUNDRY = 0.003;  // $ per equivalent Foundry request (~4K in + 1K out)
+  const RATE_COPILOT = 0.018;  // $ per Copilot request on Sonnet 5.6 ($2 in / $10 out per 1M; ~4K in + 1K out)
+  const RATE_FOUNDRY = 0.003;  // $ per equivalent Foundry request (45% DeepSeek V4.1 Flash, 45% MiniMax M3, 10% Kimi K2.7 Code)
   const BUDGET = 30;           // $ per dev / month
 
   const vol   = document.getElementById("vol");
@@ -137,10 +137,10 @@
     const foundryShare = +split.value / 100;
 
     const toFoundry = requests * foundryShare;
-    const toPremium = requests - toFoundry;
+    const toCopilot = requests - toFoundry;
 
-    const costAll = requests * RATE_PREMIUM;
-    const costMix = toPremium * RATE_PREMIUM + toFoundry * RATE_FOUNDRY;
+    const costAll = requests * RATE_COPILOT;
+    const costMix = toCopilot * RATE_COPILOT + toFoundry * RATE_FOUNDRY;
     const save = costAll - costMix;
     const pct = costAll > 0 ? (save / costAll) * 100 : 0;
 

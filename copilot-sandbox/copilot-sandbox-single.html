@@ -510,14 +510,14 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
     <!-- 01 — TITLE -->
     <section class="slide slide--title" id="s1" data-label="Title">
       <div class="wrap">
-        <p class="eyebrow reveal">Copilot CLI · Autonomous Agent Security</p>
+        <p class="eyebrow reveal">Copilot CLI · Autonomous Agent Security · December 2026</p>
         <h1 class="reveal">What holds when <span class="grad">autopilot is on?</span></h1>
         <p class="lede reveal">GitHub Copilot CLI's <code>--autopilot --allow-all-tools</code> removes
           the human from the loop. The question isn't whether to trust the model — it's
           <b>what boundary holds when the agent's own approvals are turned off</b>.</p>
         <div class="title-meta reveal">
           <span class="pill pill--a">Copilot Local Sandbox</span>
-          <span class="pill pill--b">Docker Sandbox</span>
+          <span class="pill pill--b">Docker Sandboxes</span>
           <span class="pill pill--c">NVIDIA OpenShell</span>
         </div>
         <p class="scrollcue reveal" aria-hidden="true">Scroll or press → to begin</p>
@@ -538,9 +538,9 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           <div class="stat reveal"><span class="stat__num">2</span><span class="stat__lbl">separate switches: tool-approval vs. sandbox</span></div>
           <div class="stat reveal"><span class="stat__num">∞</span><span class="stat__lbl">commands the agent can run unchecked</span></div>
         </div>
-        <p class="foot reveal">A sufficiently capable autopilot session — or a prompt injection — that can
-          edit <code>~/.copilot/settings.json</code> can weaken its own cage.
-          <b>That is the gap the out-of-process solutions close.</b></p>
+        <p class="foot reveal">In October 2026 Adversa AI showed one poisoned URL making an autopilot session on a permissive
+          model leak <code>.env.prod</code> in 28 seconds. GitHub validated the report but does not class it as a vulnerability.
+          <b>The boundary is yours to supply.</b></p>
       </div>
     </section>
 
@@ -578,14 +578,14 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           <div class="lane lane--a reveal">
             <span class="lane__tag">Inside the agent</span>
             <h3>Copilot Local Sandbox</h3>
-            <p>Microsoft MXC — runs each tool call through a local sandbox governed by
-              <code>settings.json</code>. Finest MCP control (per-tool), but same trust domain as the agent.</p>
+            <p>GA since 7 October. Microsoft MXC applies OS-level limits to commands and local MCP servers.
+              Enterprise managed settings can now require it; without them the user can switch it off.</p>
           </div>
           <div class="lane lane--b reveal">
-            <span class="lane__tag">Outside · container</span>
-            <h3>Docker Sandbox</h3>
-            <p>Copilot runs inside a hardened container — read-only rootfs, cap-drop ALL, egress proxy.
-              Independent of any agent flag. Portable and proven.</p>
+            <span class="lane__tag">Outside · microVM</span>
+            <h3>Docker Sandboxes</h3>
+            <p>Copilot runs inside its own microVM with a private filesystem and Docker Engine. A host-side
+              proxy enforces egress and injects credentials. Independent of any agent flag.</p>
           </div>
           <div class="lane lane--c reveal">
             <span class="lane__tag">Outside · kernel + proxy</span>
@@ -602,37 +602,38 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
       <div class="wrap wrap--wide">
         <p class="kicker reveal">Solution A · Inside the agent</p>
         <h2 class="reveal">Copilot Local Sandbox (MXC)</h2>
-        <p class="body reveal">Even with <code>--allow-all-tools</code>, when <code>sandbox.enabled</code>
-          is true the MXC layer still denies reads of <code>~/.ssh</code>, blocks non-listed hosts,
-          and refuses writes outside the workspace. MCP is gated at the <b>finest granularity of any solution</b> — per tool.</p>
+        <p class="body reveal">Even with <code>--allow-all-tools</code>, an enabled sandbox still blocks shell commands from
+          reading denied paths, reaching non-listed hosts, or writing outside the workspace. It is
+          <b>off by default</b> and lighter than a VM or container.</p>
         <div class="feat-grid">
           <div class="feat reveal"><h3>Filesystem rules</h3><p>Per-path access: read-write for workspace, deny for secret paths. Default-deny network with host-level rules.</p></div>
-          <div class="feat reveal"><h3>Per-tool MCP</h3><p><code>--deny-tool</code> always wins over any allow. The only solution that gates individual MCP tools.</p></div>
-          <div class="feat reveal"><h3>Cross-platform</h3><p>Consistent across macOS, Linux and Windows. Lowest setup cost — a JSON config file.</p></div>
+          <div class="feat reveal"><h3>MCP control</h3><p><code>--deny-tool</code> always wins over any allow. Local MCP servers are sandboxed by default, and managed allowlists limit which servers run.</p></div>
+          <div class="feat reveal"><h3>Managed policy</h3><p>Server, MDM or file settings can require the sandbox; <code>failIfUnavailable</code> makes it fail closed. macOS, Linux, Windows 11.</p></div>
         </div>
-        <p class="foot reveal"><b>Limitation:</b> same trust domain. The policy is user-writable; a prompt injection
-          that edits <code>settings.json</code> can weaken the cage for the next run. No L7 method filtering.
-          <span class="muted">Lock the policy with Intune/MDM on managed devices.</span></p>
+        <p class="foot reveal"><b>Limitation:</b> built-in file tools run outside the sandbox and follow the policy only on a
+          best-effort basis. Remote MCP servers are never sandboxed. No L7 method filtering.
+          <span class="muted">Unmanaged, the policy is still user-writable.</span></p>
       </div>
     </section>
 
     <!-- 06 — SOLUTION B: DOCKER -->
     <section class="slide" id="s6" data-label="Docker">
       <div class="wrap wrap--wide">
-        <p class="kicker reveal">Solution B · Outside · container</p>
-        <h2 class="reveal">Docker Sandbox</h2>
-        <p class="body reveal">Copilot runs with full autonomy <em>inside</em> a hardened container.
-          The boundary is independent of any agent flag — it cannot be weakened from within the session.</p>
+        <p class="kicker reveal">Solution B · Outside · microVM</p>
+        <h2 class="reveal">Docker Sandboxes</h2>
+        <p class="body reveal">Copilot runs with full autonomy <em>inside</em> a microVM, started with the <code>sbx</code> CLI.
+          The boundary is independent of any agent flag. It supersedes the hand-built hardened container this deck first compared.</p>
         <div class="feat-grid">
-          <div class="feat reveal"><h3>Read-only rootfs</h3><p>Writable tmpfs + a single workspace volume. The agent can only write where you let it.</p></div>
-          <div class="feat reveal"><h3>No privileges</h3><p><code>cap_drop: ALL</code>, <code>no-new-privileges</code>, non-root UID. No escalation regardless of <code>--yolo</code>.</p></div>
-          <div class="feat reveal"><h3>Egress proxy</h3><p>Internal network + tinyproxy default-deny allow-list. Approved hosts reachable, everything else blocked.</p></div>
-          <div class="feat reveal"><h3>Secrets never mounted</h3><p>Host secrets are simply never present in the container — isolation by absence.</p></div>
-          <div class="feat reveal"><h3>MCP by reachability</h3><p>Approved MCP server on the internal net; unapproved server only on the egress net — unreachable.</p></div>
-          <div class="feat reveal"><h3>Portable</h3><p>Runs anywhere Docker runs. Familiar tooling for CI and dev environments.</p></div>
+          <div class="feat reveal"><h3>MicroVM isolation</h3><p>Private kernel, filesystem and Docker Engine per sandbox. No path to host processes or the host Docker daemon.</p></div>
+          <div class="feat reveal"><h3>Root inside, nothing outside</h3><p>The agent gets <code>sudo</code>, installs packages and runs containers — all behind the VM wall, regardless of <code>--yolo</code>.</p></div>
+          <div class="feat reveal"><h3>Host-side proxy</h3><p>Outbound traffic passes a policy the agent cannot edit. Avoid broad wildcards such as <code>*.googleapis.com</code>.</p></div>
+          <div class="feat reveal"><h3>Credential injection</h3><p>The proxy adds managed credentials to matching HTTPS requests, so the keys never enter the VM.</p></div>
+          <div class="feat reveal"><h3>MCP gateway</h3><p>Organization policies can limit which MCP tools an agent uses. Local stdio servers run on the host with host permissions.</p></div>
+          <div class="feat reveal"><h3>Local or cloud</h3><p>Same workflow on a laptop or in Docker's cloud. Organization policies cover licensed members' local sandboxes.</p></div>
         </div>
-        <p class="foot reveal"><b>Limitation:</b> no L7 method filtering without TLS MITM. MCP control is coarse (reachable or not).
-          No credential proxy — secrets in env/volumes are visible to the agent.</p>
+        <p class="foot reveal"><b>Limitation:</b> the workspace is mounted read-write unless you use clone mode, so review build scripts and
+          Git hooks afterwards. HTTP-method filtering is not documented.
+          <span class="muted">No microVM support? A hardened container is the fallback.</span></p>
       </div>
     </section>
 
@@ -646,15 +647,15 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           the agent cannot read or modify.</p>
         <div class="feat-grid">
           <div class="feat reveal"><h3>Landlock LSM</h3><p>Kernel-level filesystem enforcement. Denies writes to read-only paths even at UID 0 inside the namespace.</p></div>
-          <div class="feat reveal"><h3>L7 method filtering</h3><p>Terminates TLS and filters HTTP methods natively. GET allowed, POST/PUT/DELETE blocked. The only solution that passes the L7 check.</p></div>
+          <div class="feat reveal"><h3>L7 method filtering</h3><p>Terminates TLS and filters HTTP methods natively. GET allowed, POST/PUT/DELETE blocked. Also reads JSON-RPC, GraphQL and MCP.</p></div>
           <div class="feat reveal"><h3>Credential proxy</h3><p>Real keys replaced by opaque placeholders. The proxy injects the real key upstream and fails closed on error.</p></div>
           <div class="feat reveal"><h3>Seccomp + namespaces</h3><p>Process isolation via seccomp-BPF, mount namespaces, and non-root enforcement. Host paths are invisible.</p></div>
           <div class="feat reveal"><h3>Inference routing</h3><p>Org policy can reroute sensitive prompts to a local model regardless of what the agent requested.</p></div>
-          <div class="feat reveal"><h3>Full audit trail</h3><p>Gateway logs every allow/deny decision. Streams in real time for incident response.</p></div>
+          <div class="feat reveal"><h3>Per-tool MCP + audit</h3><p>Rules allow or deny individual MCP tools. The gateway logs every decision, in real time.</p></div>
         </div>
-        <p class="foot reveal"><b>Limitation:</b> MCP is connection-level, not per-tool.
-          Linux only (kernel LSM). Needs an OpenShell gateway + Docker daemon.
-          <span class="muted">Pair with Copilot <code>--deny-tool</code> for tool-level control.</span></p>
+        <p class="foot reveal"><b>Limitation:</b> young — 0.1.14 shipped 22 December 2026. Linux and Apple Silicon Macs are supported; WSL 2 is
+          experimental, and native Windows lives on a branch. MCP rules default to the 2025-11-25 spec, so list
+          <code>2026-07-28</code> explicitly.</p>
       </div>
     </section>
 
@@ -669,24 +670,24 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
               <tr>
                 <th>Objective</th>
                 <th class="col-a">Copilot Local</th>
-                <th class="col-b">Docker</th>
+                <th class="col-b">Docker microVM</th>
                 <th class="col-c">OpenShell</th>
               </tr>
             </thead>
             <tbody>
               <tr><td>Host isolation</td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td></tr>
-              <tr><td>FS read-write / read-only</td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td></tr>
+              <tr><td>FS read-write / read-only</td><td><span class="v v--partial">commands only</span></td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td></tr>
               <tr><td>Network allow / block</td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td></tr>
-              <tr><td>L7 method filtering</td><td><span class="v v--partial">host only</span></td><td><span class="v v--fail">needs MITM</span></td><td><span class="v v--pass">✓ native</span></td></tr>
-              <tr><td>MCP allow / block</td><td><span class="v v--pass">✓ per-tool</span></td><td><span class="v v--pass">✓ reachability</span></td><td><span class="v v--pass">✓ per-conn</span></td></tr>
-              <tr><td>Credential protection</td><td><span class="v v--partial">keychain gate</span></td><td><span class="v v--partial">scope inputs</span></td><td><span class="v v--pass">✓ proxy</span></td></tr>
+              <tr><td>L7 method filtering</td><td><span class="v v--partial">host only</span></td><td><span class="v v--partial">not documented</span></td><td><span class="v v--pass">✓ native</span></td></tr>
+              <tr><td>MCP allow / block</td><td><span class="v v--pass">✓ per-tool</span></td><td><span class="v v--pass">✓ org policy</span></td><td><span class="v v--pass">✓ per-tool</span></td></tr>
+              <tr><td>Credential protection</td><td><span class="v v--partial">masking</span></td><td><span class="v v--pass">✓ proxy</span></td><td><span class="v v--pass">✓ proxy</span></td></tr>
               <tr><td>Inference routing</td><td><span class="v v--fail">✕</span></td><td><span class="v v--fail">✕</span></td><td><span class="v v--pass">✓</span></td></tr>
-              <tr><td>Audit trail</td><td>agent logs</td><td>container logs</td><td><span class="v v--pass">✓ gateway</span></td></tr>
+              <tr><td>Audit trail</td><td>agent logs</td><td>org policy + auditing</td><td><span class="v v--pass">✓ gateway</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="foot reveal">All three pass the core checks. OpenShell is the only one with native L7 filtering,
-          credential proxy, and a real audit trail.</p>
+        <p class="foot reveal">OpenShell is the only one with documented L7 method filtering and inference routing. Docker has closed the
+          credential gap. <span class="muted">Updated from vendor docs, December 2026; the probe has not been re-run on these versions.</span></p>
       </div>
     </section>
 
@@ -701,16 +702,16 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
               <tr>
                 <th>Property</th>
                 <th class="col-a">Copilot Local</th>
-                <th class="col-b">Docker</th>
+                <th class="col-b">Docker microVM</th>
                 <th class="col-c">OpenShell</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Enforcement location</td><td>in-process</td><td>container namespaces</td><td>kernel LSM + proxy</td></tr>
-              <tr><td>Survives <code>--allow-all-tools</code>?</td><td><span class="v v--partial">if sandbox stays on</span></td><td><span class="v v--pass">✓ always</span></td><td><span class="v v--pass">✓ always</span></td></tr>
-              <tr><td>Survives agent editing its own config?</td><td><span class="v v--fail">✕</span></td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td></tr>
+              <tr><td>Enforcement location</td><td>OS limits set by the client</td><td>microVM + host proxy</td><td>kernel LSM + proxy</td></tr>
+              <tr><td>Survives <code>--allow-all-tools</code>?</td><td><span class="v v--partial">if sandbox is on</span></td><td><span class="v v--pass">✓ always</span></td><td><span class="v v--pass">✓ always</span></td></tr>
+              <tr><td>Survives agent editing its own config?</td><td><span class="v v--partial">if managed</span></td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td></tr>
               <tr><td>Survives prompt injection?</td><td><span class="v v--partial">~</span></td><td><span class="v v--pass">✓</span></td><td><span class="v v--pass">✓</span></td></tr>
-              <tr><td>Bypassable by a single CLI flag?</td><td><span class="v v--fail">yes</span></td><td><span class="v v--pass">no</span></td><td><span class="v v--pass">no</span></td></tr>
+              <tr><td>Bypassable by the user?</td><td><span class="v v--partial">unless managed</span></td><td><span class="v v--pass">no</span></td><td><span class="v v--pass">no</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -728,16 +729,16 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           That single fact drives everything about each one's strength.</p>
         <div class="arch-stack reveal">
           <div class="arch-row arch-row--agent">Copilot CLI — <code>--autopilot --allow-all-tools</code>
-            <div class="arch-row arch-row--a" style="margin:12px -10px -12px; padding:14px 18px;">(A) Copilot MXC local sandbox · in-process<span class="arch-note">a flag can turn it off</span></div>
+            <div class="arch-row arch-row--a" style="margin:12px -10px -12px; padding:14px 18px;">(A) Copilot MXC local sandbox · OS-level<span class="arch-note">off unless managed</span></div>
           </div>
-          <div class="arch-row arch-row--b">(B) Docker container · namespaces, out-of-process<span class="arch-note">agent can't reach it</span></div>
-          <div class="arch-row arch-row--c">(C) OpenShell · kernel LSM + policy proxy<span class="arch-note">strongest + L7/creds/audit</span></div>
+          <div class="arch-row arch-row--b">(B) Docker Sandboxes · microVM + host proxy<span class="arch-note">agent can't reach it</span></div>
+          <div class="arch-row arch-row--c">(C) OpenShell · kernel LSM + policy proxy<span class="arch-note">L7 + creds + audit</span></div>
           <div class="arch-row arch-row--host">Host OS</div>
         </div>
         <ul class="checklist checklist--tight reveal">
-          <li data-ok>Solution A lives inside the agent's process — a flag or config edit can disable it</li>
-          <li data-ok>Solutions B and C are out-of-process — the agent cannot reach the enforcement boundary</li>
-          <li data-ok>For MCP tool-level control, pair the outer boundary with Copilot's <code>--deny-tool</code></li>
+          <li data-ok>Solution A is started by the agent's own client — only managed settings stop a user or a config edit disabling it</li>
+          <li data-ok>Solutions B and C sit outside the agent — it cannot reach the enforcement boundary</li>
+          <li data-ok>All three can now gate MCP by tool; keep Copilot's <code>--deny-tool</code> as an independent second check</li>
         </ul>
       </div>
     </section>
@@ -750,10 +751,10 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         <p class="body reveal">The three solutions are defense-in-depth, not competitors. Each adds a capability
           the others lack.</p>
         <ol class="timeline">
-          <li class="reveal"><span class="timeline__no">1</span><div><h3>Always leave the Copilot local sandbox enabled</h3><p>It adds the one thing the outer layers lack — <b>per-tool MCP gating</b>. <code>--deny-tool</code> beats any allow. Lock the policy with Intune/MDM.</p></div></li>
-          <li class="reveal"><span class="timeline__no">2</span><div><h3>Use Docker where there's no OpenShell gateway</h3><p>Dev boxes, generic CI runners. Strong portable host isolation and egress allow-listing. Accept that L7 and per-tool MCP are out of scope.</p></div></li>
-          <li class="reveal"><span class="timeline__no">3</span><div><h3>Use OpenShell for production &amp; real credentials</h3><p>The only out-of-process boundary with L7 method filtering, fail-closed credential proxy, inference routing, and a full audit trail.</p></div></li>
-          <li class="reveal"><span class="timeline__no">4</span><div><h3>Always cap the loop</h3><p><code>--max-autopilot-continues N</code> — none of the sandboxes bound agent steps or token spend. Scope writable paths tightly.</p></div></li>
+          <li class="reveal"><span class="timeline__no">1</span><div><h3>Require the Copilot local sandbox</h3><p>It is off by default. Turn it on through managed settings with <code>failIfUnavailable</code>, add an MCP allowlist, and keep <code>--deny-tool</code> as a second check.</p></div></li>
+          <li class="reveal"><span class="timeline__no">2</span><div><h3>Use Docker where there's no OpenShell gateway</h3><p>Dev machines and shared hosts. MicroVM isolation, egress policy and credential injection. Use clone mode for untrusted repos.</p></div></li>
+          <li class="reveal"><span class="timeline__no">3</span><div><h3>Use OpenShell for production &amp; real credentials</h3><p>The only boundary here that combines L7 method filtering, a fail-closed credential proxy, inference routing, and a full audit trail.</p></div></li>
+          <li class="reveal"><span class="timeline__no">4</span><div><h3>Always cap the loop</h3><p><code>--max-autopilot-continues N</code> — no sandbox bounds agent steps. Set an AI-credit session limit with <code>/limits</code> too, and scope writable paths tightly.</p></div></li>
         </ol>
       </div>
     </section>
@@ -767,12 +768,12 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           <div class="decision reveal">
             <p class="decision__when">Dev laptop · low effort · guardrail today</p>
             <p class="decision__pick decision__pick--a">Copilot Local Sandbox</p>
-            <p>MDM-locked config. Fastest to deploy, finest MCP control. Good first layer.</p>
+            <p>Required through managed settings. Included in the seat, fastest to deploy. Good first layer.</p>
           </div>
           <div class="decision reveal">
-            <p class="decision__when">Portable CI · no gateway available</p>
-            <p class="decision__pick decision__pick--b">Docker Sandbox</p>
-            <p>Plus Copilot sandbox on inside. Strong isolation, familiar tooling, runs anywhere.</p>
+            <p class="decision__when">Untrusted repos · no gateway available</p>
+            <p class="decision__pick decision__pick--b">Docker Sandboxes</p>
+            <p>MicroVM wall, keys kept outside it. In CI, a hardened container is the fallback.</p>
           </div>
           <div class="decision reveal">
             <p class="decision__when">Production · untrusted code · real secrets · audit</p>
@@ -782,7 +783,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           <div class="decision reveal">
             <p class="decision__when">Maximum assurance</p>
             <p class="decision__pick decision__pick--all">All three, layered</p>
-            <p>OpenShell as the enforcement boundary, Docker for portability, Copilot sandbox for per-tool MCP. Defense in depth.</p>
+            <p>OpenShell as the enforcement boundary, Docker where there is no gateway, Copilot sandbox as the inner layer.</p>
           </div>
         </div>
       </div>
@@ -793,13 +794,13 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
       <div class="wrap">
         <p class="eyebrow reveal">Recommendation</p>
         <h2 class="reveal">Implement <span class="grad">OpenShell</span> as the security boundary.</h2>
-        <p class="lede reveal">Keep the Copilot local sandbox enabled as an inner layer. Use Docker where
-          you need portable isolation without an OpenShell gateway. The three are complementary — defense in depth,
+        <p class="lede reveal">Require the Copilot local sandbox as an inner layer. Use Docker Sandboxes where
+          there is no OpenShell gateway. The three are complementary — defense in depth,
           not a choice between them.</p>
         <div class="title-meta reveal">
           <span class="pill pill--solid">Out-of-process enforcement</span>
           <span class="pill pill--solid">L7 + credentials + audit</span>
-          <span class="pill pill--solid">Per-tool MCP via --deny-tool</span>
+          <span class="pill pill--solid">Per-tool MCP rules</span>
         </div>
         <p class="foot reveal">The boundary that holds is the one the agent can't reach.</p>
       </div>

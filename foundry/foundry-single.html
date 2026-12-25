@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <!-- Self-contained build: fonts, styles, and script inlined. Source of truth: index.html + its stylesheets + scripts. Regenerate with: python3 tools/build_singles.py -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A business case for supplementing GitHub Copilot with Azure AI Foundry models (DeepSeek, MiniMax, Kimi) to do more inside a $30/user/month AI budget." />
-  <title>Stretch the $30 — Copilot + Azure AI Foundry</title>
+  <meta name="description" content="A business case for supplementing GitHub Copilot with Microsoft Foundry models (DeepSeek, MiniMax, Kimi) to do more inside a $30/user/month AI budget." />
+  <title>Stretch the $30 — Copilot + Microsoft Foundry</title>
   <style>
 /* Modernist design system: generated from tokens.json (Modernist v1).
    Swiss style: one grotesque (Archivo), black rules instead of shadows,
@@ -99,7 +99,7 @@
 </style>
   <style>
 /* ============================================================
-   Stretch the $30 — Copilot × Azure AI Foundry pitch deck
+   Stretch the $30 — Copilot × Microsoft Foundry pitch deck
    Framework-free. Scroll-snap slides + scroll-driven reveals
    with progressive-enhancement fallbacks.
    ============================================================ */
@@ -367,6 +367,9 @@ h3 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin: 0 0 .
   transition: width .9s var(--ease);
 }
 .bar__fill--alt { background: var(--grad); }
+/* too short to hold its value: true width, label outside the bar */
+.bar__fill--sm { min-width: 4px; padding: 0; }
+.bar__fill--sm b { transform: translateX(calc(100% + 10px)); color: var(--m-ink); white-space: nowrap; }
 
 /* ---------- TABLE / MATRIX ---------- */
 .table-wrap { border-radius: 0; border:1px solid var(--stroke); overflow:hidden; background: var(--panel); }
@@ -508,7 +511,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   <!-- Slide-number / brand -->
   <header class="topbar">
     <span class="topbar__brand">
-      <span class="dot"></span> Copilot&nbsp;×&nbsp;Azure AI Foundry
+      <span class="dot"></span> Copilot&nbsp;×&nbsp;Microsoft Foundry
     </span>
     <span class="topbar__count"><b id="slideNow">01</b> / <span id="slideTotal">14</span></span>
   </header>
@@ -521,9 +524,9 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
     <!-- 01 — TITLE -->
     <section class="slide slide--title" id="s1" data-label="Title">
       <div class="wrap">
-        <p class="eyebrow reveal">Engineering Productivity · Cost Strategy</p>
+        <p class="eyebrow reveal">Engineering Productivity · Cost Strategy · December 2026</p>
         <h1 class="reveal">Stretch the <span class="grad">$30</span>.</h1>
-        <p class="lede reveal">Supplement GitHub Copilot with Azure AI Foundry models —
+        <p class="lede reveal">Supplement GitHub Copilot with Microsoft Foundry (formerly Azure AI Foundry) models —
           <b>DeepSeek</b>, <b>MiniMax</b> and <b>Kimi</b> — to do far more engineering
           inside the same <b>$30 / developer / month</b> AI budget.</p>
         <div class="title-meta reveal">
@@ -544,11 +547,12 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           it's <b>how much useful engineering can each dollar buy</b> before the month runs out.</p>
         <div class="stat-row">
           <div class="stat reveal"><span class="stat__num">$30</span><span class="stat__lbl">per dev / month</span></div>
-          <div class="stat reveal"><span class="stat__num">$0.04</span><span class="stat__lbl">per Copilot premium request (overage)</span></div>
-          <div class="stat reveal"><span class="stat__num">~750</span><span class="stat__lbl">premium requests if spent only on overage</span></div>
+          <div class="stat reveal"><span class="stat__num">3,000</span><span class="stat__lbl">AI credits that $30 buys (1 credit = $0.01)</span></div>
+          <div class="stat reveal"><span class="stat__num">~1,670</span><span class="stat__lbl">mid-tier requests (4K in + 1K out, Sonnet 5.6) if spent only on overage</span></div>
         </div>
-        <p class="foot reveal">Premium requests also carry <b>model multipliers</b> — a single call to a
-          top-tier model can cost 1×–50× of the allowance. The budget burns faster than the request count suggests.</p>
+        <p class="foot reveal">Since 1 June 2026 Copilot meters <b>tokens, not premium requests</b>. Seats include
+          a pooled allowance (1,900 credits on Business, 3,900 on Enterprise); past it, paid usage is <b>on by default</b>.
+          The same request costs $0.0009 on a light model and $0.072 on the largest — an 80× spread.</p>
       </div>
     </section>
 
@@ -559,10 +563,10 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         <h2 class="reveal">Heavy users hit the wall mid-month.</h2>
         <div class="grid-2">
           <ul class="checklist reveal">
-            <li data-x>Premium allowance exhausted by week 2–3 for power users</li>
-            <li data-x>Agentic + long-context tasks burn multipliers fastest</li>
-            <li data-x>Bulk work (refactors, tests, docs) wastes premium calls</li>
-            <li data-x>Overage either blows the budget or gets blocked</li>
+            <li data-x>Power users drain the pooled credit allowance early — for everyone</li>
+            <li data-x>Agentic + long-context tasks burn tokens, and so credits, fastest</li>
+            <li data-x>Bulk work (refactors, tests, docs) runs on top-rate models by habit</li>
+            <li data-x>Overage bills by default unless admins set a budget or turn it off</li>
           </ul>
           <div class="callout reveal">
             <p class="callout__big">One model tier for <em>every</em> task is the inefficiency.</p>
@@ -579,19 +583,19 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         <p class="kicker reveal">The idea</p>
         <h2 class="reveal">Don't replace Copilot. <span class="grad">Route around its expensive lane.</span></h2>
         <p class="body reveal">Keep GitHub Copilot for what it's best at — inline completions and tightly
-          integrated chat. Add Azure AI Foundry as a <b>second, cheaper lane</b> for the high-volume and
+          integrated chat. Add Microsoft Foundry as a <b>second, cheaper lane</b> for the high-volume and
           long-context work. Send each task to the model that does it best, for the least money.</p>
         <div class="lanes">
           <div class="lane reveal">
             <span class="lane__tag">Lane 1 · Keep</span>
             <h3>GitHub Copilot</h3>
-            <p>Inline completion, quick chat, IDE-native flow. Reserve premium requests for high-value, interactive moments.</p>
+            <p>Inline completion, quick chat, IDE-native flow. Default to its light models; spend credits on top-tier models only for high-value moments.</p>
           </div>
           <div class="lane lane--arrow reveal" aria-hidden="true">＋</div>
           <div class="lane lane--alt reveal">
             <span class="lane__tag">Lane 2 · Add</span>
-            <h3>Azure AI Foundry</h3>
-            <p>DeepSeek · MiniMax · Kimi for bulk generation, agentic loops, refactors and long-context reasoning — at a fraction of the cost.</p>
+            <h3>Microsoft Foundry</h3>
+            <p>DeepSeek · MiniMax · Kimi for bulk generation, agentic loops, refactors and long-context reasoning — at a fraction of mid- and top-tier rates.</p>
           </div>
         </div>
       </div>
@@ -601,40 +605,40 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
     <section class="slide" id="s5" data-label="The models">
       <div class="wrap wrap--wide">
         <p class="kicker reveal">The supplement</p>
-        <h2 class="reveal">Three frontier-class models, hosted in your Azure tenant.</h2>
+        <h2 class="reveal">Three open-weight families, billed through your Azure tenant.</h2>
         <div class="cards">
           <article class="card reveal">
             <header><h3>DeepSeek</h3><span class="card__tag">Reasoning · Code</span></header>
-            <p>R1-class reasoning and strong V3 coding. Excellent for refactors, test generation,
-              debugging and step-by-step problem solving — at open-model token prices.</p>
+            <p>V4.1 Flash is the bulk workhorse at $0.30 / $1.20 per million tokens (in / out);
+              V4 Pro ($1.74 / $3.48) takes the harder reasoning. MIT-licensed weights.</p>
             <ul>
-              <li>Deep chain-of-thought reasoning</li>
-              <li>Top-tier coding benchmarks</li>
-              <li>Very low cost per million tokens</li>
+              <li>Refactors, tests, step-by-step debugging</li>
+              <li>Two tiers: Flash for volume, Pro for depth</li>
+              <li>Barred from US federal systems since October 2026</li>
             </ul>
           </article>
           <article class="card reveal">
             <header><h3>MiniMax</h3><span class="card__tag">Long context · Agentic</span></header>
-            <p>Built for high-throughput, agentic and long-document workloads. A workhorse for
-              codebase-wide tasks and multi-step automation that would shred a premium allowance.</p>
+            <p>M3 is built for high-throughput, agentic and long-document work: $0.33 / $1.32 per
+              million tokens, served by Fireworks on Foundry.</p>
             <ul>
-              <li>Large context window</li>
+              <li>1M-token context window</li>
               <li>Strong agentic tool-use</li>
-              <li>Cost-efficient at volume</li>
+              <li>Community licence — have legal read it</li>
             </ul>
           </article>
           <article class="card reveal">
             <header><h3>Kimi</h3><span class="card__tag">Massive context · Code</span></header>
-            <p>Moonshot's Kimi (K2) pairs huge context with strong coding ability — ideal for reasoning
-              over entire services, large PRs and sprawling logs in a single pass.</p>
+            <p>K2.7 Code ($0.95 / $4) handles everyday agentic coding. K3.1 Pro ($2.30 / $11.50)
+              reasons over entire services, large PRs and sprawling logs in a single pass.</p>
             <ul>
-              <li>Very large context window</li>
+              <li>1M-token context on K3.1 Pro</li>
               <li>Strong agentic coding</li>
-              <li>Great $ / long-context task</li>
+              <li>K3.1 Pro is also in Copilot, at $2 / $10</li>
             </ul>
           </article>
         </div>
-        <p class="foot reveal">All three run behind Azure AI Foundry endpoints — your tenant, your network, your governance.</p>
+        <p class="foot reveal">All three sit behind Foundry endpoints and one Azure invoice. Partner-hosted models (Fireworks) carry their own data-handling terms — check them before sending code.</p>
       </div>
     </section>
 
@@ -643,16 +647,20 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
       <div class="wrap wrap--wide">
         <p class="kicker reveal">The economics</p>
         <h2 class="reveal">The same task, a fraction of the cost.</h2>
-        <p class="body reveal">Cost of one representative request (≈ 4K input + 1K output tokens). Premium
-          overage is billed per request; Foundry is billed per token, so high-volume work gets dramatically cheaper.</p>
-        <div class="bars reveal" role="img" aria-label="Cost per request: Copilot premium overage about 4 cents; Foundry models about a third of a cent.">
-          <div class="bar"><span class="bar__lbl">Copilot premium <small>(overage)</small></span><span class="bar__track"><span class="bar__fill" style="--w:100%"><b>$0.040</b></span></span></div>
-          <div class="bar"><span class="bar__lbl">DeepSeek-V3 <small>(Foundry)</small></span><span class="bar__track"><span class="bar__fill bar__fill--alt" style="--w:7.5%"><b>$0.0030</b></span></span></div>
-          <div class="bar"><span class="bar__lbl">Kimi K2 <small>(Foundry)</small></span><span class="bar__track"><span class="bar__fill bar__fill--alt" style="--w:9%"><b>$0.0036</b></span></span></div>
-          <div class="bar"><span class="bar__lbl">MiniMax <small>(Foundry)</small></span><span class="bar__track"><span class="bar__fill bar__fill--alt" style="--w:6%"><b>$0.0024</b></span></span></div>
+        <p class="body reveal">Cost of one representative request (≈ 4K input + 1K output tokens, no caching).
+          Both lanes now bill per token, so the gap comes from the model you pick.</p>
+        <div class="bars reveal" role="img" aria-label="Cost per request: Opus 5.6 in Copilot 3.6 cents; Sonnet 5.6 in Copilot 1.8 cents; Kimi K2.7 Code on Foundry 0.78 cents; MiniMax M3 on Foundry 0.26 cents; DeepSeek V4.1 Flash on Foundry 0.24 cents; GPT-6 Luna in Copilot 0.09 cents.">
+          <div class="bar"><span class="bar__lbl">Opus 5.6 <small>(Copilot)</small></span><span class="bar__track"><span class="bar__fill" style="--w:100%"><b>$0.0360</b></span></span></div>
+          <div class="bar"><span class="bar__lbl">Sonnet 5.6 <small>(Copilot)</small></span><span class="bar__track"><span class="bar__fill" style="--w:50%"><b>$0.0180</b></span></span></div>
+          <div class="bar"><span class="bar__lbl">Kimi K2.7 Code <small>(Foundry)</small></span><span class="bar__track"><span class="bar__fill bar__fill--alt" style="--w:21.7%"><b>$0.0078</b></span></span></div>
+          <div class="bar"><span class="bar__lbl">MiniMax M3 <small>(Foundry)</small></span><span class="bar__track"><span class="bar__fill bar__fill--alt bar__fill--sm" style="--w:7.3%"><b>$0.0026</b></span></span></div>
+          <div class="bar"><span class="bar__lbl">DeepSeek V4.1 Flash <small>(Foundry)</small></span><span class="bar__track"><span class="bar__fill bar__fill--alt bar__fill--sm" style="--w:6.7%"><b>$0.0024</b></span></span></div>
+          <div class="bar"><span class="bar__lbl">GPT-6 Luna <small>(Copilot)</small></span><span class="bar__track"><span class="bar__fill bar__fill--alt bar__fill--sm" style="--w:2.5%"><b>$0.0009</b></span></span></div>
         </div>
-        <p class="foot reveal">≈ <b>10–15× cheaper per request</b> for routine, high-volume work.
-          <span class="muted">Figures are illustrative — validate against current Azure AI Foundry pricing for your region.</span></p>
+        <p class="foot reveal">≈ <b>7–15× cheaper per request</b> than Copilot's mid and top tiers. But Copilot's own light models
+          are cheaper still: try those first. <span class="muted">List prices, December 2026 —
+          <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing">GitHub</a>;
+          Foundry via <a href="https://models.litellm.ai/providers/azure_ai">LiteLLM's price tracker</a>. Validate for your region.</span></p>
       </div>
     </section>
 
@@ -667,13 +675,13 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
               <tr><th>Workload</th><th>Best lane</th><th>Why</th></tr>
             </thead>
             <tbody>
-              <tr><td>Inline completion / quick chat</td><td><span class="tag tag--copilot">Copilot</span></td><td>IDE-native, lowest latency, already paid for</td></tr>
-              <tr><td>Bulk refactor across repo</td><td><span class="tag tag--ds">DeepSeek</span></td><td>Strong code edits at token prices, not per-request</td></tr>
-              <tr><td>Test &amp; doc generation</td><td><span class="tag tag--ds">DeepSeek</span></td><td>High volume, routine — cheapest lane wins</td></tr>
-              <tr><td>Agentic multi-step tasks</td><td><span class="tag tag--mm">MiniMax</span></td><td>Tool-use throughput without burning multipliers</td></tr>
-              <tr><td>Reason over whole service / big PR</td><td><span class="tag tag--kimi">Kimi</span></td><td>Massive context in a single pass</td></tr>
-              <tr><td>Tricky debugging / architecture</td><td><span class="tag tag--ds">DeepSeek&nbsp;R1</span></td><td>Deep reasoning at low cost</td></tr>
-              <tr><td>High-stakes, customer-facing answer</td><td><span class="tag tag--copilot">Copilot premium</span></td><td>Spend premium where quality matters most</td></tr>
+              <tr><td>Inline completion / quick chat</td><td><span class="tag tag--copilot">Copilot</span></td><td>Completions are unmetered; light models cost about a tenth of a cent</td></tr>
+              <tr><td>Bulk refactor across repo</td><td><span class="tag tag--ds">DeepSeek</span></td><td>V4.1 Flash: about a seventh of the Sonnet 5.6 rate</td></tr>
+              <tr><td>Test &amp; doc generation</td><td><span class="tag tag--ds">DeepSeek</span></td><td>High volume, routine — compare with GPT-6 Luna or Haiku 5.5 in Copilot</td></tr>
+              <tr><td>Agentic multi-step tasks</td><td><span class="tag tag--mm">MiniMax</span></td><td>M3: tool-use throughput without draining the credit pool</td></tr>
+              <tr><td>Reason over whole service / big PR</td><td><span class="tag tag--kimi">Kimi</span></td><td>K3.1 Pro: 1M tokens in a single pass, on Foundry or natively in Copilot</td></tr>
+              <tr><td>Tricky debugging / architecture</td><td><span class="tag tag--ds">DeepSeek&nbsp;V4&nbsp;Pro</span></td><td>Deep reasoning at about 60% of the Sonnet 5.6 rate</td></tr>
+              <tr><td>High-stakes, customer-facing answer</td><td><span class="tag tag--copilot">Copilot top tier</span></td><td>Spend credits where quality matters most</td></tr>
             </tbody>
           </table>
         </div>
@@ -688,8 +696,8 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         <div class="calc reveal">
           <div class="calc__controls">
             <label class="ctl">
-              <span class="ctl__top"><span>AI requests / dev / month</span><b id="volOut">1,200</b></span>
-              <input id="vol" type="range" min="200" max="4000" step="100" value="1200" />
+              <span class="ctl__top"><span>AI requests / dev / month</span><b id="volOut">2,000</b></span>
+              <input id="vol" type="range" min="200" max="4000" step="100" value="2000" />
             </label>
             <label class="ctl">
               <span class="ctl__top"><span>Share routed to Foundry</span><b id="splitOut">70%</b></span>
@@ -698,7 +706,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           </div>
           <div class="calc__out">
             <div class="result result--bad">
-              <span class="result__lbl">Copilot premium only</span>
+              <span class="result__lbl">Sonnet 5.6 in Copilot only</span>
               <span class="result__num" id="costAll">—</span>
               <span class="result__tag" id="tagAll">—</span>
             </div>
@@ -714,8 +722,9 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
             </div>
           </div>
         </div>
-        <p class="foot reveal">Assumes $0.04 / premium request vs ≈ $0.003 / Foundry request.
-          <span class="muted">Illustrative model — adjust rates to your contracted pricing.</span></p>
+        <p class="foot reveal">Assumes $0.018 / Sonnet 5.6 request vs ≈ $0.003 / Foundry request, ignoring the seat's included credits.
+          <span class="muted">Baseline to beat: send the same 70% to a light Copilot model and the default case costs about $12, not $15.
+          Foundry has to win on quality, context or control.</span></p>
       </div>
     </section>
 
@@ -727,20 +736,20 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         <p class="body reveal">The per-developer saving compounds. The same budget either costs less —
           or, better, buys <b>more AI-assisted engineering</b> at no extra spend.</p>
         <div class="stat-row">
-          <div class="stat reveal"><span class="stat__num">~3×</span><span class="stat__lbl">more requests inside the same $30</span></div>
+          <div class="stat reveal"><span class="stat__num">~2.4×</span><span class="stat__lbl">more requests inside the same $30</span></div>
           <div class="stat reveal"><span class="stat__num">$0</span><span class="stat__lbl">extra budget required to start</span></div>
-          <div class="stat reveal"><span class="stat__num" id="orgSave">$25k+</span><span class="stat__lbl">est. annual saving / 100 devs</span></div>
+          <div class="stat reveal"><span class="stat__num" id="orgSave">$25k+</span><span class="stat__lbl">est. annual saving / 100 devs, at the calculator settings</span></div>
         </div>
-        <p class="foot reveal">Reinvest the saving as throughput: more refactors shipped, more tests written, less waiting on quota.</p>
+        <p class="foot reveal">Reinvest the saving as throughput: more refactors shipped, more tests written, less waiting on credits.</p>
       </div>
     </section>
 
     <!-- 10 — GOVERNANCE -->
     <section class="slide" id="s10" data-label="Governance">
       <div class="wrap wrap--wide">
-        <p class="kicker reveal">Why Azure AI Foundry</p>
+        <p class="kicker reveal">Why Microsoft Foundry</p>
         <h2 class="reveal">Cheaper <em>and</em> enterprise-grade.</h2>
-        <p class="body reveal">These aren't consumer API keys. Running the models through Azure AI Foundry
+        <p class="body reveal">These aren't consumer API keys. Running the models through Microsoft Foundry
           keeps everything inside your existing Microsoft security and compliance perimeter.</p>
         <div class="feat-grid">
           <div class="feat reveal"><h3>Your tenant</h3><p>Data stays in your Azure subscription. No training on your prompts or code.</p></div>
@@ -748,7 +757,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           <div class="feat reveal"><h3>Content safety</h3><p>Built-in guardrails, abuse monitoring and configurable filters.</p></div>
           <div class="feat reveal"><h3>Region &amp; residency</h3><p>Choose hosting regions to meet data-residency requirements.</p></div>
           <div class="feat reveal"><h3>Unified billing</h3><p>One Azure invoice, cost tags, budgets and alerts per team.</p></div>
-          <div class="feat reveal"><h3>No lock-in</h3><p>Swap or add models as the frontier moves — same endpoint pattern.</p></div>
+          <div class="feat reveal"><h3>No lock-in</h3><p>11,000+ models in the catalogue. Swap or add as the frontier moves — same endpoint pattern.</p></div>
         </div>
       </div>
     </section>
@@ -764,15 +773,15 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           <div class="node node--hub">Model Router<small>policy + cost rules</small></div>
           <span class="arrow arrow--split">→</span>
           <div class="node-col">
-            <div class="node node--copilot">GitHub Copilot<small>premium lane</small></div>
-            <div class="node node--foundry">Azure AI Foundry<small>DeepSeek · MiniMax · Kimi</small></div>
+            <div class="node node--copilot">GitHub Copilot<small>light + top-tier models</small></div>
+            <div class="node node--foundry">Microsoft Foundry<small>DeepSeek · MiniMax · Kimi</small></div>
           </div>
         </div>
         <ul class="checklist checklist--tight reveal">
           <li data-ok>Copilot stays the default for inline + quick chat</li>
-          <li data-ok>Foundry models exposed via OpenAI-compatible endpoints — usable from Copilot Chat (BYOK), Continue, or an internal gateway</li>
+          <li data-ok>Foundry models exposed via OpenAI-compatible endpoints — usable from Copilot Chat, CLI and IDEs (BYOK, still in public preview), or an internal gateway</li>
           <li data-ok>Routing rules by task type, file size, or explicit model pick</li>
-          <li data-ok>Central telemetry: cost per team, per model, per task</li>
+          <li data-ok>Central telemetry: cost per team, per model, per task — BYOK usage has been in the Copilot usage API since November</li>
         </ul>
       </div>
     </section>
@@ -783,8 +792,8 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         <p class="kicker reveal">Getting there</p>
         <h2 class="reveal">A low-risk, 4-phase rollout.</h2>
         <ol class="timeline">
-          <li class="reveal"><span class="timeline__no">1</span><div><h3>Pilot · Weeks 1–2</h3><p>Stand up Foundry endpoints for DeepSeek/Kimi. Onboard one volunteer squad. Measure baseline cost &amp; quality.</p></div></li>
-          <li class="reveal"><span class="timeline__no">2</span><div><h3>Route · Weeks 3–4</h3><p>Add routing rules for bulk + long-context work. Wire Copilot Chat BYOK or gateway. Track quota relief.</p></div></li>
+          <li class="reveal"><span class="timeline__no">1</span><div><h3>Pilot · Weeks 1–2</h3><p>Set Copilot budgets and light-model defaults. Stand up Foundry endpoints. Onboard one volunteer squad. Measure baseline cost &amp; quality.</p></div></li>
+          <li class="reveal"><span class="timeline__no">2</span><div><h3>Route · Weeks 3–4</h3><p>Add routing rules for bulk + long-context work. Wire Copilot Chat BYOK or gateway. Track credit relief.</p></div></li>
           <li class="reveal"><span class="timeline__no">3</span><div><h3>Govern · Weeks 5–6</h3><p>Private networking, content safety, cost budgets &amp; dashboards. Security sign-off.</p></div></li>
           <li class="reveal"><span class="timeline__no">4</span><div><h3>Scale · Week 7+</h3><p>Roll out org-wide with defaults. Publish the routing playbook. Review savings monthly.</p></div></li>
         </ol>
@@ -797,10 +806,10 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         <p class="kicker reveal">Honest about trade-offs</p>
         <h2 class="reveal">Risks &amp; mitigations.</h2>
         <div class="risk-grid">
-          <div class="risk reveal"><h3>Quality variance</h3><p>Keep premium lane for high-stakes work; auto-escalate on low confidence. Continuous eval set.</p></div>
+          <div class="risk reveal"><h3>Quality variance</h3><p>Keep the top tier for high-stakes work; auto-escalate on low confidence. Continuous eval set.</p></div>
           <div class="risk reveal"><h3>Routing complexity</h3><p>Start with 3 simple rules; expand only when measured. Sensible defaults, manual override.</p></div>
           <div class="risk reveal"><h3>Tooling fit</h3><p>Use OpenAI-compatible endpoints so existing extensions work; no custom IDE forks.</p></div>
-          <div class="risk reveal"><h3>Security review</h3><p>Foundry keeps data in-tenant; run it through the standard Azure approval path early.</p></div>
+          <div class="risk reveal"><h3>Provenance &amp; review</h3><p>All three families are PRC-developed, and US federal systems must exclude DeepSeek. Clear customer contracts and the Azure approval path early.</p></div>
         </div>
       </div>
     </section>
@@ -810,8 +819,8 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
       <div class="wrap">
         <p class="eyebrow reveal">The ask</p>
         <h2 class="reveal">Approve a <span class="grad">2-week pilot</span> with one squad.</h2>
-        <p class="lede reveal">No new budget. We add an Azure AI Foundry lane next to Copilot, route the
-          high-volume work to DeepSeek, MiniMax and Kimi, and report back the cost-per-task and quota relief.</p>
+        <p class="lede reveal">No new budget. We add a Microsoft Foundry lane next to Copilot, route the
+          high-volume work to DeepSeek, MiniMax and Kimi, and report back cost-per-task against Copilot's own light models.</p>
         <div class="title-meta reveal">
           <span class="pill pill--solid">Same $30 budget</span>
           <span class="pill pill--solid">More engineering per dollar</span>
@@ -930,8 +939,8 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
      COST CALCULATOR
      Illustrative rates — edit to match contracted pricing.
      ============================================================ */
-  const RATE_PREMIUM = 0.04;   // $ per Copilot premium request (overage)
-  const RATE_FOUNDRY = 0.003;  // $ per equivalent Foundry request (~4K in + 1K out)
+  const RATE_COPILOT = 0.018;  // $ per Copilot request on Sonnet 5.6 ($2 in / $10 out per 1M; ~4K in + 1K out)
+  const RATE_FOUNDRY = 0.003;  // $ per equivalent Foundry request (45% DeepSeek V4.1 Flash, 45% MiniMax M3, 10% Kimi K2.7 Code)
   const BUDGET = 30;           // $ per dev / month
 
   const vol   = document.getElementById("vol");
@@ -967,10 +976,10 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
     const foundryShare = +split.value / 100;
 
     const toFoundry = requests * foundryShare;
-    const toPremium = requests - toFoundry;
+    const toCopilot = requests - toFoundry;
 
-    const costAll = requests * RATE_PREMIUM;
-    const costMix = toPremium * RATE_PREMIUM + toFoundry * RATE_FOUNDRY;
+    const costAll = requests * RATE_COPILOT;
+    const costMix = toCopilot * RATE_COPILOT + toFoundry * RATE_FOUNDRY;
     const save = costAll - costMix;
     const pct = costAll > 0 ? (save / costAll) * 100 : 0;
 

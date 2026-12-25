@@ -529,7 +529,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
     <!-- 01 — TITLE -->
     <section class="slide slide--title" id="s1" data-label="Title">
       <div class="wrap">
-        <p class="eyebrow reveal">Platform Security · Software Supply Chain</p>
+        <p class="eyebrow reveal">Platform Security · Software Supply Chain · December 2026</p>
         <h1 class="reveal">Secure by <span class="grad">default</span>.</h1>
         <p class="lede reveal">Replace the base images and open-source dependencies your enterprise
           builds on with <b>Chainguard</b> — minimal, signed, <b>near-zero-CVE</b> software built from
@@ -553,11 +553,11 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           modern supply-chain attacks land. You're accountable for code you didn't write.</p>
         <div class="stat-row">
           <div class="stat reveal"><span class="stat__num">70–90%</span><span class="stat__lbl">of a typical app is open-source &amp; third-party code</span></div>
-          <div class="stat reveal"><span class="stat__num">~28k+</span><span class="stat__lbl">new CVEs disclosed per year — and rising</span></div>
-          <div class="stat reveal"><span class="stat__num">3</span><span class="stat__lbl">days median for an exploit to appear after disclosure</span></div>
+          <div class="stat reveal"><span class="stat__num">~124k</span><span class="stat__lbl">CVEs published in 2026 to 22 December, up from ~48k in 2025 (NVD)</span></div>
+          <div class="stat reveal"><span class="stat__num">80</span><span class="stat__lbl">days median from publication to exploitation in H1 2026, down from 120 (VulnCheck)</span></div>
         </div>
-        <p class="foot reveal">Log4Shell, SolarWinds, the <b>xz</b> backdoor — the perimeter moved into your
-          build. Regulators noticed: SBOMs and provenance are now table stakes for the enterprise.</p>
+        <p class="foot reveal">Log4Shell, the <b>xz</b> backdoor, and in 2026 the <b>Trivy</b> and <b>LiteLLM</b> compromises and new npm worms — the perimeter
+          moved into your build. EU CRA vulnerability reporting has applied since 11 September 2026.</p>
       </div>
     </section>
 
@@ -601,7 +601,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           <div class="lane lane--alt reveal">
             <span class="lane__tag">Layer 2 · Dependencies</span>
             <h3>Chainguard Libraries</h3>
-            <p>Open-source language packages — Java, Python and more — rebuilt from source in a hardened
+            <p>Open-source language packages — Java, Python, JavaScript and more — rebuilt from source in a hardened
               factory, so the dependencies <em>inside</em> your app are trusted too.</p>
           </div>
         </div>
@@ -660,11 +660,11 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
           secure factory — so the supply chain is trusted end to end.</p>
         <div class="feat-grid">
           <div class="feat reveal"><h3>Built from source</h3><p>No mystery prebuilt binaries — each artifact is compiled in a hardened, reproducible pipeline.</p></div>
-          <div class="feat reveal"><h3>Drop-in registry</h3><p>A trusted Maven / PyPI-compatible endpoint. Point your build at it; no code changes.</p></div>
+          <div class="feat reveal"><h3>Drop-in registry</h3><p>A trusted Maven, PyPI or npm-compatible endpoint. Point your build at it; no code changes.</p></div>
           <div class="feat reveal"><h3>Signed &amp; attested</h3><p>Provenance and SBOMs on every package, so audits can trace each dependency to its source.</p></div>
           <div class="feat reveal"><h3>Tamper-resistant</h3><p>Defends against typosquats, dependency confusion and registry-poisoning attacks.</p></div>
           <div class="feat reveal"><h3>Always patched</h3><p>Vulnerable transitive dependencies get rebuilt and remediated, not just flagged.</p></div>
-          <div class="feat reveal"><h3>Language coverage</h3><p>Java first, with Python and more — covering the ecosystems your enterprise ships most.</p></div>
+          <div class="feat reveal"><h3>Language coverage</h3><p>Java, Python and JavaScript (73,000+ npm packages) in production; Go and .NET in early access.</p></div>
         </div>
       </div>
     </section>
@@ -753,7 +753,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         <div class="feat-grid">
           <div class="feat reveal"><h3>SBOM everywhere</h3><p>A complete bill of materials per image and package — answer "what's in production?" instantly.</p></div>
           <div class="feat reveal"><h3>Signed provenance</h3><p>Sigstore signatures + SLSA build attestations prove origin and integrity end to end.</p></div>
-          <div class="feat reveal"><h3>FIPS &amp; FedRAMP</h3><p>FIPS-validated and FedRAMP-ready variants for regulated and public-sector workloads.</p></div>
+          <div class="feat reveal"><h3>FIPS &amp; FedRAMP</h3><p>FIPS 140-3 validated and FedRAMP-ready variants, now with hybrid post-quantum cryptography.</p></div>
           <div class="feat reveal"><h3>EO 14028 / NIST</h3><p>Maps directly to federal supply-chain mandates, SSDF and SBOM requirements.</p></div>
           <div class="feat reveal"><h3>Hardening baselines</h3><p>Minimal, non-root, STIG-aligned defaults reduce the controls you must implement yourself.</p></div>
           <div class="feat reveal"><h3>Enterprise support</h3><p>Backed by SLAs and an enterprise support contract — not an unowned community pull.</p></div>
@@ -778,7 +778,8 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
         </div>
         <ul class="checklist checklist--tight reveal">
           <li data-ok>Change the <code>FROM</code> line; mirror images into your internal registry</li>
-          <li data-ok>Point Maven / PyPI builds at the Chainguard Libraries endpoint</li>
+          <li data-ok>Point Maven / PyPI / npm builds at the Chainguard Libraries endpoint</li>
+          <li data-ok>Extend to CI and agents: Chainguard Actions (GA) and 1,000+ hardened agent skills</li>
           <li data-ok>Enforce signature + provenance verification as an admission policy</li>
           <li data-ok>Feed SBOMs into your existing vuln-management and audit tooling</li>
         </ul>

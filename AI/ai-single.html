@@ -5,8 +5,8 @@
   <!-- Self-contained build: fonts, styles, and script inlined. Source of truth: index.html + its stylesheets + scripts. Regenerate with: python3 tools/build_singles.py -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <meta name="description" content="A business case for self-hosting open-weight models on Azure AI Foundry and local hardware: fixed-cost inference for token-hungry agentic AI, and resilience against US–China model-access risk." />
-  <title>Own the Weights — Open-Weight AI on Azure Foundry + Local Hardware</title>
+  <meta name="description" content="A business case for self-hosting open-weight models on Microsoft Foundry and local hardware: fixed-cost inference for token-hungry agentic AI, and resilience against US–China model-access risk." />
+  <title>Own the Weights — Open-Weight AI on Microsoft Foundry + Local Hardware</title>
   <style>
 /* Modernist design system: generated from tokens.json (Modernist v1).
    Swiss style: one grotesque (Archivo), black rules instead of shadows,
@@ -544,10 +544,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
     <section class="slide slide--title" id="s1" data-num="01" data-label="Title">
       <canvas id="traces" aria-hidden="true"></canvas>
       <div class="wrap">
-        <p class="eyebrow reveal">AI Platform Strategy · Agentic Era</p>
+        <p class="eyebrow reveal">AI Platform Strategy · Agentic Era · December 2026</p>
         <h1 class="reveal">Own the <span class="hl">weights</span>.</h1>
         <p class="lede reveal">A case for running <b>open-weight models</b> on
-          <b>Azure AI Foundry</b> and <b>local hardware</b> — so agentic AI stops
+          <b>Microsoft Foundry</b> and <b>local hardware</b> — so agentic AI stops
           bleeding per-token cost, and no government's export policy sits between
           us and our own roadmap.</p>
         <div class="title-meta reveal">
@@ -586,14 +586,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
         <h2 class="reveal">Per-token pricing turns success into a cost problem.</h2>
         <div class="grid-2">
           <ul class="plain reveal">
-            <li data-x><b>Frontier list prices:</b> roughly $3–15 per million input tokens
-              and $15–75 per million output — before agentic loops multiply the volume.</li>
-            <li data-x><b>Linear forever:</b> usage-based pricing means the marginal cost of
-              "thinking" never falls, no matter how much we scale.</li>
+            <li data-x><b>Frontier list prices:</b> roughly $2–8 per million input tokens
+              and $10–40 per million output (Sonnet 5.6 to Fable 5.2) — before agentic loops multiply the volume.</li>
+            <li data-x><b>Linear in volume:</b> list prices fell this year, but usage-based billing
+              still grows with every loop. Even Copilot moved to token credits in June.</li>
             <li data-x><b>Not in our control:</b> vendors reprice, deprecate models mid-project,
               and rate-limit exactly when agents need burst capacity.</li>
             <li data-x><b>Illustrative:</b> a 20-developer team with always-on agents can reach
-              ~2B tokens/month — at a blended $8/M that's <b>$16k/month for one team</b>.</li>
+              ~2B tokens/month — at Opus 5.6's blended $7.20/M that's <b>$14.4k/month for one team</b>,
+              or about $9k if 90% of input is cached.</li>
           </ul>
           <div class="callout reveal">
             <p class="callout__big">The meter is the business model. <em>Our agents are the ones feeding it.</em></p>
@@ -618,8 +619,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
             <ul class="plain">
               <li data-x>Export-control regimes already treat advanced chips — and frontier
                 <b>model weights</b> — as controlled technology.</li>
-              <li data-x>Federal moves to bar PRC-developed models from government systems;
-                entity lists can extend to customers and regions.</li>
+              <li data-x>A DHS order published in October 2026 excludes <b>DeepSeek</b> from federal civilian systems,
+                including products built on it. A House report in November urged going wider.</li>
               <li data-x>US frontier APIs already block service to a growing list of countries.</li>
             </ul>
           </div>
@@ -668,39 +669,39 @@ button, input, select, textarea { font: inherit; color: inherit; }
       <div class="wrap">
         <p class="kicker reveal">The hedge</p>
         <h2 class="reveal">Open weights closed the gap — from three blocs at once.</h2>
-        <p class="body reveal">Frontier-class open models now ship from the US, China, and the EU
-          under permissive licenses. Sourcing from all three blocs and running them ourselves is
+        <p class="body reveal">Open models now ship from the US, China, and the EU, but the largest have moved to
+          <b>custom licences</b>; MIT and Apache now mostly cover the smaller tier, plus DeepSeek. Sourcing from all three blocs and running them ourselves is
           the hedge: no single government can switch our stack off.</p>
         <div class="models">
           <div class="model reveal">
-            <div class="model__row"><span class="model__name">DeepSeek V3 / R1</span><span class="model__origin model__origin--cn">CN</span></div>
+            <div class="model__row"><span class="model__name">DeepSeek V4.1 Flash / V4 Pro</span><span class="model__origin model__origin--cn">CN</span></div>
             <span class="model__lic">MIT</span>
-            <p class="model__note">Frontier-class reasoning at open-weight prices; the model that reset expectations.</p>
+            <p class="model__note">Flash (December 2026) for volume, Pro for depth. Barred from US federal systems.</p>
           </div>
           <div class="model reveal">
-            <div class="model__row"><span class="model__name">Qwen 3</span><span class="model__origin model__origin--cn">CN</span></div>
+            <div class="model__row"><span class="model__name">Qwen4-35B-A3B</span><span class="model__origin model__origin--cn">CN</span></div>
             <span class="model__lic">Apache 2.0</span>
-            <p class="model__note">Strong tool use across sizes from 0.6B to 235B — one family for edge to datacenter.</p>
+            <p class="model__note">Released 3 December: 1M context in a size a workstation can hold. The 2.4T Qwen3.8 is custom-licensed.</p>
           </div>
           <div class="model reveal">
-            <div class="model__row"><span class="model__name">Kimi K2</span><span class="model__origin model__origin--cn">CN</span></div>
-            <span class="model__lic">Modified MIT</span>
-            <p class="model__note">1T-parameter MoE built for agentic tool-calling — a standout on exactly our workload.</p>
+            <div class="model__row"><span class="model__name">Kimi K3.1 Pro</span><span class="model__origin model__origin--cn">CN</span></div>
+            <span class="model__lic">Custom licence</span>
+            <p class="model__note">2.8T-parameter MoE, 1M context. Internal use is unrestricted; large model-hosting businesses need a separate agreement.</p>
           </div>
           <div class="model reveal">
             <div class="model__row"><span class="model__name">gpt-oss-120b</span><span class="model__origin model__origin--us">US</span></div>
             <span class="model__lic">Apache 2.0</span>
-            <p class="model__note">OpenAI's open-weight reasoner; runs on a single 80&nbsp;GB GPU — or a loaded workstation.</p>
+            <p class="model__note">Still OpenAI's open-weight release; runs on a single 80&nbsp;GB GPU — or a loaded workstation.</p>
           </div>
           <div class="model reveal">
             <div class="model__row"><span class="model__name">Llama 4</span><span class="model__origin model__origin--us">US</span></div>
             <span class="model__lic">Llama license</span>
-            <p class="model__note">The ecosystem default — broadest tooling, quantization, and serving support.</p>
+            <p class="model__note">Broad tooling and serving support, but now an older generation; keep it for compatibility.</p>
           </div>
           <div class="model reveal">
-            <div class="model__row"><span class="model__name">Mistral / Magistral</span><span class="model__origin model__origin--eu">EU</span></div>
-            <span class="model__lic">Apache 2.0</span>
-            <p class="model__note">Efficient European option — a third bloc in the portfolio, strong at its size.</p>
+            <div class="model__row"><span class="model__name">Mistral Large 4</span><span class="model__origin model__origin--eu">EU</span></div>
+            <span class="model__lic">Modified MIT</span>
+            <p class="model__note">1T-parameter MoE, 1M context — the European third bloc. Hosting it for others needs a commercial licence.</p>
           </div>
         </div>
         <p class="foot reveal">Licenses above are the headline terms of each family's open-weight releases —
@@ -709,12 +710,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
     </section>
 
     <!-- 07 — TIER 1: AZURE AI FOUNDRY -->
-    <section class="slide" id="s7" data-num="07" data-label="Azure AI Foundry">
+    <section class="slide" id="s7" data-num="07" data-label="Microsoft Foundry">
       <div class="wrap">
         <p class="kicker reveal">The platform · Production tier</p>
-        <h2 class="reveal">Azure AI Foundry: our tenant, our throughput.</h2>
+        <h2 class="reveal">Microsoft Foundry: our tenant, our throughput.</h2>
         <p class="body reveal">Foundry's catalog already carries the open-weight families above —
-          DeepSeek, Qwen, Llama, Mistral, gpt-oss — deployable two ways, behind one endpoint:</p>
+          DeepSeek, Kimi, MiniMax, Llama, Mistral, gpt-oss — deployable two ways, behind one endpoint:</p>
         <div class="grid-2">
           <div class="card reveal">
             <h3><span class="tag">Start here</span>Serverless endpoints</h3>
@@ -732,10 +733,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
         <ul class="plain reveal" style="margin-top: 22px">
           <li>Entra ID auth, VNet + Private Link, content-safety filters, observability — the
               governance we already run on Azure applies to model traffic too.</li>
-          <li>Prompts and outputs stay in <b>our tenant, in the region we choose</b> — nothing
-              transits a model vendor's infrastructure.</li>
-          <li>Model router + versioned deployments: we pin model versions and retire them on
-              <b>our</b> schedule.</li>
+          <li>Prompts and outputs stay in <b>our tenant, in the region we choose</b> — with one check:
+              partner-hosted models (such as Fireworks on Foundry) carry their own data terms.</li>
+          <li>On managed compute we pin model versions and retire them on <b>our</b> schedule;
+              serverless versions follow Azure's.</li>
         </ul>
       </div>
     </section>
@@ -752,7 +753,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
           <div class="card reveal">
             <h3>What runs on a desk</h3>
             <p>RTX&nbsp;5090 (32&nbsp;GB), Apple M-series (up to 128&nbsp;GB+), Ryzen&nbsp;AI Max
-               (128&nbsp;GB) — gpt-oss-20b, Qwen 3 mid-sizes, quantized 70B-class models.</p>
+               (128&nbsp;GB) — Qwen4-35B-A3B, Qwen3.8-27B, gpt-oss-20b, quantized 70B-class models.</p>
           </div>
           <div class="card reveal">
             <h3>What it's for</h3>
@@ -784,7 +785,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
           <div class="arch__bus" aria-hidden="true"></div>
           <div class="arch__node arch__node--gw">
             <h4>OpenAI-compatible gateway</h4>
-            <p>LiteLLM / Foundry model router — routes on task class, data classification,
+            <p>API Management, Azure AI Gateway or LiteLLM — routes on task class, data classification,
                cost ceiling, and fallback order</p>
           </div>
           <div class="arch__bus" aria-hidden="true"></div>
@@ -811,36 +812,44 @@ button, input, select, textarea { font: inherit; color: inherit; }
     <section class="slide" id="s10" data-num="10" data-label="Economics">
       <div class="wrap">
         <p class="kicker reveal">The numbers</p>
-        <h2 class="reveal">Every open lane is a step-change cheaper per token.</h2>
+        <h2 class="reveal">Open lanes undercut the frontier tier, not the light tier.</h2>
         <div class="chart reveal">
-          <p class="chart__title">Illustrative blended cost per million tokens — agentic input/output mix</p>
-          <p class="chart__sub">Directional planning figures, not quotes · hover a bar for assumptions</p>
+          <p class="chart__title">Blended cost per million tokens — 4:1 input to output, no caching</p>
+          <p class="chart__sub">List prices, December 2026; managed and local are planning estimates · hover a bar for assumptions</p>
           <div class="chart__plot">
             <div class="chart__grid" aria-hidden="true">
               <i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i>
             </div>
             <div class="chart__row">
-              <span class="chart__cat"><b>Frontier closed API</b>rented, metered</span>
-              <div class="chart__track" style="--v:8; --c:var(--lane-frontier)">
+              <span class="chart__cat"><b>Frontier closed API</b>Opus 5.6, metered</span>
+              <div class="chart__track" style="--v:7.2; --c:var(--lane-frontier)">
                 <div class="chart__bar"
-                     data-tip="Frontier closed API|List-price mix at agentic input:output ratios, ~$8.00/M blended. Prompt caching helps; the meter never goes away."></div>
-                <span class="chart__val chart__val--in">$8.00</span>
+                     data-tip="Frontier closed API|Opus 5.6 at $4 in / $20 out blends to $7.20/M; Sonnet 5.6 to $3.60/M. With 90% of input cached, Opus falls to about $4.46/M."></div>
+                <span class="chart__val chart__val--in">$7.20</span>
               </div>
             </div>
             <div class="chart__row">
               <span class="chart__cat"><b>Foundry managed compute</b>owned throughput</span>
               <div class="chart__track" style="--v:2; --c:var(--lane-managed)">
                 <div class="chart__bar"
-                     data-tip="Foundry managed compute|Reserved 8×H100-class node serving a DeepSeek-V3-class MoE at ~65% utilization, ~$2.00/M. Falls as utilization rises — the meter is replaced by a fixed bill."></div>
+                     data-tip="Foundry managed compute|Planning estimate from mid-2026, not re-quoted: reserved 8×H100-class node serving a large MoE at ~65% utilization, ~$2.00/M. Falls as utilization rises — the meter is replaced by a fixed bill."></div>
                 <span class="chart__val">$2.00</span>
               </div>
             </div>
             <div class="chart__row">
               <span class="chart__cat"><b>Foundry serverless</b>open weights, elastic</span>
-              <div class="chart__track" style="--v:1.1; --c:var(--lane-serverless)">
+              <div class="chart__track" style="--v:0.48; --c:var(--lane-serverless)">
                 <div class="chart__bar"
-                     data-tip="Foundry serverless (open weights)|DeepSeek-V3-class MaaS blended rate, ~$1.10/M. Cheapest elastic lane; still metered, still in-tenant."></div>
-                <span class="chart__val">$1.10</span>
+                     data-tip="Foundry serverless (open weights)|DeepSeek V4.1 Flash at $0.30 in / $1.20 out blends to $0.48/M. V4 Pro blends to $2.09/M. Still metered."></div>
+                <span class="chart__val">$0.48</span>
+              </div>
+            </div>
+            <div class="chart__row">
+              <span class="chart__cat"><b>Closed light model</b>GPT-6 Luna, metered</span>
+              <div class="chart__track" style="--v:0.18; --c:var(--lane-frontier)">
+                <div class="chart__bar"
+                     data-tip="Closed light model|GPT-6 Luna at $0.10 in / $0.50 out blends to $0.18/M, cheaper than any open serverless model we priced. Fine for routine work that may leave the tenant."></div>
+                <span class="chart__val">$0.18</span>
               </div>
             </div>
             <div class="chart__row">
@@ -859,9 +868,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
             </div>
           </div>
         </div>
-        <p class="foot reveal">The strategic point isn't any single number — it's the <b>shape</b>. Metered frontier
-          pricing scales linearly with agent success; owned capacity amortizes toward zero. Route the bulk 95%
-          of tokens through open lanes and the frontier bill becomes a rounding error instead of the roadmap constraint.</p>
+        <p class="foot reveal">Price alone no longer makes the case: closed light models now undercut open serverless.
+          Open weights earn their place on <b>control</b> — residency, no revocation, fixed capacity — and by keeping
+          bulk tokens off the frontier tier, where Opus 5.6 costs 15× DeepSeek V4.1 Flash.</p>
       </div>
     </section>
 
@@ -893,7 +902,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
               <li data-x><b>Eval burden</b> — model swaps need regression gates, not vibes.
                 <small>Mitigation: eval suite in CI is phase-one work, not an afterthought.</small></li>
               <li data-x><b>License &amp; provenance review</b> — per checkpoint, before adoption.
-                <small>Mitigation: a standing review gate; favored set is MIT/Apache.</small></li>
+                <small>Mitigation: a standing review gate; MIT/Apache by default, custom licences by sign-off.</small></li>
             </ul>
           </div>
         </div>
@@ -911,7 +920,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
             <h3>Stand it up</h3>
             <ul class="plain">
               <li>Pick two token-heavy workloads (agentic coding, doc/RAG pipeline).</li>
-              <li>Deploy the gateway; wire Foundry serverless DeepSeek/Qwen + local Ollama.</li>
+              <li>Deploy the gateway; wire Foundry serverless DeepSeek/Kimi + local Ollama with Qwen.</li>
               <li>Baseline evals and per-lane cost telemetry from day one.</li>
             </ul>
           </div>
