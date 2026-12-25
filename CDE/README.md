@@ -46,7 +46,7 @@ a server is only recommended so relative asset paths resolve cleanly).
 CDE/
 ├── index.html          # all content & structure
 ├── assets/
-│   ├── styles.css       # dark executive theme, layout, charts, responsive
+│   ├── styles.css       # light ACME theme, layout, charts, responsive
 │   └── app.js           # scroll-spy nav, reveal-on-scroll, counters, charts
 └── README.md
 ```
