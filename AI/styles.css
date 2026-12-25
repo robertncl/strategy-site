@@ -8,27 +8,27 @@
 :root {
   color-scheme: light;
 
-  /* Modernist design system: black on white, one Blue for action, the takeaway in Blue. */
-  --bg:        var(--m-paper);
-  --bg-2:      var(--m-paper-2);
-  --panel:     var(--m-paper-2);
-  --panel-2:   var(--m-paper-2);
-  --stroke:    var(--m-rule);
-  --stroke-2:  var(--m-rule);
+  /* ACME design system: white surfaces, red marks, blue on the lane we argue for. */
+  --bg:        var(--acme-color-canvas);
+  --bg-2:      var(--acme-color-surface);
+  --panel:     var(--acme-color-canvas);
+  --panel-2:   var(--acme-color-surface);
+  --stroke:    var(--acme-color-border);
+  --stroke-2:  var(--acme-color-border);
 
-  --ink:       var(--m-ink);
-  --ink-soft:  var(--m-ink-2);
-  --ink-dim:   var(--m-ink-3);
+  --ink:       var(--acme-color-text);
+  --ink-soft:  var(--acme-color-text-muted);
+  --ink-dim:   var(--acme-color-text-subtle);
 
-  /* Copper was the deck's voice; Modernist marks kickers and numerals in ink. */
-  --copper:      var(--m-ink);
-  --copper-hot:  var(--m-ink);
-  --copper-dim:  var(--m-paper-2);
+  /* Copper was the deck's voice; ACME marks kickers and numerals in red. */
+  --copper:      var(--acme-color-accent);
+  --copper-hot:  var(--acme-color-accent);
+  --copper-dim:  var(--acme-color-surface);
   /* Lanes differ in lightness, with Blue on the one we argue for (own it). */
-  --lane-local:      var(--m-blue);
-  --lane-managed:    var(--m-ink);
-  --lane-serverless: var(--m-ink-2);
-  --lane-frontier:   var(--m-ink-3);
+  --lane-local:      var(--acme-color-data-highlight);
+  --lane-managed:    var(--acme-gray-700);
+  --lane-serverless: var(--acme-gray-500);
+  --lane-frontier:   var(--acme-gray-400);
 
   --font-display: var(--font-sans);
   --font-body:    var(--font-sans);
@@ -52,9 +52,9 @@ body {
 
 ::selection { background: var(--copper-dim); color: var(--copper-hot); }
 
-b, strong { font-weight: 700; color: var(--ink); }
-a { color: var(--m-blue); }
-a:hover { color: var(--m-blue-hover); }
+b, strong { font-weight: 600; color: var(--ink); }
+a { color: var(--acme-color-link); }
+a:hover { color: var(--acme-color-link-hover); }
 
 /* ---------- chrome: progress bar, topbar, dot rail ---------- */
 
@@ -88,7 +88,7 @@ a:hover { color: var(--m-blue-hover); }
 }
 .dots button {
   width: 8px; height: 8px; padding: 0; border: 1px solid var(--stroke-2);
-  background: transparent; border-radius: 0; rotate: 45deg;
+  background: transparent; border-radius: var(--acme-radius-md); rotate: 45deg;
   cursor: pointer; transition: background .2s, border-color .2s;
 }
 .dots button:hover { border-color: var(--copper); }
@@ -134,7 +134,7 @@ button:focus-visible, a:focus-visible {
 .kicker::before { content: ""; width: 28px; height: 1px; background: var(--copper); }
 
 h1 {
-  font-family: var(--font-display); font-weight: 700;
+  font-family: var(--font-display); font-weight: 600;
   font-size: clamp(2.6rem, 7.5vw, 5.2rem);
   line-height: 1.02; letter-spacing: -.01em; text-wrap: balance;
 }
@@ -148,7 +148,7 @@ h3 {
   font-family: var(--font-display); font-weight: 600;
   font-size: 1.05rem; letter-spacing: .01em;
 }
-/* Headline emphasis takes the heading's own colour (ink; light on dark slides). Modernist keeps colour for action, data and danger. */
+/* Headline emphasis takes the heading's own colour (ink; light on dark slides). Colour is for marks, action and data. */
 .hl { color: inherit; }
 
 .lede {
@@ -193,7 +193,7 @@ h3 {
   padding: 20px 22px;
 }
 .stat__num {
-  display: block; font-family: var(--font-display); font-weight: 700;
+  display: block; font-family: var(--font-display); font-weight: 600;
   font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.1; color: var(--ink);
 }
 .stat__lbl { display: block; margin-top: 6px; font-size: .85rem; color: var(--ink-dim); line-height: 1.4; }
@@ -314,7 +314,7 @@ ul.plain li b { color: var(--ink); }
 .chart__bar {
   position: absolute; inset: 1px auto 1px 0;
   width: calc(var(--v) / 8 * 100%); min-width: 3px;
-  background: var(--c); border-radius: 0;
+  background: var(--c); border-radius: var(--acme-radius-md);
   cursor: default;
 }
 .chart__val {
@@ -331,7 +331,7 @@ ul.plain li b { color: var(--ink); }
 .chart__grid { position: absolute; inset: 0 0 0 224px; pointer-events: none; }
 .chart__grid i {
   position: absolute; top: -6px; bottom: -6px; width: 1px;
-  background: var(--m-rule);
+  background: var(--acme-color-border);
 }
 .chart__axis {
   display: grid; grid-template-columns: 210px 1fr; gap: 14px; margin-top: 12px;
@@ -416,8 +416,49 @@ ul.plain li b { color: var(--ink); }
   .slide { padding-top: 84px; }
 }
 
-/* ── Modernist design system overrides ── */
+/* ── ACME layer ── */
 #traces { display: none; }               /* no textures or decorative motion */
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
-:focus-visible { outline: 2px solid var(--m-blue); outline-offset: 2px; }
+h1 { line-height: 1.05; }
 button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--acme-color-focus); outline-offset: 2px; }
+::selection { background: var(--acme-color-selected-soft); color: var(--ink); }
+:root { --wrap: 1120px; }
+.eyebrow, .kicker { font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: .06em; margin-bottom: 14px; }
+.kicker::before { content: none; }
+.topbar { background: var(--bg); border-bottom: 1px solid var(--stroke); font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; padding-block: 12px; }
+.topbar__brand { text-transform: none; font-weight: 600; color: var(--ink); }
+.topbar__brand .dot { display: grid; place-items: center; width: 22px; height: 22px; clip-path: none; border-radius: var(--acme-radius-sm); background: var(--acme-color-mark); color: var(--acme-gray-0); font-size: 12px; font-weight: 700; }
+.topbar__brand .dot::before { content: "A"; }
+.topbar__count b { color: var(--ink); font-weight: 600; }
+.dots button { width: 10px; height: 10px; border-radius: 50%; rotate: none; border-color: var(--acme-color-border-strong); }
+.dots button.on { background: var(--acme-color-selected); border-color: var(--acme-color-selected); }
+.slide::before { top: 64px; left: max(24px, calc((100% - var(--wrap)) / 2)); font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; text-transform: none; }
+.pill, .card .tag, .model__origin { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; border: 0; border-radius: var(--acme-radius-sm); background: var(--acme-color-surface-hover); color: var(--acme-gray-700); padding: 4px 10px; }
+.card .tag, .model__origin { font-size: 12px; padding: 2px 8px; }
+.stat { background: none; border: 0; border-top: 1px solid var(--acme-color-border-strong); padding: 18px 0 0; }
+.stat__num { font-variant-numeric: tabular-nums; }
+.card, .bloc, .model, .phase, .chart, .arch__node { background: var(--bg); border: 1px solid var(--stroke); border-radius: var(--acme-radius-lg); }
+.callout { background: var(--bg-2); border-left: 3px solid var(--copper); border-radius: 0 var(--acme-radius-md) var(--acme-radius-md) 0; }
+.callout__big em { color: inherit; }
+ul.plain li::before { width: 6px; height: 6px; top: .65em; rotate: none; border: 0; border-radius: 50%; background: var(--acme-color-accent); }
+ul.plain li[data-x]::before { background: var(--acme-gray-400); }
+.bloc__head .geo, .model__lic, .phase__label, .arch__foot, .scrollcue { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.model__lic { color: var(--ink-soft); }
+.phase__label { font-weight: 600; }
+.arch__node--gw { background: var(--acme-color-info-soft); border-color: var(--acme-color-info-border); }
+.arch__lane { border-top: 3px solid var(--lane); }
+.arch__lane--optional { border-style: dashed; }
+.arch__bus, .arch__bus::after { background: var(--acme-color-border-strong); }
+.chart__bar { border-radius: 0 var(--acme-radius-sm) var(--acme-radius-sm) 0; }
+.tooltip { background: var(--bg); border-radius: var(--acme-radius-md); box-shadow: var(--acme-shadow-md); }
+.tradeoff .col h3, .tradeoff .col--cost h3 { border-bottom: 1px solid var(--acme-color-border-strong); }
+.slide--close {
+  --ink: var(--acme-gray-0); --ink-soft: var(--acme-gray-300); --ink-dim: var(--acme-gray-400);
+  background: var(--acme-gray-950); color: var(--ink); border-top: 0;
+}
+.slide--close :is(.eyebrow, .kicker) { color: var(--acme-red-300); }
+.slide--close .pill { background: var(--acme-gray-800); color: var(--acme-gray-100); }
+.slide--close .wrap { text-align: left; }
+.slide--close .lede { margin-inline: 0; }
+.slide--close .asks { justify-content: flex-start; }

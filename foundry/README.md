@@ -57,7 +57,7 @@ model) are mentioned qualitatively on slide 2; tune the talk track to your contr
 ## Files
 
 - `index.html` — content + structure
-- `styles.css` — dark theme, scroll-snap slides, glass cards, reveal styles
+- `styles.css` — ACME theme (with `../_acme/deck.css`), scroll-snap slides, cards, reveal styles
 - `app.js` — nav, keyboard, progress, IntersectionObserver reveals, calculator
 - `foundry-single.html` — the same 14-slide deck as one self-contained file
 - `pitch-deck.html` — a leaner, self-contained 9-slide rendition styled as literal

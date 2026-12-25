@@ -1,0 +1,120 @@
+/* Scroll-deck layer shared by foundry, chainguard, copilot-sandbox and sandbox.
+   Loads after each deck's styles.css: flat white surfaces, 1px borders, red
+   kickers, blue only for data, selection and links. */
+
+:root { --maxw: 1120px; }
+.wrap--wide { max-width: var(--maxw); }
+
+h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.12; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+h3 { font-weight: 600; }
+em { font-style: normal; font-weight: 600; }
+:is(.lede, .body, .callout, .lane) em { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code, kbd, pre, .mono { font-family: var(--font-mono); }
+:focus-visible { outline: 2px solid var(--acme-color-focus); outline-offset: 2px; border-radius: var(--acme-radius-sm); }
+
+.eyebrow, .kicker { color: var(--acme-color-accent); font-size: .8125rem; font-weight: 600; letter-spacing: .06em; margin-bottom: .75rem; }
+
+/* chrome */
+.topbar { background: var(--acme-color-canvas); border-bottom: 1px solid var(--acme-color-border); padding-block: 12px; }
+.topbar__brand { font-weight: 600; }
+.topbar__brand .dot { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--acme-radius-sm); background: var(--acme-color-mark); color: var(--acme-gray-0); font-size: 12px; font-weight: 700; }
+.topbar__brand .dot::before { content: "A"; }
+.progress__bar { background: var(--acme-color-mark); }
+.dots button { border-color: var(--acme-color-border-strong); }
+.dots button:hover { background: var(--acme-color-border-strong); }
+.dots button[aria-current="true"] { background: var(--acme-color-selected); }
+.dots button span { border-radius: var(--acme-radius-sm); }
+.nav { border-radius: var(--acme-radius-md); background: var(--acme-color-canvas); border-color: var(--acme-color-border-control); color: var(--acme-color-text); }
+.nav:hover { background: var(--acme-color-surface-hover); border-color: var(--acme-color-border-strong); }
+
+/* badges */
+.pill, .tag, .card__tag { display: inline-block; padding: .3em .65em; border: 0; border-radius: var(--acme-radius-sm); background: var(--acme-color-surface-hover); color: var(--acme-gray-700); font-size: .8125rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* figures and short points sit on a rule, not in a box */
+.stat, .feat, .risk, .decision { background: none; border: 0; border-top: 1px solid var(--acme-color-border-strong); border-radius: 0; padding: 18px 0 0; }
+.feat, .risk { border-top-color: var(--acme-color-border); }
+.stat__num { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; font-variant-numeric: tabular-nums; }
+.feat h3, .risk h3 { color: var(--ink); }
+.feat-grid, .risk-grid, .decision-grid { gap: 28px clamp(20px, 3vw, 36px); }
+
+/* cards */
+.card, .lane, .node, .arch-row { background: var(--acme-color-surface-raised); border: 1px solid var(--acme-color-border); border-radius: var(--acme-radius-lg); }
+.lane--arrow { background: none; border: 0; color: var(--ink-dim); font-size: 1.5rem; }
+.card:hover { border-color: var(--acme-color-border-control); }
+.card h3, .lane h3 { color: var(--ink); font-size: 1.25rem; }
+.card header { flex-wrap: wrap; }
+.lane__tag, .decision__when, .picker__label { font-size: .8125rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-dim); }
+.decision__pick { color: var(--ink); font-weight: 600; }
+.card ul li::marker { color: var(--acme-color-text-subtle); }
+.node, .arch-row { font-weight: 600; color: var(--ink); }
+:is(.node--hub, .arch-row--host) { background: var(--acme-color-info-soft); border-color: var(--acme-color-info-border); }
+.arrow { color: var(--ink-dim); font-size: 1.25rem; }
+.callout { background: var(--acme-color-surface); border: 1px solid var(--acme-color-border); border-left: 3px solid var(--acme-color-accent); border-radius: 0 var(--acme-radius-md) var(--acme-radius-md) 0; }
+.callout__big { font-weight: 600; letter-spacing: -.01em; }
+
+/* status marks */
+.checklist li::before { border-radius: 50%; width: 24px; height: 24px; font-size: .8rem; font-weight: 600; }
+.checklist li[data-ok]::before { color: var(--acme-color-success-soft-text); background: var(--acme-color-success-soft); border: 1px solid var(--acme-color-success-border); }
+.checklist li[data-x]::before { color: var(--acme-color-danger-soft-text); background: var(--acme-color-danger-soft); border: 1px solid var(--acme-color-danger-border); }
+.checklist li[data-warn]::before { color: var(--acme-color-warning-soft-text); background: var(--acme-color-warning-soft); border: 1px solid var(--acme-color-warning-border); }
+.v { border-radius: var(--acme-radius-sm); font-weight: 500; }
+.v--pass { background: var(--acme-color-success-soft); color: var(--acme-color-success-soft-text); border-color: var(--acme-color-success-border); }
+.v--partial { background: var(--acme-color-warning-soft); color: var(--acme-color-warning-soft-text); border-color: var(--acme-color-warning-border); }
+.v--fail { background: var(--acme-color-danger-soft); color: var(--acme-color-danger-soft-text); border-color: var(--acme-color-danger-border); }
+
+/* data: grey for the baseline, blue for the case being made */
+.bar__track { background: var(--acme-color-surface-hover); border: 0; border-radius: var(--acme-radius-sm); height: 36px; }
+.bar__fill { background: var(--acme-color-data); color: var(--acme-color-text); outline: 0; border-radius: var(--acme-radius-sm); font-weight: 600; }
+.bar__fill--alt { background: var(--acme-color-data-highlight); color: var(--acme-gray-0); }
+
+/* tables */
+.table-wrap { background: var(--acme-color-canvas); border-radius: var(--acme-radius-lg); }
+.matrix thead th, .matrix thead th[class] { background: var(--acme-color-surface); color: var(--acme-color-text-muted); font-size: .8125rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.matrix tbody tr:hover { background: var(--acme-color-surface); }
+
+/* calculators and picker */
+.calc, .picker { background: var(--acme-color-surface-raised); border-radius: var(--acme-radius-lg); }
+.ctl input[type=range] { background: var(--acme-color-border-control); border-radius: var(--acme-radius-full); height: 6px; }
+.result { border-radius: var(--acme-radius-md); }
+.result__num { font-weight: 600; }
+.result--bad, .result--good { background: var(--acme-color-canvas); border-color: var(--acme-color-border); }
+.result--bad .result__num, .result--good .result__num { color: var(--ink); }
+.result.over .result__num, .result.over .result__tag { color: var(--acme-color-danger); }
+.result--save { background: var(--acme-color-info-soft); border-color: var(--acme-color-info-border); }
+.result--save .result__num { color: var(--acme-color-info-soft-text); }
+.chip { border: 1px solid var(--acme-color-border-control); border-radius: var(--acme-radius-md); background: var(--acme-color-canvas); font-weight: 500; }
+.chip:hover { border-color: var(--acme-color-border-strong); }
+.chip[aria-pressed="true"] { background: var(--acme-color-selected-soft); border-color: var(--acme-color-selected); color: var(--acme-color-info-soft-text); }
+.match { background: var(--acme-color-canvas); border-radius: var(--acme-radius-md); }
+.match .match__name { color: var(--ink); font-weight: 600; }
+.match__track { background: var(--acme-color-surface-hover); border-radius: var(--acme-radius-full); }
+.match .match__fill { background: var(--acme-color-data); }
+.match.is-top { outline: 0; border-color: var(--acme-color-info-border); background: var(--acme-color-info-soft); }
+.match.is-top .match__fill { background: var(--acme-color-data-highlight); }
+
+/* rollout steps */
+.timeline { gap: 0; }
+.timeline li { background: none; border: 0; border-top: 1px solid var(--acme-color-border); border-radius: 0; padding: 18px 0; }
+.timeline__no { background: none; color: var(--acme-color-accent); font-size: 1.5rem; font-weight: 600; line-height: 1.2; height: auto; place-items: start; }
+
+/* the ask closes on the dark surface */
+.slide--close {
+  --ink: var(--acme-gray-0); --ink-soft: var(--acme-gray-300); --ink-dim: var(--acme-gray-400);
+  background: var(--acme-gray-950); color: var(--acme-gray-0);
+}
+.slide--close :is(.eyebrow, .kicker) { color: var(--acme-red-300); }
+.slide--close .pill { background: var(--acme-gray-800); color: var(--acme-gray-100); }
+.slide--close :focus-visible { outline-color: var(--acme-blue-300); }
+
+/* Short bars keep their true length, so the value sits just past the end. */
+.bar__fill--alt { position: relative; padding: 0; overflow: visible; }
+.bar__fill--alt b { position: absolute; left: calc(100% + 10px); white-space: nowrap; color: var(--acme-color-text); }
+.bar__fill--alt { min-width: 3px; }
+
+@media (max-width: 760px) {
+  .lanes { flex-direction: column; }
+  .lane--arrow { transform: none; }
+  .flow .arrow { align-self: center; }
+}
